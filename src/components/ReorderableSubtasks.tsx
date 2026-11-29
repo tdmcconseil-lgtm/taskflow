@@ -121,7 +121,7 @@ export function ReorderableSubtasks({
                   done ? "text-zinc-400 dark:text-zinc-600" : "text-zinc-500 dark:text-zinc-400"
                 }`}
               >
-                {t.description ? t.description : <span aria-hidden="true">{" "}</span>}
+                {t.description ? t.description : <span aria-hidden="true">&nbsp;</span>}
               </p>
               <div
                 className={`mt-1 flex flex-wrap items-center gap-2 text-xs ${

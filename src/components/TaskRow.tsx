@@ -40,7 +40,7 @@ export function TaskRow({ node, followed = false }: { node: TaskNode; followed?:
               insécable de remplacement quand il n'y a pas de description, afin que
               toutes les lignes de tâche gardent la même hauteur. */}
           <p className="mt-0.5 line-clamp-1 text-sm text-zinc-500 dark:text-zinc-400">
-            {node.description ? node.description : <span aria-hidden="true">{" "}</span>}
+            {node.description ? node.description : <span aria-hidden="true">&nbsp;</span>}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
             {node.assignee ? (
