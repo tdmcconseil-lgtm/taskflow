@@ -374,6 +374,7 @@ const en: Dictionary = {
     viewStructure: "Structure",
     structureDepthLabel: "Levels",
     structureDepthAll: "All",
+    structureUp: "Go up one level",
     treeTaskCol: "Task",
     treeOpenSubtasks: "Open subtasks",
     treeOpenSubSubtasks: "Open sub-subtasks",

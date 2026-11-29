@@ -36,6 +36,7 @@ export function TaskCollection({
   manageableProjectIds,
   followedIds,
   newHint,
+  structureUp,
 }: {
   roots: TaskNode[];
   view: "liste" | "tableau" | "arborescence" | "structure";
@@ -63,6 +64,10 @@ export function TaskCollection({
   manageableProjectIds?: string[];
   // Identifiants des tâches auxquelles l'utilisateur est abonné (œil 👁).
   followedIds?: Set<string>;
+  // Cible de remontée d'un cran dans la hiérarchie, affichée UNIQUEMENT en vue
+  // Structure comme première ligne « ↑ {parent} ». Absente/null au niveau Espace
+  // (c'est le sommet) : pas de ligne de remontée.
+  structureUp?: { href: string; label: string } | null;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -284,6 +289,21 @@ export function TaskCollection({
         </div>
       ) : view === "structure" ? (
         <ul className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+          {structureUp && (
+            <li className="flex items-center gap-3 px-4 py-2 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+              <Link
+                href={structureUp.href}
+                title={t.task.structureUp}
+                aria-label={t.task.structureUp}
+                className="flex min-w-0 flex-1 items-center gap-2 font-medium text-zinc-500 hover:underline dark:text-zinc-400"
+              >
+                <span aria-hidden className="h-4 w-4 shrink-0 text-center leading-4">
+                  ↑
+                </span>
+                <span className="truncate">{structureUp.label}</span>
+              </Link>
+            </li>
+          )}
           {structureRows.map(({ node, depth }) => (
             <li
               key={node.id}
