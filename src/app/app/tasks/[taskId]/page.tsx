@@ -223,21 +223,47 @@ export default async function TaskDetailPage({
   const followerIds = new Set(followerList.map((f) => f.id));
   const followerCandidates = members.filter((m) => !followerIds.has(m.id));
 
+  // Un cran au-dessus de la tâche courante : sous-tâche → tâche parente ;
+  // projet racine → l'espace. Toujours défini (au minimum l'espace).
+  const upHref = task.parentId
+    ? `/app/tasks/${task.parentId}`
+    : `/app/workspaces/${task.workspaceId}`;
+
   const breadcrumb = (
-    <nav className="flex flex-wrap items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400">
-      <Link href={`/app/workspaces/${workspace.id}`} className="hover:underline">
-        {workspace.name}
-      </Link>
-      {ancestors.map((a) => (
-        <span key={a.id} className="flex items-center gap-1">
-          <span className="text-zinc-300 dark:text-zinc-600">›</span>
-          <Link href={`/app/tasks/${a.id}`} className="hover:underline">
-            {a.title}
-          </Link>
+    <nav className="flex min-w-0 items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
+      {/* Chemin : UNE seule ligne, jamais de wrap ; les libellés trop longs
+          s'abrègent en « … » (le conteneur masque le débordement). */}
+      <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden whitespace-nowrap">
+        <Link
+          href={`/app/workspaces/${workspace.id}`}
+          className="min-w-0 shrink truncate hover:underline"
+        >
+          {workspace.name}
+        </Link>
+        {ancestors.map((a) => (
+          <span key={a.id} className="flex min-w-0 shrink items-center gap-1">
+            <span className="shrink-0 text-zinc-300 dark:text-zinc-600">›</span>
+            <Link href={`/app/tasks/${a.id}`} className="min-w-0 truncate hover:underline">
+              {a.title}
+            </Link>
+          </span>
+        ))}
+        <span className="shrink-0 text-zinc-300 dark:text-zinc-600">›</span>
+        <span className="min-w-0 shrink truncate text-zinc-700 dark:text-zinc-300">
+          {task.title}
         </span>
-      ))}
-      <span className="text-zinc-300 dark:text-zinc-600">›</span>
-      <span className="text-zinc-700 dark:text-zinc-300">{task.title}</span>
+      </div>
+      {/* Contrôle « Remonter » seul (flèche + mot), en fin de fil, toujours
+          visible : navigue d'un cran au-dessus. */}
+      <Link
+        href={upHref}
+        title={t.task.goUp}
+        aria-label={t.task.goUp}
+        className="inline-flex shrink-0 items-center gap-1 text-indigo-600 hover:underline dark:text-indigo-400"
+      >
+        <span aria-hidden>↑</span>
+        <span>{t.task.goUp}</span>
+      </Link>
     </nav>
   );
 
@@ -467,16 +493,6 @@ export default async function TaskDetailPage({
             // niveau la transforme en projet : réservé à un admin du projet.
             canPromoteToProject={canManageMembers}
             followedIds={followedChildIds}
-            // Ligne d'en-tête « ↑ Remonter vers {parent} » (toutes vues).
-            // Sous-tâche → tâche parente ; projet racine → l'espace.
-            parentUp={{
-              href: task.parentId
-                ? `/app/tasks/${task.parentId}`
-                : `/app/workspaces/${task.workspaceId}`,
-              label: task.parentId
-                ? ancestors[ancestors.length - 1]?.title ?? workspace.name
-                : workspace.name,
-            }}
             emptyLabel={isTopLevel ? t.task.noTasksInProject : t.task.noSubtasks}
           />
         }

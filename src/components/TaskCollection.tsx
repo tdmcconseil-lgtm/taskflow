@@ -36,7 +36,6 @@ export function TaskCollection({
   manageableProjectIds,
   followedIds,
   newHint,
-  parentUp,
 }: {
   roots: TaskNode[];
   view: "liste" | "tableau" | "arborescence" | "structure";
@@ -64,10 +63,6 @@ export function TaskCollection({
   manageableProjectIds?: string[];
   // Identifiants des tâches auxquelles l'utilisateur est abonné (œil 👁).
   followedIds?: Set<string>;
-  // Cible de remontée d'un cran dans la hiérarchie, affichée en EN-TÊTE du
-  // composant (au-dessus de la barre d'outils), indépendamment de la vue et de
-  // la présence de sous-tâches. Absente/null au niveau Espace (c'est le sommet).
-  parentUp?: { href: string; label: string } | null;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -140,23 +135,6 @@ export function TaskCollection({
 
   return (
     <div className="space-y-4">
-      {/* Ligne de remontée d'un cran dans la hiérarchie, en en-tête : visible
-          dans les 4 vues et même sans sous-tâche. Absente au niveau Espace. */}
-      {parentUp && (
-        <div className="border-b border-zinc-200 pb-3 dark:border-zinc-800">
-          <Link
-            href={parentUp.href}
-            title={t.task.structureUp}
-            aria-label={t.task.structureUp}
-            className="inline-flex items-center gap-1.5 text-sm text-indigo-600 hover:underline dark:text-indigo-400"
-          >
-            <span aria-hidden>↑</span>
-            <span>
-              {t.task.goUpTo} <span className="font-medium">{parentUp.label}</span>
-            </span>
-          </Link>
-        </div>
-      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {editing ? (
           <span className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
