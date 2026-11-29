@@ -113,15 +113,16 @@ export function ReorderableSubtasks({
                   </span>
                 )}
               </div>
-              {t.description && (
-                <p
-                  className={`mt-0.5 line-clamp-1 text-sm ${
-                    done ? "text-zinc-400 dark:text-zinc-600" : "text-zinc-500 dark:text-zinc-400"
-                  }`}
-                >
-                  {t.description}
-                </p>
-              )}
+              {/* Aperçu de description : toujours rendu (une ligne), avec un espace
+                  insécable de remplacement quand il n'y a pas de description, afin
+                  que toutes les lignes gardent la même hauteur. */}
+              <p
+                className={`mt-0.5 line-clamp-1 text-sm ${
+                  done ? "text-zinc-400 dark:text-zinc-600" : "text-zinc-500 dark:text-zinc-400"
+                }`}
+              >
+                {t.description ? t.description : <span aria-hidden="true">&nbsp;</span>}
+              </p>
               <div
                 className={`mt-1 flex flex-wrap items-center gap-2 text-xs ${
                   done ? "text-zinc-400 dark:text-zinc-600" : "text-zinc-500 dark:text-zinc-400"
