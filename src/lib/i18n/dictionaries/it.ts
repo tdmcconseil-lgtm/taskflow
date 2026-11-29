@@ -375,6 +375,7 @@ const it: Dictionary = {
     structureDepthLabel: "Livelli",
     structureDepthAll: "Tutti",
     structureUp: "Sali di un livello",
+    goUpTo: "Torna a",
     treeTaskCol: "Attività",
     treeOpenSubtasks: "Sottoattività aperte",
     treeOpenSubSubtasks: "Sotto-sottoattività aperte",

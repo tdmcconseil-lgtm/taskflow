@@ -394,6 +394,7 @@ const fr = {
     structureDepthLabel: "Niveaux",
     structureDepthAll: "Tous",
     structureUp: "Remonter d'un niveau",
+    goUpTo: "Remonter vers",
     treeTaskCol: "Tâche",
     treeOpenSubtasks: "Sous-tâches non terminées",
     treeOpenSubSubtasks: "Sous-sous-tâches non terminées",
