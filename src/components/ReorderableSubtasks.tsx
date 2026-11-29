@@ -6,6 +6,7 @@ import { PriorityBadge } from "@/components/badges";
 import { TypeIcon } from "@/components/TypeIcon";
 import { UserAvatar } from "@/components/UserAvatar";
 import { TaskControls } from "@/components/TaskControls";
+import { DescriptionPreview } from "@/components/DescriptionPreview";
 import { reorderTasks } from "@/lib/actions/tasks";
 import { useT } from "@/lib/i18n/context";
 import type { AssigneeInfo } from "@/lib/task-tree";
@@ -113,16 +114,12 @@ export function ReorderableSubtasks({
                   </span>
                 )}
               </div>
-              {/* Aperçu de description : toujours rendu (une ligne), avec un espace
-                  insécable de remplacement quand il n'y a pas de description, afin
-                  que toutes les lignes gardent la même hauteur. */}
-              <p
-                className={`mt-0.5 line-clamp-1 text-sm ${
-                  done ? "text-zinc-400 dark:text-zinc-600" : "text-zinc-500 dark:text-zinc-400"
-                }`}
-              >
-                {t.description ? t.description : <span aria-hidden="true">&nbsp;</span>}
-              </p>
+              {/* Aperçu de description : 1re ligne par défaut (hauteur uniforme),
+                  dépliable via « afficher plus » si le texte dépasse une ligne. */}
+              <DescriptionPreview
+                description={t.description}
+                className={done ? "text-zinc-400 dark:text-zinc-600" : "text-zinc-500 dark:text-zinc-400"}
+              />
               <div
                 className={`mt-1 flex flex-wrap items-center gap-2 text-xs ${
                   done ? "text-zinc-400 dark:text-zinc-600" : "text-zinc-500 dark:text-zinc-400"
