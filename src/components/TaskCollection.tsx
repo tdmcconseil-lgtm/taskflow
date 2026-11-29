@@ -36,7 +36,7 @@ export function TaskCollection({
   manageableProjectIds,
   followedIds,
   newHint,
-  structureUp,
+  parentUp,
 }: {
   roots: TaskNode[];
   view: "liste" | "tableau" | "arborescence" | "structure";
@@ -64,10 +64,10 @@ export function TaskCollection({
   manageableProjectIds?: string[];
   // Identifiants des tâches auxquelles l'utilisateur est abonné (œil 👁).
   followedIds?: Set<string>;
-  // Cible de remontée d'un cran dans la hiérarchie, affichée UNIQUEMENT en vue
-  // Structure comme première ligne « ↑ {parent} ». Absente/null au niveau Espace
-  // (c'est le sommet) : pas de ligne de remontée.
-  structureUp?: { href: string; label: string } | null;
+  // Cible de remontée d'un cran dans la hiérarchie, affichée en EN-TÊTE du
+  // composant (au-dessus de la barre d'outils), indépendamment de la vue et de
+  // la présence de sous-tâches. Absente/null au niveau Espace (c'est le sommet).
+  parentUp?: { href: string; label: string } | null;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -140,6 +140,23 @@ export function TaskCollection({
 
   return (
     <div className="space-y-4">
+      {/* Ligne de remontée d'un cran dans la hiérarchie, en en-tête : visible
+          dans les 4 vues et même sans sous-tâche. Absente au niveau Espace. */}
+      {parentUp && (
+        <div className="border-b border-zinc-200 pb-3 dark:border-zinc-800">
+          <Link
+            href={parentUp.href}
+            title={t.task.structureUp}
+            aria-label={t.task.structureUp}
+            className="inline-flex items-center gap-1.5 text-sm text-indigo-600 hover:underline dark:text-indigo-400"
+          >
+            <span aria-hidden>↑</span>
+            <span>
+              {t.task.goUpTo} <span className="font-medium">{parentUp.label}</span>
+            </span>
+          </Link>
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {editing ? (
           <span className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
@@ -289,21 +306,6 @@ export function TaskCollection({
         </div>
       ) : view === "structure" ? (
         <ul className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-          {structureUp && (
-            <li className="flex items-center gap-3 px-4 py-2 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
-              <Link
-                href={structureUp.href}
-                title={t.task.structureUp}
-                aria-label={t.task.structureUp}
-                className="flex min-w-0 flex-1 items-center gap-2 font-medium text-zinc-500 hover:underline dark:text-zinc-400"
-              >
-                <span aria-hidden className="h-4 w-4 shrink-0 text-center leading-4">
-                  ↑
-                </span>
-                <span className="truncate">{structureUp.label}</span>
-              </Link>
-            </li>
-          )}
           {structureRows.map(({ node, depth }) => (
             <li
               key={node.id}
