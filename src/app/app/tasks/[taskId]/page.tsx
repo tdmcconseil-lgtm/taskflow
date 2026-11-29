@@ -23,6 +23,7 @@ import { EditableComment } from "@/components/EditableComment";
 import { ActivityFeed } from "@/components/ActivityFeed";
 import { TaskDocuments } from "@/components/TaskDocuments";
 import { TaskDecisions } from "@/components/TaskDecisions";
+import { TaskBreadcrumb, type Crumb } from "@/components/TaskBreadcrumb";
 import { updateTask } from "@/lib/actions/tasks";
 import { toggleFollow } from "@/lib/actions/discussion";
 import { buildTaskIndex, toAssigneeInfo, type RawTask, ASSIGNEE_SELECT } from "@/lib/task-tree";
@@ -229,42 +230,16 @@ export default async function TaskDetailPage({
     ? `/app/tasks/${task.parentId}`
     : `/app/workspaces/${task.workspaceId}`;
 
+  // Segments du fil, dans l'ordre gauche→droite (= ordre de priorité
+  // d'abréviation) : espace, projet racine, tâches intermédiaires, tâche affichée.
+  const crumbs: Crumb[] = [
+    { href: `/app/workspaces/${workspace.id}`, label: workspace.name },
+    ...ancestors.map((a) => ({ href: `/app/tasks/${a.id}`, label: a.title })),
+    { href: null, label: task.title, current: true },
+  ];
+
   const breadcrumb = (
-    <nav className="flex min-w-0 items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
-      {/* Chemin : UNE seule ligne, jamais de wrap ; les libellés trop longs
-          s'abrègent en « … » (le conteneur masque le débordement). */}
-      <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden whitespace-nowrap">
-        <Link
-          href={`/app/workspaces/${workspace.id}`}
-          className="min-w-0 shrink truncate hover:underline"
-        >
-          {workspace.name}
-        </Link>
-        {ancestors.map((a) => (
-          <span key={a.id} className="flex min-w-0 shrink items-center gap-1">
-            <span className="shrink-0 text-zinc-300 dark:text-zinc-600">›</span>
-            <Link href={`/app/tasks/${a.id}`} className="min-w-0 truncate hover:underline">
-              {a.title}
-            </Link>
-          </span>
-        ))}
-        <span className="shrink-0 text-zinc-300 dark:text-zinc-600">›</span>
-        <span className="min-w-0 shrink truncate text-zinc-700 dark:text-zinc-300">
-          {task.title}
-        </span>
-      </div>
-      {/* Contrôle « Remonter » seul (flèche + mot), en fin de fil, toujours
-          visible : navigue d'un cran au-dessus. */}
-      <Link
-        href={upHref}
-        title={t.task.goUp}
-        aria-label={t.task.goUp}
-        className="inline-flex shrink-0 items-center gap-1 text-indigo-600 hover:underline dark:text-indigo-400"
-      >
-        <span aria-hidden>↑</span>
-        <span>{t.task.goUp}</span>
-      </Link>
-    </nav>
+    <TaskBreadcrumb segments={crumbs} upHref={upHref} upLabel={t.task.goUp} />
   );
 
   // --- Mode édition ---
