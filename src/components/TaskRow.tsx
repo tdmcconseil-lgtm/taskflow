@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PriorityBadge } from "@/components/badges";
 import { TypeIcon } from "@/components/TypeIcon";
 import { TaskControls } from "@/components/TaskControls";
+import { DescriptionPreview } from "@/components/DescriptionPreview";
 import { UserAvatar } from "@/components/UserAvatar";
 import { formatDate, isOverdue } from "@/lib/labels";
 import { useT, useLocale } from "@/lib/i18n/context";
@@ -36,12 +37,9 @@ export function TaskRow({ node, followed = false }: { node: TaskNode; followed?:
               </span>
             )}
           </div>
-          {/* Aperçu de description : toujours rendu (une ligne), avec un espace
-              insécable de remplacement quand il n'y a pas de description, afin que
-              toutes les lignes de tâche gardent la même hauteur. */}
-          <p className="mt-0.5 line-clamp-1 text-sm text-zinc-500 dark:text-zinc-400">
-            {node.description ? node.description : <span aria-hidden="true">&nbsp;</span>}
-          </p>
+          {/* Aperçu de description : 1re ligne par défaut (hauteur uniforme),
+              dépliable via « afficher plus » si le texte dépasse une ligne. */}
+          <DescriptionPreview description={node.description} />
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
             {node.assignee ? (
               <span className="inline-flex items-center gap-1">

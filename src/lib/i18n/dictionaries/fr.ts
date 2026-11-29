@@ -402,6 +402,8 @@ const fr = {
     subtaskWord: "sous-tâche",
     subtasksWord: "sous-tâches",
     dragToReorder: "Glisser pour réordonner",
+    showMore: "Afficher plus",
+    showLess: "Afficher moins",
     attachments: "Pièces jointes",
     addSubtask: "Ajouter une sous-tâche",
     save: "Enregistrer",

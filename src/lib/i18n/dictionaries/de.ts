@@ -383,6 +383,8 @@ const de: Dictionary = {
     subtaskWord: "Teilaufgabe",
     subtasksWord: "Teilaufgaben",
     dragToReorder: "Zum Umsortieren ziehen",
+    showMore: "Mehr anzeigen",
+    showLess: "Weniger anzeigen",
     attachments: "Anhänge",
     addSubtask: "Teilaufgabe hinzufügen",
     save: "Speichern",
