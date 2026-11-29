@@ -474,6 +474,16 @@ export default async function TaskDetailPage({
             // niveau la transforme en projet : réservé à un admin du projet.
             canPromoteToProject={canManageMembers}
             followedIds={followedChildIds}
+            // Vue Structure : ligne « ↑ {parent} » menant d'un cran plus haut.
+            // Sous-tâche → tâche parente ; projet racine → l'espace.
+            structureUp={{
+              href: task.parentId
+                ? `/app/tasks/${task.parentId}`
+                : `/app/workspaces/${task.workspaceId}`,
+              label: task.parentId
+                ? ancestors[ancestors.length - 1]?.title ?? workspace.name
+                : workspace.name,
+            }}
             emptyLabel={isTopLevel ? t.task.noTasksInProject : t.task.noSubtasks}
           />
         }
