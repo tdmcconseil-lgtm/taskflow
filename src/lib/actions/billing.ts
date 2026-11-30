@@ -6,17 +6,22 @@ import { requireUser } from "@/lib/auth/dal";
 import { ensureAdmin } from "@/lib/auth/guards";
 import { prisma } from "@/lib/prisma";
 import { settleInvoice } from "@/lib/billing/suspension";
+import { isStripeConfigured } from "@/lib/billing/stripe";
+import { ensureStripeCustomer } from "@/lib/billing/stripe-customer";
+import { ensureStripeInvoiceForPayment } from "@/lib/billing/stripe-charge";
 
 // Paiement d'une facture depuis l'app, lancé par le formulaire de la page de
 // paiement (billing/invoices/[invoiceId]/pay).
 //
-// ÉTAT ACTUEL = DÉMO : ce bouton ne débite rien. Il simule un règlement réussi
-// (facture PENDING → PAID + levée de coupure via settleInvoice), le temps de
-// câbler les écrans. Le vrai encaissement se branchera ICI : création/relecture
-// de la facture Stripe puis redirection vers sa page hébergée (hosted_invoice_url).
-// La confirmation réelle reviendra alors par le webhook invoice.paid (déjà en
-// place) et ce raccourci de simulation sera retiré. La page affiche un bandeau
-// « démonstration » tant que ce raccourci est actif.
+// Deux chemins, selon que Stripe est configuré :
+//   - Stripe NON configuré (dev sans clé) → raccourci de DÉMONSTRATION : règlement
+//     simulé (PENDING → PAID + levée de coupure via settleInvoice), aucun débit. Seul
+//     cas où ce raccourci subsiste ; la page affiche alors un bandeau « démonstration ».
+//   - Stripe configuré → VRAI encaissement : on garantit une facture Stripe
+//     « send_invoice » finalisée pour notre facture puis on redirige vers sa page de
+//     paiement hébergée (hosted_invoice_url), où l'utilisateur saisit sa carte. La
+//     confirmation revient par le webhook invoice.paid (déjà en place) →
+//     markStripeInvoicePaid → settleInvoice (PAID + levée de coupure).
 export async function payInvoice(formData: FormData): Promise<void> {
   const workspaceId = String(formData.get("workspaceId") ?? "");
   const invoiceId = String(formData.get("invoiceId") ?? "");
@@ -35,14 +40,31 @@ export async function payInvoice(formData: FormData): Promise<void> {
   });
   if (!invoice) redirect(detail);
 
-  // PLACEHOLDER (démo) : règlement simulé, aucun débit réel. À remplacer par la
-  // redirection vers la page de paiement Stripe (cf. en-tête).
-  await settleInvoice(invoice.id);
+  // Stripe non configuré : raccourci de démonstration (aucun débit réel).
+  if (!isStripeConfigured()) {
+    await settleInvoice(invoice.id);
+    // Rafraîchit le cache de l'espace : si ce règlement a levé la coupure (plus
+    // aucune facture échue), la redirection vers le détail doit montrer l'espace
+    // réactivé, et non une vue encore perçue comme suspendue (cache de route).
+    revalidatePath(`/app/workspaces/${workspaceId}`);
+    redirect(detail);
+  }
 
-  // Rafraîchit le cache de l'espace : si ce règlement a levé la coupure (plus
-  // aucune facture échue), la redirection vers le détail doit montrer l'espace
-  // réactivé, et non une vue encore perçue comme suspendue (cache de route).
-  revalidatePath(`/app/workspaces/${workspaceId}`);
+  // Stripe configuré : vrai encaissement via la page de paiement hébergée.
+  await ensureStripeCustomer(workspaceId);
+  const ensured = await ensureStripeInvoiceForPayment(invoice.id);
 
-  redirect(detail);
+  // Aucune facture Stripe possible (mois à 0 € ou garde interne) : rien à payer.
+  // En pratique inatteignable (une facture 0 € sort déjà PAID, jamais PENDING).
+  if (!ensured) redirect(detail);
+
+  // Déjà payée côté Stripe (webhook invoice.paid déjà passé, ou reçu entre-temps) :
+  // settleInvoice est idempotent, retour au détail.
+  if (ensured.status === "paid") redirect(detail);
+
+  if (!ensured.hostedInvoiceUrl) {
+    throw new Error("Facture Stripe sans page de paiement hébergée.");
+  }
+
+  redirect(ensured.hostedInvoiceUrl);
 }

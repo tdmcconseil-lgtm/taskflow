@@ -23,6 +23,7 @@ export function SuspendedNotice({
   workspaceId,
   invoices,
   admins,
+  stripeConfigured,
 }: {
   t: Dictionary;
   locale: Locale;
@@ -30,6 +31,9 @@ export function SuspendedNotice({
   workspaceId: string;
   invoices: OverdueInvoice[];
   admins: { name: string; email: string }[];
+  // Stripe actif → le règlement in-app débite réellement : on masque le bandeau
+  // « démonstration » (sinon il subsiste pour signaler le paiement simulé).
+  stripeConfigured: boolean;
 }) {
   const s = t.suspended;
   return (
@@ -48,11 +52,14 @@ export function SuspendedNotice({
           <h2 className="text-xs font-semibold uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
             {s.invoicesTitle}
           </h2>
-          {/* Bandeau démonstration : le règlement in-app est simulé tant que Stripe
-              n'est pas branché (cf. src/lib/actions/billing.ts). */}
-          <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
-            {t.invoices.paySimulation}
-          </p>
+          {/* Bandeau démonstration : affiché UNIQUEMENT si Stripe n'est pas configuré
+              (le règlement in-app est alors simulé, cf. src/lib/actions/billing.ts).
+              Masqué dès que Stripe est branché, car le paiement débite réellement. */}
+          {!stripeConfigured && (
+            <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
+              {t.invoices.paySimulation}
+            </p>
+          )}
           <ul className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
             {invoices.map((inv) => (
               <li

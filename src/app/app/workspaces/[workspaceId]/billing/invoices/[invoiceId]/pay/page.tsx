@@ -8,14 +8,14 @@ import { Button } from "@/components/Button";
 import { formatMonth } from "@/lib/labels";
 import { formatPrice } from "@/lib/plans";
 import { payInvoice } from "@/lib/actions/billing";
+import { isStripeConfigured } from "@/lib/billing/stripe";
 
 // Page de paiement d'une facture (réservée aux administrateurs). Page d'action
 // dédiée : on arrive ici depuis le détail d'une facture PENDING, on confirme, et
-// l'action payInvoice renvoie au détail (qui montre alors « Payée »).
-//
-// ÉTAT ACTUEL = DÉMO : le paiement est simulé (cf. src/lib/actions/billing.ts),
-// d'où le bandeau d'avertissement. Le vrai encaissement Stripe se branchera sur
-// cette même page/action.
+// l'action payInvoice redirige :
+//   - Stripe configuré → vers la page de paiement hébergée Stripe (saisie carte) ;
+//   - Stripe non configuré → raccourci de démonstration (règlement simulé), signalé
+//     par le bandeau « démonstration » ci-dessous (affiché dans ce seul cas).
 export default async function PayInvoicePage({
   params,
 }: {
@@ -42,6 +42,7 @@ export default async function PayInvoicePage({
   if (invoice.status !== "PENDING") redirect(detail);
 
   const amount = formatPrice(invoice.amountCents);
+  const stripeOn = isStripeConfigured();
 
   return (
     <div className="mx-auto max-w-lg space-y-6">
@@ -56,10 +57,13 @@ export default async function PayInvoicePage({
         </p>
       </div>
 
-      {/* Bandeau démonstration : tant que Stripe n'est pas branché, ce paiement est simulé. */}
-      <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
-        {v.paySimulation}
-      </p>
+      {/* Bandeau démonstration : affiché UNIQUEMENT quand Stripe n'est pas configuré
+          (le paiement est alors simulé). Masqué dès que Stripe est branché. */}
+      {!stripeOn && (
+        <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
+          {v.paySimulation}
+        </p>
+      )}
 
       <div className={`${cardClass} space-y-4`}>
         <div className="flex items-baseline justify-between">
