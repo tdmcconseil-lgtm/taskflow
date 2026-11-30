@@ -27,6 +27,7 @@ export function TaskForm({
   submitLabel,
   cancelHref,
   autoFocusTitle = false,
+  withStatus = false,
 }: {
   action: (prev: FormState, formData: FormData) => Promise<FormState>;
   members: Member[];
@@ -36,6 +37,9 @@ export function TaskForm({
   cancelHref?: string;
   // Place le curseur dans le champ titre au montage (création d'une tâche).
   autoFocusTitle?: boolean;
+  // Affiche le champ Statut : réservé à l'ÉDITION (updateTask). La création
+  // (createTask) ne gère pas le statut — une tâche naît toujours TODO.
+  withStatus?: boolean;
 }) {
   const t = useT();
   const [state, formAction] = useActionState<FormState, FormData>(action, undefined);
@@ -93,23 +97,25 @@ export function TaskForm({
           </select>
         </div>
 
-        <div className="space-y-1">
-          <label htmlFor="status" className={labelClass}>
-            {t.task.status}
-          </label>
-          <select
-            id="status"
-            name="status"
-            defaultValue={defaults.status ?? "TODO"}
-            className={inputClass}
-          >
-            {STATUS_ORDER.map((s) => (
-              <option key={s} value={s}>
-                {t.status[s]}
-              </option>
-            ))}
-          </select>
-        </div>
+        {withStatus && (
+          <div className="space-y-1">
+            <label htmlFor="status" className={labelClass}>
+              {t.task.status}
+            </label>
+            <select
+              id="status"
+              name="status"
+              defaultValue={defaults.status ?? "TODO"}
+              className={inputClass}
+            >
+              {STATUS_ORDER.map((s) => (
+                <option key={s} value={s}>
+                  {t.status[s]}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <div className="space-y-1">
           <label htmlFor="priority" className={labelClass}>

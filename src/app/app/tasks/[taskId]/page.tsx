@@ -257,6 +257,7 @@ export default async function TaskDetailPage({
           <TaskForm
             action={updateTask}
             members={members}
+            withStatus
             hidden={{ taskId: task.id }}
             defaults={{
               title: task.title,
