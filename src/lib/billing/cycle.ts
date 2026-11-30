@@ -236,6 +236,12 @@ export async function runNightlyForWorkspace(
     for (const g of byMonth.values()) {
       // N'émettre que pour un mois civil terminé (son dernier segment est clos).
       if (today.getTime() < g.periodEnd.getTime()) continue;
+      // Facture à 0 € (usage ≤ franchise FREE_SEATS) : réputée réglée dès
+      // l'émission. Créée PAID (paidAt = instant d'émission), elle apparaît
+      // « Payée · 0 € » à l'historique et ne peut jamais suspendre l'espace ni
+      // réclamer un paiement. Inutile de l'encaisser (Stripe est déjà no-op à
+      // 0 €), donc on ne la pousse pas dans createdInvoiceIds.
+      const isZero = g.amount <= 0;
       const invoice = await tx.invoice.create({
         data: {
           workspaceId: ws.id,
@@ -245,13 +251,15 @@ export async function runNightlyForWorkspace(
           // Échéance = le 15 du mois suivant le mois facturé (forward-only : les
           // factures déjà émises conservent leur ancienne échéance).
           dueAt: dueDateFor(g.periodStart),
+          status: isZero ? "PAID" : "PENDING",
+          paidAt: isZero ? today : null,
         },
       });
       await tx.billingSegment.updateMany({
         where: { id: { in: g.segIds } },
         data: { invoiceId: invoice.id },
       });
-      createdInvoiceIds.push(invoice.id);
+      if (!isZero) createdInvoiceIds.push(invoice.id);
       invoicesEmitted++;
     }
   });
@@ -363,14 +371,16 @@ export async function runNightly(now: Date = new Date()): Promise<void> {
 
 // Boucle de recouvrement : pose la coupure administrative (Workspace.suspendedAt)
 // sur tout espace ACTIF (non encore suspendu) ayant au moins une facture échue
-// (dueAt < today) impayée (status PENDING). Idempotente et ne LÈVE jamais la
+// (dueAt < today) impayée (status PENDING) ET non nulle (amountCents > 0). Une
+// facture à 0 € ne suspend jamais (elle est émise PAID ; cette garde couvre en
+// plus d'éventuelles 0 € PENDING héritées). Idempotente et ne LÈVE jamais la
 // coupure : la réouverture est réservée au superadmin (scripts/recouvrement.ts).
 // Renvoie le nombre d'espaces nouvellement suspendus.
 export async function runRecovery(today: Date): Promise<number> {
   const toSuspend = await prisma.workspace.findMany({
     where: {
       suspendedAt: null,
-      invoices: { some: { status: "PENDING", dueAt: { lt: today } } },
+      invoices: { some: { status: "PENDING", dueAt: { lt: today }, amountCents: { gt: 0 } } },
     },
     select: { id: true },
   });

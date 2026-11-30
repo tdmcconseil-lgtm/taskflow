@@ -22,12 +22,15 @@ export type OverdueInvoice = {
 };
 
 // Factures échues et impayées d'un espace, de la plus ancienne à la plus récente.
+// Une facture à 0 € est exclue (amountCents > 0) : elle est émise PAID et, même
+// restée PENDING par héritage, il n'y a rien à payer — elle ne doit donc jamais
+// être présentée « à régler ».
 export async function overdueInvoices(
   workspaceId: string,
   now: Date = new Date(),
 ): Promise<OverdueInvoice[]> {
   return prisma.invoice.findMany({
-    where: { workspaceId, status: "PENDING", dueAt: { lt: now } },
+    where: { workspaceId, status: "PENDING", dueAt: { lt: now }, amountCents: { gt: 0 } },
     orderBy: { periodStart: "asc" },
     select: { id: true, periodStart: true, periodEnd: true, amountCents: true, dueAt: true },
   });
@@ -52,8 +55,15 @@ export async function settleInvoice(invoiceId: string): Promise<void> {
   }
 
   const now = new Date();
+  // Une facture à 0 € restée PENDING (héritage) ne doit pas empêcher la levée de
+  // la coupure : on ne compte que les échues NON nulles (amountCents > 0).
   const stillOverdue = await prisma.invoice.count({
-    where: { workspaceId: invoice.workspaceId, status: "PENDING", dueAt: { lt: now } },
+    where: {
+      workspaceId: invoice.workspaceId,
+      status: "PENDING",
+      dueAt: { lt: now },
+      amountCents: { gt: 0 },
+    },
   });
   if (stillOverdue === 0) {
     await prisma.workspace.updateMany({
