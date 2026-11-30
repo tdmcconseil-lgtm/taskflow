@@ -38,11 +38,23 @@ export async function ensureStripeCustomer(workspaceId: string): Promise<string>
 
   if (workspace.stripeCustomerId) {
     // Compléter l'e-mail d'un Customer préexistant qui n'en aurait pas (requis pour
-    // send_invoice). On ne touche pas à un e-mail déjà posé.
+    // send_invoice). On ne touche pas à un e-mail déjà posé. BEST-EFFORT : un échec
+    // Stripe transitoire sur ce complément ne doit PAS casser la mise en place de
+    // carte ni le paiement (avant, ce chemin ne faisait aucun appel réseau). On
+    // journalise et on continue : une vraie erreur Stripe sera de toute façon
+    // remontée par l'appel de paiement/prélèvement qui suit (même esprit que la
+    // reprise best-effort de chargeInvoiceViaStripe).
     if (billingEmail) {
-      const existing = await stripe.customers.retrieve(workspace.stripeCustomerId);
-      if (!existing.deleted && !existing.email) {
-        await stripe.customers.update(workspace.stripeCustomerId, { email: billingEmail });
+      try {
+        const existing = await stripe.customers.retrieve(workspace.stripeCustomerId);
+        if (!existing.deleted && !existing.email) {
+          await stripe.customers.update(workspace.stripeCustomerId, { email: billingEmail });
+        }
+      } catch (err) {
+        console.warn(
+          `ensureStripeCustomer: complément e-mail du Customer ${workspace.stripeCustomerId} ignoré (erreur Stripe)`,
+          err,
+        );
       }
     }
     return workspace.stripeCustomerId;
