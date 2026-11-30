@@ -338,13 +338,15 @@ model BillingSegment {
 
 // Statut d'une facture mensuelle.
 enum InvoiceStatus {
-  PENDING // émise, en attente de paiement (échéance à 30 j)
+  PENDING // émise, en attente de paiement (échéance : le 15 du mois suivant)
   PAID // paiement constaté
 }
 
 // --- Facture mensuelle (une par espace et par mois civil) ---
 // Agrégat des BillingSegment d'un mois civil terminé. Émise au traitement de nuit
-// du 1er du mois suivant, terme échu, avec une échéance de paiement à 30 jours.
+// du 1er du mois suivant, terme échu, avec une échéance de paiement au 15 du mois
+// suivant le mois facturé (les factures émises avant ce changement conservent leur
+// ancienne échéance — bascule « forward-only »).
 // Le détail nominatif des utilisateurs est recalculé à la demande depuis le
 // journal d'appartenance (pas de snapshot) ; le montant, lui, est figé ici.
 model Invoice {
@@ -354,7 +356,7 @@ model Invoice {
   amountCents Int           // agrégat des segments du mois
   status      InvoiceStatus @default(PENDING)
   issuedAt    DateTime      @default(now())
-  dueAt       DateTime      // échéance de paiement (fin de mois + 30 j)
+  dueAt       DateTime      // échéance de paiement (15 du mois suivant le mois facturé)
   paidAt      DateTime?     // horodatage du paiement constaté (null tant qu'impayé)
   createdAt   DateTime      @default(now())
   // Facture Stripe miroir (null = pas encore créée côté Stripe, ou espace sans

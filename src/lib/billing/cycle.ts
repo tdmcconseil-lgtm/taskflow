@@ -29,8 +29,6 @@ import { chargeInvoiceViaStripe } from "@/lib/billing/stripe-charge";
 import { billableSeats, type WorkspacePlan } from "@/lib/plans";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-// Échéance d'une facture mensuelle : 30 jours après la fin du mois facturé.
-const INVOICE_DUE_DAYS = 30;
 
 // Prorata base 30, plafonné à 1 (jamais plus d'un mois plein, même sur 31 jours).
 export function prorata(days: number): number {
@@ -63,6 +61,15 @@ export function monthStart(d: Date): Date {
 // Premier jour (minuit UTC) du mois civil SUIVANT celui de `d`.
 export function nextMonthStart(d: Date): Date {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+}
+
+// Échéance de paiement d'une facture mensuelle : le 15 du mois qui SUIT le mois
+// facturé, à minuit UTC (même convention que monthStart/nextMonthStart). Le mois
+// facturé est déduit de `periodStart` (1er du mois facturé) pour éviter toute
+// ambiguïté sur la borne exclusive `periodEnd`. Date.UTC gère le passage d'année
+// (décembre facturé → échéance le 15 janvier suivant).
+export function dueDateFor(periodStart: Date): Date {
+  return new Date(Date.UTC(periodStart.getUTCFullYear(), periodStart.getUTCMonth() + 1, 15));
 }
 
 export type BillingState = {
@@ -229,20 +236,30 @@ export async function runNightlyForWorkspace(
     for (const g of byMonth.values()) {
       // N'émettre que pour un mois civil terminé (son dernier segment est clos).
       if (today.getTime() < g.periodEnd.getTime()) continue;
+      // Facture à 0 € (usage ≤ franchise FREE_SEATS) : réputée réglée dès
+      // l'émission. Créée PAID (paidAt = instant d'émission), elle apparaît
+      // « Payée · 0 € » à l'historique et ne peut jamais suspendre l'espace ni
+      // réclamer un paiement. Inutile de l'encaisser (Stripe est déjà no-op à
+      // 0 €), donc on ne la pousse pas dans createdInvoiceIds.
+      const isZero = g.amount <= 0;
       const invoice = await tx.invoice.create({
         data: {
           workspaceId: ws.id,
           periodStart: g.periodStart,
           periodEnd: g.periodEnd,
           amountCents: g.amount,
-          dueAt: new Date(g.periodEnd.getTime() + INVOICE_DUE_DAYS * DAY_MS),
+          // Échéance = le 15 du mois suivant le mois facturé (forward-only : les
+          // factures déjà émises conservent leur ancienne échéance).
+          dueAt: dueDateFor(g.periodStart),
+          status: isZero ? "PAID" : "PENDING",
+          paidAt: isZero ? today : null,
         },
       });
       await tx.billingSegment.updateMany({
         where: { id: { in: g.segIds } },
         data: { invoiceId: invoice.id },
       });
-      createdInvoiceIds.push(invoice.id);
+      if (!isZero) createdInvoiceIds.push(invoice.id);
       invoicesEmitted++;
     }
   });
@@ -354,14 +371,16 @@ export async function runNightly(now: Date = new Date()): Promise<void> {
 
 // Boucle de recouvrement : pose la coupure administrative (Workspace.suspendedAt)
 // sur tout espace ACTIF (non encore suspendu) ayant au moins une facture échue
-// (dueAt < today) impayée (status PENDING). Idempotente et ne LÈVE jamais la
+// (dueAt < today) impayée (status PENDING) ET non nulle (amountCents > 0). Une
+// facture à 0 € ne suspend jamais (elle est émise PAID ; cette garde couvre en
+// plus d'éventuelles 0 € PENDING héritées). Idempotente et ne LÈVE jamais la
 // coupure : la réouverture est réservée au superadmin (scripts/recouvrement.ts).
 // Renvoie le nombre d'espaces nouvellement suspendus.
 export async function runRecovery(today: Date): Promise<number> {
   const toSuspend = await prisma.workspace.findMany({
     where: {
       suspendedAt: null,
-      invoices: { some: { status: "PENDING", dueAt: { lt: today } } },
+      invoices: { some: { status: "PENDING", dueAt: { lt: today }, amountCents: { gt: 0 } } },
     },
     select: { id: true },
   });

@@ -679,11 +679,13 @@ const it: Dictionary = {
   suspended: {
     title: "Spazio di lavoro sospeso",
     adminLead:
-      "Una o più fatture sono scadute. Saldale tramite bonifico per ripristinare l'accesso del tuo team: lo spazio di lavoro viene riattivato una volta confermato il pagamento.",
+      "Una o più fatture mensili sono scadute e non pagate. La fattura del mese precedente deve essere saldata per ripristinare l'accesso del tuo team: saldala direttamente qui sotto per riattivare subito lo spazio di lavoro.",
     memberLead:
-      "L'accesso a questo spazio di lavoro è temporaneamente sospeso a causa di una fattura non pagata. Un amministratore dello spazio di lavoro deve regolarizzarla.",
+      "L'accesso a questo spazio di lavoro è temporaneamente sospeso: la fattura del mese precedente non è stata pagata. Un amministratore dello spazio di lavoro deve saldarla per ripristinare l'accesso — contattane uno qui sotto.",
     invoicesTitle: "Fatture scadute",
     overdueSince: "scaduta dal {date}",
+    pay: "Paga",
+    adminsTitle: "Amministratori da contattare",
   },
   documents: {
     projectDocuments: "Documenti del progetto",

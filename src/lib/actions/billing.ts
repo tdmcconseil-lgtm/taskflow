@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/dal";
 import { ensureAdmin } from "@/lib/auth/guards";
 import { prisma } from "@/lib/prisma";
@@ -37,6 +38,11 @@ export async function payInvoice(formData: FormData): Promise<void> {
   // PLACEHOLDER (démo) : règlement simulé, aucun débit réel. À remplacer par la
   // redirection vers la page de paiement Stripe (cf. en-tête).
   await settleInvoice(invoice.id);
+
+  // Rafraîchit le cache de l'espace : si ce règlement a levé la coupure (plus
+  // aucune facture échue), la redirection vers le détail doit montrer l'espace
+  // réactivé, et non une vue encore perçue comme suspendue (cache de route).
+  revalidatePath(`/app/workspaces/${workspaceId}`);
 
   redirect(detail);
 }

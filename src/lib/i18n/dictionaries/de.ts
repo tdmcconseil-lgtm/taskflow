@@ -679,11 +679,13 @@ const de: Dictionary = {
   suspended: {
     title: "Arbeitsbereich gesperrt",
     adminLead:
-      "Eine oder mehrere Rechnungen sind überfällig. Begleiche sie per Überweisung, um deinem Team den Zugang wiederherzustellen: Der Arbeitsbereich wird reaktiviert, sobald die Zahlung bestätigt ist.",
+      "Eine oder mehrere Monatsrechnungen sind überfällig und unbezahlt. Die Rechnung des Vormonats muss beglichen werden, um deinem Team den Zugang wiederherzustellen: Begleiche sie direkt unten, um den Arbeitsbereich sofort zu reaktivieren.",
     memberLead:
-      "Der Zugang zu diesem Arbeitsbereich ist wegen einer unbezahlten Rechnung vorübergehend gesperrt. Ein Administrator des Arbeitsbereichs muss sie begleichen.",
+      "Der Zugang zu diesem Arbeitsbereich ist vorübergehend gesperrt: Die Rechnung des Vormonats wurde nicht bezahlt. Ein Administrator des Arbeitsbereichs muss sie begleichen, um den Zugang wiederherzustellen — kontaktiere unten eine dieser Personen.",
     invoicesTitle: "Überfällige Rechnungen",
     overdueSince: "überfällig seit {date}",
+    pay: "Bezahlen",
+    adminsTitle: "Zu kontaktierende Administratoren",
   },
   documents: {
     projectDocuments: "Projektdokumente",

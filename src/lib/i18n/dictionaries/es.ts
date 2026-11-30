@@ -679,11 +679,13 @@ const es: Dictionary = {
   suspended: {
     title: "Espacio suspendido",
     adminLead:
-      "Una o varias facturas están vencidas. Págalas por transferencia para restablecer el acceso de tu equipo: el espacio se reactiva una vez confirmado el pago.",
+      "Una o varias facturas mensuales están vencidas e impagadas. La factura del mes anterior debe pagarse para restablecer el acceso de tu equipo: págala directamente aquí abajo para reactivar el espacio de inmediato.",
     memberLead:
-      "El acceso a este espacio está suspendido temporalmente por una factura impagada. Un administrador del espacio debe regularizar la situación.",
+      "El acceso a este espacio está suspendido temporalmente: la factura del mes anterior no se ha pagado. Un administrador del espacio debe pagarla para restablecer el acceso; contacta con uno de ellos aquí abajo.",
     invoicesTitle: "Facturas vencidas",
     overdueSince: "vencida el {date}",
+    pay: "Pagar",
+    adminsTitle: "Administradores a contactar",
   },
   documents: {
     projectDocuments: "Documentos del proyecto",

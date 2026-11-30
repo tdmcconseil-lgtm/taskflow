@@ -34,11 +34,32 @@ export default async function WorkspaceLayout({
   if (!workspace?.suspendedAt) return <>{children}</>;
 
   const isAdmin = membership.role === "OWNER" || membership.role === "ADMIN";
-  const [t, locale, overdue] = await Promise.all([
+  const [t, locale, overdue, adminMembers] = await Promise.all([
     getDictionary(),
     getLocale(),
-    // Factures échues affichées (lecture seule) à l'administrateur pour régler.
+    // Factures échues affichées à l'administrateur, chacune avec un bouton « Payer ».
     isAdmin ? overdueInvoices(workspaceId) : Promise.resolve([]),
+    // Administrateurs de l'espace (OWNER + ADMIN, actifs) : leurs emails sont
+    // montrés à TOUS les membres (y compris non-admin) pour savoir qui relancer.
+    prisma.membership.findMany({
+      where: {
+        workspaceId,
+        deactivatedAt: null,
+        OR: [{ role: "OWNER" }, { role: "ADMIN" }],
+      },
+      select: { user: { select: { name: true, email: true } } },
+      orderBy: { createdAt: "asc" },
+    }),
   ]);
-  return <SuspendedNotice t={t} locale={locale} isAdmin={isAdmin} invoices={overdue} />;
+  const admins = adminMembers.map((m) => ({ name: m.user.name, email: m.user.email }));
+  return (
+    <SuspendedNotice
+      t={t}
+      locale={locale}
+      isAdmin={isAdmin}
+      workspaceId={workspaceId}
+      invoices={overdue}
+      admins={admins}
+    />
+  );
 }
