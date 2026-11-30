@@ -50,9 +50,7 @@ export default async function WorkspaceAdminPage({
   const justArchived = sp.archived === "1";
   // Changement de formule bloqué faute de plafond couvrant les membres actuels.
   const planError =
-    sp.planError === "budgetCapUnset" ||
-    sp.planError === "seatLimitReached" ||
-    sp.planError === "paidPlanMinSeats"
+    sp.planError === "budgetCapUnset" || sp.planError === "seatLimitReached"
       ? sp.planError
       : null;
   const triedPlan =

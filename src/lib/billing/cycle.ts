@@ -26,7 +26,7 @@ import { prisma } from "@/lib/prisma";
 import { isPaidPlan, unitPriceCents } from "@/lib/billing/budget";
 import { billableUserCount } from "@/lib/billing/usage";
 import { chargeInvoiceViaStripe } from "@/lib/billing/stripe-charge";
-import { FREE_SEATS, billableSeats, type WorkspacePlan } from "@/lib/plans";
+import { billableSeats, type WorkspacePlan } from "@/lib/plans";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Échéance d'une facture mensuelle : 30 jours après la fin du mois facturé.
@@ -149,22 +149,13 @@ export async function runNightlyForWorkspace(
   ws: WorkspaceBilling,
   today: Date,
 ): Promise<number> {
-  // Rétrogradation automatique vers l'offre gratuite (décision produit) : un espace
-  // PAYANT dont le nombre d'utilisateurs actifs est retombé dans la franchise
-  // (≤ FREE_SEATS) ne facture plus rien ; plutôt que de le maintenir en payant à
-  // 0 €, on le repasse en Gratuit. On synthétise un changement d'offre en attente
-  // vers FREE, traité comme tout changement (clôture du segment payant au prorata,
-  // bascule le soir même). La décision se prend au traitement de nuit, sur le
-  // nombre d'actifs COURANT : une équipe repassée au-dessus de la franchise entre
-  // le départ d'un membre et la nuit n'est donc jamais rétrogradée à tort. Un choix
-  // explicite déjà en attente (p.ex. une montée d'offre) n'est pas écrasé.
-  let pendingPlan = ws.pendingPlan;
-  if (isPaidPlan(ws.plan) && pendingPlan == null) {
-    const activeNow = await prisma.membership.count({
-      where: { workspaceId: ws.id, deactivatedAt: null },
-    });
-    if (activeNow <= FREE_SEATS) pendingPlan = "FREE";
-  }
+  // Pas de rétrogradation automatique : un espace PAYANT le reste même si ses
+  // utilisateurs actifs retombent dans la franchise (≤ FREE_SEATS). La facture est
+  // alors nulle (sièges facturés = max(0, actifs − FREE_SEATS) = 0), donc le
+  // maintenir en payant n'a aucun impact financier et respecte le choix explicite
+  // du propriétaire. Seul un changement d'offre que l'utilisateur a lui-même mis en
+  // attente est appliqué ici.
+  const pendingPlan = ws.pendingPlan;
 
   const plan = planNightly(
     { plan: ws.plan, segmentStart: ws.billingCycleStart, pendingPlan },
