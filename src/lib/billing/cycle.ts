@@ -29,8 +29,6 @@ import { chargeInvoiceViaStripe } from "@/lib/billing/stripe-charge";
 import { billableSeats, type WorkspacePlan } from "@/lib/plans";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-// Échéance d'une facture mensuelle : 30 jours après la fin du mois facturé.
-const INVOICE_DUE_DAYS = 30;
 
 // Prorata base 30, plafonné à 1 (jamais plus d'un mois plein, même sur 31 jours).
 export function prorata(days: number): number {
@@ -63,6 +61,15 @@ export function monthStart(d: Date): Date {
 // Premier jour (minuit UTC) du mois civil SUIVANT celui de `d`.
 export function nextMonthStart(d: Date): Date {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+}
+
+// Échéance de paiement d'une facture mensuelle : le 15 du mois qui SUIT le mois
+// facturé, à minuit UTC (même convention que monthStart/nextMonthStart). Le mois
+// facturé est déduit de `periodStart` (1er du mois facturé) pour éviter toute
+// ambiguïté sur la borne exclusive `periodEnd`. Date.UTC gère le passage d'année
+// (décembre facturé → échéance le 15 janvier suivant).
+export function dueDateFor(periodStart: Date): Date {
+  return new Date(Date.UTC(periodStart.getUTCFullYear(), periodStart.getUTCMonth() + 1, 15));
 }
 
 export type BillingState = {
@@ -235,7 +242,9 @@ export async function runNightlyForWorkspace(
           periodStart: g.periodStart,
           periodEnd: g.periodEnd,
           amountCents: g.amount,
-          dueAt: new Date(g.periodEnd.getTime() + INVOICE_DUE_DAYS * DAY_MS),
+          // Échéance = le 15 du mois suivant le mois facturé (forward-only : les
+          // factures déjà émises conservent leur ancienne échéance).
+          dueAt: dueDateFor(g.periodStart),
         },
       });
       await tx.billingSegment.updateMany({

@@ -699,11 +699,13 @@ const fr = {
   suspended: {
     title: "Espace suspendu",
     adminLead:
-      "Une ou plusieurs factures sont échues. Réglez-les par virement pour rétablir l'accès de votre équipe : l'espace sera réactivé une fois le paiement constaté.",
+      "Une ou plusieurs factures mensuelles sont échues et impayées. La facture du mois précédent doit être réglée pour rétablir l'accès de votre équipe : réglez-la directement ci-dessous pour réactiver immédiatement l'espace.",
     memberLead:
-      "L'accès à cet espace est temporairement suspendu en raison d'une facture impayée. Un administrateur de l'espace doit régulariser la situation.",
+      "L'accès à cet espace est temporairement suspendu : la facture du mois précédent n'a pas été réglée. Un administrateur de l'espace doit la régler pour rétablir l'accès — contactez l'un d'eux ci-dessous.",
     invoicesTitle: "Factures échues",
     overdueSince: "échéance dépassée le {date}",
+    pay: "Payer",
+    adminsTitle: "Administrateurs à contacter",
   },
   documents: {
     projectDocuments: "Documents du projet",

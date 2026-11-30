@@ -679,11 +679,13 @@ const en: Dictionary = {
   suspended: {
     title: "Workspace suspended",
     adminLead:
-      "One or more invoices are overdue. Settle them by bank transfer to restore access for your team: the workspace is reactivated once the payment is confirmed.",
+      "One or more monthly invoices are overdue and unpaid. The previous month's invoice must be settled to restore access for your team: pay it directly below to reactivate the workspace immediately.",
     memberLead:
-      "Access to this workspace is temporarily suspended because of an unpaid invoice. A workspace administrator needs to settle it.",
+      "Access to this workspace is temporarily suspended: the previous month's invoice has not been paid. A workspace administrator must settle it to restore access — contact one of them below.",
     invoicesTitle: "Overdue invoices",
     overdueSince: "overdue since {date}",
+    pay: "Pay",
+    adminsTitle: "Administrators to contact",
   },
   documents: {
     projectDocuments: "Project documents",
