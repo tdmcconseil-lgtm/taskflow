@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { PriorityBadge } from "@/components/badges";
 import { TypeIcon } from "@/components/TypeIcon";
+import { EyeIcon } from "@/components/EyeIcon";
 import { TaskControls } from "@/components/TaskControls";
 import { DescriptionPreview } from "@/components/DescriptionPreview";
 import { UserAvatar } from "@/components/UserAvatar";
@@ -32,8 +33,12 @@ export function TaskRow({ node, followed = false }: { node: TaskNode; followed?:
               {node.title}
             </Link>
             {followed && (
-              <span className="shrink-0" title={t.task.subscribed} aria-label={t.task.subscribed}>
-                👁
+              <span
+                className="shrink-0 text-indigo-600 dark:text-indigo-400"
+                title={t.task.subscribed}
+                aria-label={t.task.subscribed}
+              >
+                <EyeIcon className="h-[18px] w-[18px]" />
               </span>
             )}
           </div>

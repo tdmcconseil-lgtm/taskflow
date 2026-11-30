@@ -7,7 +7,7 @@ import { getDictionary, getLocale } from "@/lib/i18n/server";
 import { prisma } from "@/lib/prisma";
 import { linkify } from "@/lib/linkify";
 import { PriorityBadge } from "@/components/badges";
-import { StatusSelect } from "@/components/StatusSelect";
+import { EyeIcon, EyeOffIcon } from "@/components/EyeIcon";
 import { DeleteTaskButton } from "@/components/DeleteTaskButton";
 import { TaskTabs } from "@/components/TaskTabs";
 import { ScrollToTarget } from "@/components/ScrollToTarget";
@@ -263,6 +263,7 @@ export default async function TaskDetailPage({
               description: task.description ?? undefined,
               assigneeId: task.assigneeId ?? undefined,
               priority: task.priority,
+              status: task.status,
               dueDate: task.dueDate ? task.dueDate.toISOString().slice(0, 10) : undefined,
             }}
             submitLabel={t.task.save}
@@ -363,17 +364,16 @@ export default async function TaskDetailPage({
             <button
               type="submit"
               title={isFollowing ? t.task.unsubscribeTitle : t.task.subscribeTitle}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition ${
-                isFollowing
-                  ? "border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400"
-                  : "border-zinc-300 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
-              }`}
+              aria-label={isFollowing ? t.task.unsubscribeTitle : t.task.subscribeTitle}
+              className="inline-flex items-center transition hover:opacity-70"
             >
-              <span aria-hidden>👁</span>
-              <span>{isFollowing ? t.task.subscribed : t.task.subscribe}</span>
+              {isFollowing ? (
+                <EyeIcon className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+              ) : (
+                <EyeOffIcon className="h-6 w-6 text-zinc-300 dark:text-zinc-600" />
+              )}
             </button>
           </form>
-          <StatusSelect taskId={task.id} status={task.status} />
           {canManageMembers && (
             <ButtonLink href={`/app/tasks/${task.id}/members`} variant="secondary">
               {t.task.projectMembers}
