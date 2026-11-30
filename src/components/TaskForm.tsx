@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { SubmitButton } from "@/components/SubmitButton";
 import { inputClass, labelClass, errorClass } from "@/components/ui";
 import type { FormState } from "@/lib/actions/tasks";
+import { STATUS_ORDER } from "@/lib/labels";
 import { useT } from "@/lib/i18n/context";
 
 type Member = { id: string; name: string };
@@ -14,6 +15,7 @@ type TaskDefaults = {
   description?: string;
   assigneeId?: string;
   priority?: string;
+  status?: string;
   dueDate?: string;
 };
 
@@ -86,6 +88,24 @@ export function TaskForm({
             {members.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor="status" className={labelClass}>
+            {t.task.status}
+          </label>
+          <select
+            id="status"
+            name="status"
+            defaultValue={defaults.status ?? "TODO"}
+            className={inputClass}
+          >
+            {STATUS_ORDER.map((s) => (
+              <option key={s} value={s}>
+                {t.status[s]}
               </option>
             ))}
           </select>

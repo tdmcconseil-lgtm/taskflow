@@ -55,6 +55,9 @@ const createSchema = z.object({
   description: z.string().trim().max(5000).optional(),
   assigneeId: z.string().optional(),
   priority: z.enum(PRIORITIES).default("MEDIUM"),
+  // Statut initial de la tâche. Défaut TODO → un formulaire de création sans
+  // champ statut (ex. ajout rapide de sous-tâche) reste rétro-compatible.
+  status: z.enum(STATUSES).default("TODO"),
   dueDate: z.string().optional(),
 });
 
@@ -68,6 +71,7 @@ export async function createTask(_prev: FormState, formData: FormData): Promise<
     description: formData.get("description") || undefined,
     assigneeId: formData.get("assigneeId") || undefined,
     priority: formData.get("priority") || undefined,
+    status: formData.get("status") || undefined,
     dueDate: formData.get("dueDate") || undefined,
   });
   if (!parsed.success) {
@@ -131,6 +135,11 @@ export async function createTask(_prev: FormState, formData: FormData): Promise<
       title: parsed.data.title,
       description: parsed.data.description,
       priority: parsed.data.priority,
+      // Statut initial choisi au formulaire (défaut TODO). Pas de garde
+      // « sous-tâches non terminées » (une tâche neuve n'a pas d'enfants), ni
+      // de log STATUS_CHANGED (c'est le statut de départ, pas un changement).
+      status: parsed.data.status,
+      completedAt: parsed.data.status === "DONE" ? new Date() : null,
       workspaceId,
       createdById: user.id,
       assigneeId,
@@ -193,6 +202,7 @@ const updateSchema = z.object({
   taskId: z.string().min(1),
   title: z.string().trim().min(1, "titleRequired"),
   priority: z.enum(PRIORITIES),
+  status: z.enum(STATUSES),
 });
 
 export async function updateTask(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -202,6 +212,7 @@ export async function updateTask(_prev: FormState, formData: FormData): Promise<
     taskId: formData.get("taskId"),
     title: formData.get("title"),
     priority: formData.get("priority") || undefined,
+    status: formData.get("status") || undefined,
   });
   if (!parsed.success) {
     return { error: zodError(t, parsed.error.issues[0]?.message) };
@@ -215,6 +226,7 @@ export async function updateTask(_prev: FormState, formData: FormData): Promise<
       title: true,
       description: true,
       priority: true,
+      status: true,
       dueDate: true,
       assigneeId: true,
       assignee: { select: { name: true } },
@@ -223,6 +235,23 @@ export async function updateTask(_prev: FormState, formData: FormData): Promise<
   if (!old) return { error: t.errors.taskNotFound };
   if (!(await getMembership(user.id, old.workspaceId))) return { error: t.errors.accessDenied };
   if (!(await canAccessTask(user.id, old.id))) return { error: t.errors.accessDenied };
+
+  // On ne peut pas clôturer une tâche tant qu'elle a des sous-tâches non
+  // terminées (même garde que le changement de statut en lecture).
+  const statusChanged = old.status !== parsed.data.status;
+  if (statusChanged && parsed.data.status === "DONE") {
+    const unfinished = await prisma.task.count({
+      where: { parentId: old.id, status: { not: "DONE" } },
+    });
+    if (unfinished > 0) {
+      return {
+        error:
+          unfinished === 1
+            ? t.errors.cannotCloseOne
+            : t.errors.cannotCloseMany.replace("{n}", String(unfinished)),
+      };
+    }
+  }
 
   // Champs facultatifs : une valeur vide efface le champ.
   const description = String(formData.get("description") ?? "").trim() || null;
@@ -248,7 +277,19 @@ export async function updateTask(_prev: FormState, formData: FormData): Promise<
 
   await prisma.task.update({
     where: { id: old.id },
-    data: { title: parsed.data.title, description, priority: parsed.data.priority, assigneeId, dueDate },
+    data: {
+      title: parsed.data.title,
+      description,
+      priority: parsed.data.priority,
+      status: parsed.data.status,
+      assigneeId,
+      dueDate,
+      // completedAt suit le passage à/depuis DONE, sans l'écraser si le statut
+      // n'a pas changé lors de cette édition.
+      ...(statusChanged
+        ? { completedAt: parsed.data.status === "DONE" ? new Date() : null }
+        : {}),
+    },
   });
 
   // Être assigné à une tâche la fait suivre et ouvre l'accès au projet.
@@ -268,6 +309,9 @@ export async function updateTask(_prev: FormState, formData: FormData): Promise<
   }
   if (old.priority !== parsed.data.priority) {
     await logActivity({ taskId: old.id, actorId: user.id, type: "PRIORITY_CHANGED", fromValue: old.priority, toValue: parsed.data.priority, groupId });
+  }
+  if (statusChanged) {
+    await logActivity({ taskId: old.id, actorId: user.id, type: "STATUS_CHANGED", fromValue: old.status, toValue: parsed.data.status, groupId });
   }
   const oldDue = old.dueDate ? old.dueDate.getTime() : null;
   const newDue = dueDate ? dueDate.getTime() : null;

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PriorityBadge } from "@/components/badges";
 import { TypeIcon } from "@/components/TypeIcon";
+import { EyeIcon } from "@/components/EyeIcon";
 import { UserAvatar } from "@/components/UserAvatar";
 import { TaskControls } from "@/components/TaskControls";
 import { DescriptionPreview } from "@/components/DescriptionPreview";
@@ -109,8 +110,12 @@ export function ReorderableSubtasks({
                   {t.title}
                 </Link>
                 {t.followed && (
-                  <span className="shrink-0" title={dict.task.subscribed} aria-label={dict.task.subscribed}>
-                    👁
+                  <span
+                    className="shrink-0 text-indigo-600 dark:text-indigo-400"
+                    title={dict.task.subscribed}
+                    aria-label={dict.task.subscribed}
+                  >
+                    <EyeIcon className="h-[18px] w-[18px]" />
                   </span>
                 )}
               </div>
