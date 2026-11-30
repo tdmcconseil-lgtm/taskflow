@@ -55,6 +55,9 @@ const createSchema = z.object({
   description: z.string().trim().max(5000).optional(),
   assigneeId: z.string().optional(),
   priority: z.enum(PRIORITIES).default("MEDIUM"),
+  // Statut initial de la tâche. Défaut TODO → un formulaire de création sans
+  // champ statut (ex. ajout rapide de sous-tâche) reste rétro-compatible.
+  status: z.enum(STATUSES).default("TODO"),
   dueDate: z.string().optional(),
 });
 
@@ -68,6 +71,7 @@ export async function createTask(_prev: FormState, formData: FormData): Promise<
     description: formData.get("description") || undefined,
     assigneeId: formData.get("assigneeId") || undefined,
     priority: formData.get("priority") || undefined,
+    status: formData.get("status") || undefined,
     dueDate: formData.get("dueDate") || undefined,
   });
   if (!parsed.success) {
@@ -131,6 +135,11 @@ export async function createTask(_prev: FormState, formData: FormData): Promise<
       title: parsed.data.title,
       description: parsed.data.description,
       priority: parsed.data.priority,
+      // Statut initial choisi au formulaire (défaut TODO). Pas de garde
+      // « sous-tâches non terminées » (une tâche neuve n'a pas d'enfants), ni
+      // de log STATUS_CHANGED (c'est le statut de départ, pas un changement).
+      status: parsed.data.status,
+      completedAt: parsed.data.status === "DONE" ? new Date() : null,
       workspaceId,
       createdById: user.id,
       assigneeId,
