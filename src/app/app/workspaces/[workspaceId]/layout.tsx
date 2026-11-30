@@ -3,6 +3,7 @@ import { requireUser, getMembership } from "@/lib/auth/dal";
 import { prisma } from "@/lib/prisma";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 import { overdueInvoices } from "@/lib/billing/suspension";
+import { isStripeConfigured } from "@/lib/billing/stripe";
 import { SuspendedNotice } from "@/components/SuspendedNotice";
 
 // Point d'entrée commun à toutes les pages d'un espace : applique la COUPURE
@@ -60,6 +61,7 @@ export default async function WorkspaceLayout({
       workspaceId={workspaceId}
       invoices={overdue}
       admins={admins}
+      stripeConfigured={isStripeConfigured()}
     />
   );
 }
