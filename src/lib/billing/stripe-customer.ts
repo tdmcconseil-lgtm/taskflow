@@ -1,9 +1,15 @@
 import { prisma } from "@/lib/prisma";
 import { requireStripe } from "@/lib/billing/stripe";
 
-// Garantit qu'un espace possède un Customer Stripe et renvoie son id.
-// Idempotent : réutilise Workspace.stripeCustomerId s'il existe, sinon crée le
-// Customer (nom, e-mail de contact et workspaceId en metadata) puis l'enregistre.
+// Garantit qu'un espace possède un Customer Stripe (avec un e-mail de facturation)
+// et renvoie son id. Idempotent : réutilise Workspace.stripeCustomerId s'il existe,
+// sinon crée le Customer (nom, e-mail et workspaceId en metadata) puis l'enregistre.
+//
+// L'e-mail est REQUIS par Stripe pour le paiement manuel via facture hébergée
+// (collection_method "send_invoice"). On le dérive du profil d'organisation
+// (contactEmail) et, à défaut, de l'e-mail du propriétaire de l'espace. Si un
+// Customer existait déjà sans e-mail (créé avant cette garantie), on le complète.
+//
 // L'appelant doit s'assurer que Stripe est configuré (sinon requireStripe lève).
 export async function ensureStripeCustomer(workspaceId: string): Promise<string> {
   const workspace = await prisma.workspace.findUnique({
@@ -13,15 +19,38 @@ export async function ensureStripeCustomer(workspaceId: string): Promise<string>
       name: true,
       stripeCustomerId: true,
       organizationProfile: { select: { legalName: true, contactEmail: true } },
+      // Propriétaire de l'espace : e-mail de repli pour la facturation Stripe.
+      members: {
+        where: { role: "OWNER", deactivatedAt: null },
+        select: { user: { select: { email: true } } },
+        orderBy: { createdAt: "asc" },
+        take: 1,
+      },
     },
   });
   if (!workspace) throw new Error(`Espace introuvable : ${workspaceId}`);
-  if (workspace.stripeCustomerId) return workspace.stripeCustomerId;
 
   const stripe = requireStripe();
+  const billingEmail =
+    workspace.organizationProfile?.contactEmail ??
+    workspace.members[0]?.user.email ??
+    undefined;
+
+  if (workspace.stripeCustomerId) {
+    // Compléter l'e-mail d'un Customer préexistant qui n'en aurait pas (requis pour
+    // send_invoice). On ne touche pas à un e-mail déjà posé.
+    if (billingEmail) {
+      const existing = await stripe.customers.retrieve(workspace.stripeCustomerId);
+      if (!existing.deleted && !existing.email) {
+        await stripe.customers.update(workspace.stripeCustomerId, { email: billingEmail });
+      }
+    }
+    return workspace.stripeCustomerId;
+  }
+
   const customer = await stripe.customers.create({
     name: workspace.organizationProfile?.legalName ?? workspace.name,
-    email: workspace.organizationProfile?.contactEmail ?? undefined,
+    email: billingEmail,
     metadata: { workspaceId: workspace.id },
   });
 
