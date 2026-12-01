@@ -4,6 +4,7 @@ import { type Locale } from "@/lib/i18n/config";
 import { formatDate, formatMonth } from "@/lib/labels";
 import { formatPrice, type WorkspacePlan } from "@/lib/plans";
 import { isPaidPlan, unitPriceCents } from "@/lib/billing/budget";
+import { getBillingNow } from "@/lib/billing/clock";
 import { startCardSetup } from "@/lib/actions/stripe";
 
 // Une facture présentée dans la liste : le mois en cours (montant estimé, pas
@@ -129,7 +130,9 @@ export function BillingInfo({
                       ) : (
                         (() => {
                           const overdue =
-                            inv.status === "PENDING" && inv.dueAt !== null && inv.dueAt.getTime() < Date.now();
+                            inv.status === "PENDING" &&
+                            inv.dueAt !== null &&
+                            inv.dueAt.getTime() < getBillingNow().getTime();
                           const cls =
                             inv.status === "PAID"
                               ? "bg-green-100 text-green-700 dark:bg-green-950/60 dark:text-green-300"

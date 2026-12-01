@@ -6,6 +6,7 @@
 // journal et on teste le chevauchement avec la période.
 
 import { prisma } from "@/lib/prisma";
+import { getBillingNow } from "@/lib/billing/clock";
 
 type Ev = { type: "ACTIVATED" | "DEACTIVATED"; at: Date };
 
@@ -127,7 +128,7 @@ export async function billableUsersDetailed(
 // segment payant en cours (ex. FREE) — rien à estimer.
 export function currentMonthPeriod(
   segmentStart: Date | null,
-  now: Date = new Date(),
+  now: Date = getBillingNow(),
 ): { start: Date; end: Date } | null {
   if (!segmentStart) return null;
   return { start: segmentStart, end: now };
