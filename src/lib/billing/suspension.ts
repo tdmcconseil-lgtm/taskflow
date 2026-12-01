@@ -12,6 +12,7 @@
 // levé au règlement — pas un état dérivé.
 
 import { prisma } from "@/lib/prisma";
+import { getBillingNow } from "@/lib/billing/clock";
 
 export type OverdueInvoice = {
   id: string;
@@ -27,7 +28,7 @@ export type OverdueInvoice = {
 // être présentée « à régler ».
 export async function overdueInvoices(
   workspaceId: string,
-  now: Date = new Date(),
+  now: Date = getBillingNow(),
 ): Promise<OverdueInvoice[]> {
   return prisma.invoice.findMany({
     where: { workspaceId, status: "PENDING", dueAt: { lt: now }, amountCents: { gt: 0 } },
@@ -50,10 +51,14 @@ export async function settleInvoice(invoiceId: string): Promise<void> {
   if (invoice.status !== "PAID") {
     await prisma.invoice.update({
       where: { id: invoice.id },
+      // paidAt = horodatage RÉEL du règlement (évènement réel, webhook/virement/
+      // paiement in-app) : volontairement NON branché sur getBillingNow(), même
+      // sous simulation de temps.
       data: { status: "PAID", paidAt: new Date() },
     });
   }
 
+  // Règlement = évènement réel → heure réelle (pas la machine à remonter le temps).
   const now = new Date();
   // Une facture à 0 € restée PENDING (héritage) ne doit pas empêcher la levée de
   // la coupure : on ne compte que les échues NON nulles (amountCents > 0).

@@ -26,6 +26,7 @@ import { prisma } from "@/lib/prisma";
 import { isPaidPlan, unitPriceCents } from "@/lib/billing/budget";
 import { billableUserCount } from "@/lib/billing/usage";
 import { chargeInvoiceViaStripe } from "@/lib/billing/stripe-charge";
+import { getBillingNow } from "@/lib/billing/clock";
 import { billableSeats, type WorkspacePlan } from "@/lib/plans";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -305,7 +306,7 @@ export function billingDay(now: Date, tz: string): Date {
 // Sert à estampiller une mise en attente pour garantir qu'un changement demandé
 // aujourd'hui ne sera appliqué qu'au traitement de nuit SUIVANT (« cette nuit »),
 // jamais le jour même (cf. lastBilledOn).
-export function currentBillingDay(now: Date = new Date()): Date {
+export function currentBillingDay(now: Date = getBillingNow()): Date {
   return billingDay(now, process.env.BILLING_TZ ?? "Europe/Paris");
 }
 
@@ -316,7 +317,7 @@ const globalForNightly = globalThis as unknown as { billingNightlyRunning?: bool
 // l'algorithme si l'espace n'a pas déjà été traité aujourd'hui (garde-fou
 // lastBilledOn). Idempotent : réexécuté le même jour, il ne refait rien. Heure et
 // fuseau configurables (BILLING_NIGHTLY_HOUR, BILLING_TZ) ; défaut 03h00 Europe/Paris.
-export async function runNightly(now: Date = new Date()): Promise<void> {
+export async function runNightly(now: Date = getBillingNow()): Promise<void> {
   const tz = process.env.BILLING_TZ ?? "Europe/Paris";
   const hour = Number.parseInt(process.env.BILLING_NIGHTLY_HOUR ?? "3", 10);
 

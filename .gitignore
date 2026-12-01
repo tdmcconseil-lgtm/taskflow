@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Prisma generated client (régénéré via `npm run db:generate`)
 /src/generated/
+
+# Machine à remonter le temps (facturation, DEV/LOCAL) : override d'horloge local
+.billing-time-machine.json

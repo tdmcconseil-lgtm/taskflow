@@ -8,6 +8,7 @@ import { formatMonth, formatDate } from "@/lib/labels";
 import { PLANS, type WorkspacePlan } from "@/lib/plans";
 import { IdeaAdminCard } from "@/components/superadmin/IdeaAdminCard";
 import { RecoveryCard } from "@/components/superadmin/RecoveryCard";
+import { TimeMachineCard } from "@/components/superadmin/TimeMachineCard";
 import {
   setIdeaStatus,
   addIdeaComment,
@@ -15,6 +16,14 @@ import {
   markInvoicePaid,
   reopenWorkspace,
 } from "@/lib/actions/superadmin";
+import {
+  setBillingDate,
+  advanceDays,
+  advanceMonth,
+  resetBillingClock,
+  runNightlyForClock,
+} from "@/lib/actions/billing-time-machine";
+import { getBillingNow, simulatedBillingNow, timeMachineEnabled } from "@/lib/billing/clock";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
@@ -35,8 +44,17 @@ export default async function SuperadminPage({ searchParams }: PageProps<"/app/s
   const locale = await getLocale();
   const t = await getDictionary(locale);
   const sp = await searchParams;
+  // Onglet « temps » visible UNIQUEMENT en dev/local armé (garde-fou dur). En
+  // prod, timeMachine est faux → ni onglet, ni panneau, ni route exploitable.
+  const timeMachine = timeMachineEnabled();
   const tab =
-    sp.tab === "stats" ? "stats" : sp.tab === "recouvrement" ? "recouvrement" : "idees";
+    sp.tab === "stats"
+      ? "stats"
+      : sp.tab === "recouvrement"
+        ? "recouvrement"
+        : sp.tab === "temps" && timeMachine
+          ? "temps"
+          : "idees";
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -55,9 +73,16 @@ export default async function SuperadminPage({ searchParams }: PageProps<"/app/s
         <TabLink href="/app/superadmin?tab=stats" active={tab === "stats"}>
           {t.superadmin.tabStats}
         </TabLink>
+        {timeMachine && (
+          <TabLink href="/app/superadmin?tab=temps" active={tab === "temps"}>
+            Temps (dev)
+          </TabLink>
+        )}
       </nav>
 
-      {tab === "idees" ? (
+      {tab === "temps" ? (
+        <TimeMachineAdmin locale={locale} />
+      ) : tab === "idees" ? (
         <IdeasAdmin locale={locale} t={t} />
       ) : tab === "recouvrement" ? (
         <RecoveryAdmin locale={locale} t={t} />
@@ -100,6 +125,34 @@ function TabLink({
 }
 
 type Dict = Awaited<ReturnType<typeof getDictionary>>;
+
+// --- Onglet Temps (machine à remonter le temps, DEV/LOCAL uniquement) ---
+// Rendu seulement quand timeMachineEnabled() est vrai (double verrou dur). Ne
+// touche jamais la base : l'horloge simulée vit dans un fichier local.
+function TimeMachineAdmin({ locale }: { locale: Locale }) {
+  const now = getBillingNow();
+  const simulated = simulatedBillingNow() !== null;
+  const label = formatDate(now, locale) ?? now.toISOString().slice(0, 10);
+  const dateValue = now.toISOString().slice(0, 10);
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        Simule l&apos;écoulement du temps pour dérouler le cycle de facturation (émission →
+        échéance → coupure) sans attendre un vrai mois. Totalement sans effet en préprod/prod.
+      </p>
+      <TimeMachineCard
+        simulated={simulated}
+        label={label}
+        dateValue={dateValue}
+        setDate={setBillingDate}
+        advanceDays={advanceDays}
+        advanceMonth={advanceMonth}
+        runNightly={runNightlyForClock}
+        reset={resetBillingClock}
+      />
+    </div>
+  );
+}
 
 // --- Onglet Idées ---
 async function IdeasAdmin({ locale, t }: { locale: Locale; t: Dict }) {
@@ -175,7 +228,9 @@ async function IdeasAdmin({ locale, t }: { locale: Locale; t: Dict }) {
 // (par facture) et, pour un espace suspendu, « Rouvrir sans paiement » (motif
 // obligatoire). Chaque action est journalisée (RecoveryAction).
 async function RecoveryAdmin({ locale, t }: { locale: Locale; t: Dict }) {
-  const now = new Date();
+  // « Maintenant » au sens facturation : sous la machine à remonter le temps
+  // (dev/local), la liste des factures échues reflète la date simulée.
+  const now = getBillingNow();
   const workspaces = await prisma.workspace.findMany({
     where: {
       OR: [
