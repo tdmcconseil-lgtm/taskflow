@@ -413,6 +413,7 @@ const en: Dictionary = {
   export: {
     button: "Export",
     colName: "Name",
+    colLevel: "Level",
     colPriority: "Importance",
     colDueDate: "Due date",
     colAssignee: "Assignee",

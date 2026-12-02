@@ -123,3 +123,17 @@ export function buildTaskIndex(
   }
   return { roots, byId };
 }
+
+// Profondeur ABSOLUE d'un nœud dans l'arbre (1-based) : le projet racine
+// (`parentId = null`) est au niveau 1, ses enfants au niveau 2, etc. Remonte la
+// chaîne des parents via `byId` (qui contient tout l'arbre de l'espace,
+// ancêtres inclus). Renvoie 0 si l'identifiant est absent de l'index.
+export function getNodeDepth(byId: Map<string, TaskNode>, id: string): number {
+  let depth = 0;
+  let current = byId.get(id);
+  while (current) {
+    depth += 1;
+    current = current.parentId ? byId.get(current.parentId) : undefined;
+  }
+  return depth;
+}

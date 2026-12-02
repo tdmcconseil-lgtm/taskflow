@@ -8,7 +8,7 @@ import { nonAdminProjectVisibility } from "@/lib/access";
 import { getDictionary } from "@/lib/i18n/server";
 import { buildTaskIndex, type RawTask, ASSIGNEE_SELECT } from "@/lib/task-tree";
 import { getUserOrder } from "@/lib/task-order";
-import { flattenTasks, tasksToCsv } from "@/lib/task-export";
+import { flattenTasksWithDepth, tasksToCsv } from "@/lib/task-export";
 import { csvDownloadResponse, slugify } from "@/lib/csv";
 
 export async function GET(
@@ -62,7 +62,9 @@ export async function GET(
     visibleRoots = roots.filter((r) => allowedIds.has(r.id));
   }
 
-  const tasks = flattenTasks(visibleRoots);
+  // Les racines visibles sont les projets = niveau absolu 1 ; la descente porte
+  // 2, 3, etc.
+  const tasks = flattenTasksWithDepth(visibleRoots, 1);
 
   const t = await getDictionary();
   const csv = tasksToCsv(tasks, t);

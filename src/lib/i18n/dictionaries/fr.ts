@@ -432,6 +432,7 @@ const fr = {
   export: {
     button: "Exporter",
     colName: "Nom",
+    colLevel: "Niveau",
     colPriority: "Importance",
     colDueDate: "Date de fin",
     colAssignee: "Responsable",

@@ -5,9 +5,9 @@ import { prisma } from "@/lib/prisma";
 import { requireUser, getMembership } from "@/lib/auth/dal";
 import { canAccessTask } from "@/lib/access";
 import { getDictionary } from "@/lib/i18n/server";
-import { buildTaskIndex, type RawTask, ASSIGNEE_SELECT } from "@/lib/task-tree";
+import { buildTaskIndex, getNodeDepth, type RawTask, ASSIGNEE_SELECT } from "@/lib/task-tree";
 import { getUserOrder } from "@/lib/task-order";
-import { flattenTasks, tasksToCsv } from "@/lib/task-export";
+import { flattenTasksWithDepth, tasksToCsv } from "@/lib/task-export";
 import { csvDownloadResponse, slugify } from "@/lib/csv";
 
 export async function GET(
@@ -54,8 +54,14 @@ export async function GET(
 
   // Descendants de la tâche (récursif, à plat, dans l'ordre d'affichage).
   // La tâche elle-même n'est pas incluse : on exporte « ses sous-tâches ».
+  // Le niveau est ABSOLU depuis le projet racine : on calcule le niveau du nœud
+  // exporté (racine = 1) puis on démarre ses enfants à niveau + 1. Partir de 1
+  // donnerait un niveau relatif, faux dès que l'export part d'une sous-tâche.
   const node = byId.get(task.id);
-  const descendants = node ? flattenTasks(node.children) : [];
+  const nodeDepth = getNodeDepth(byId, task.id);
+  const descendants = node
+    ? flattenTasksWithDepth(node.children, nodeDepth + 1)
+    : [];
 
   const t = await getDictionary();
   const csv = tasksToCsv(descendants, t);
