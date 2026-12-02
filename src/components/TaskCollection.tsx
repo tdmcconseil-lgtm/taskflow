@@ -68,6 +68,15 @@ export function TaskCollection({
   const locale = useLocale();
   const [editing, setEditing] = useState(false);
 
+  // Lien d'export CSV des sous-tâches de cette collection. Le scope découle du
+  // parent réordonné : null = tous les projets de l'espace, sinon les descendants
+  // de la tâche (ou du projet) courante. Un simple <a download> suffit.
+  const exportHref = reorderScope
+    ? reorderScope.parentId === null
+      ? `/api/workspaces/${workspaceId}/export`
+      : `/api/tasks/${reorderScope.parentId}/export`
+    : null;
+
   // Éléments de la fratrie au format liste (réutilisé par la vue Liste et par
   // l'éditeur de hiérarchie).
   const siblingItems = (): SubtaskItem[] =>
@@ -197,6 +206,30 @@ export function TaskCollection({
           </span>
         )}
         <div className="flex items-center gap-2">
+          {!editing && exportHref && roots.length > 0 && (
+            <a
+              href={exportHref}
+              download
+              title={t.export.button}
+              aria-label={t.export.button}
+              className="inline-flex items-center rounded-lg border border-zinc-300 px-2.5 py-1.5 text-zinc-600 transition hover:bg-zinc-100 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="h-4 w-4"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </a>
+          )}
           {reorderScope && roots.length > 0 && (
             <span className="inline-flex items-center gap-1.5">
               <button

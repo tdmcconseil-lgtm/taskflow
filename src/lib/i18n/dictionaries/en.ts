@@ -409,6 +409,15 @@ const en: Dictionary = {
     MEDIUM: "Medium",
     HIGH: "High",
   },
+  // CSV export of subtasks: button label + the 5 column headers.
+  export: {
+    button: "Export",
+    colName: "Name",
+    colPriority: "Importance",
+    colDueDate: "Due date",
+    colAssignee: "Assignee",
+    colStatus: "Status",
+  },
   dashboard: {
     greeting: "Hello",
     overview: "Here's an overview of your work.",

@@ -428,6 +428,15 @@ const fr = {
     MEDIUM: "Moyenne",
     HIGH: "Haute",
   },
+  // Export CSV des sous-tâches : libellé du bouton + en-têtes des 5 colonnes.
+  export: {
+    button: "Exporter",
+    colName: "Nom",
+    colPriority: "Importance",
+    colDueDate: "Date de fin",
+    colAssignee: "Responsable",
+    colStatus: "Statut",
+  },
   dashboard: {
     greeting: "Bonjour",
     overview: "Voici un aperçu de votre travail.",
