@@ -409,6 +409,15 @@ const es: Dictionary = {
     MEDIUM: "Media",
     HIGH: "Alta",
   },
+  // Exportación CSV de subtareas: etiqueta del botón + las 5 cabeceras.
+  export: {
+    button: "Exportar",
+    colName: "Nombre",
+    colPriority: "Importancia",
+    colDueDate: "Fecha de fin",
+    colAssignee: "Responsable",
+    colStatus: "Estado",
+  },
   dashboard: {
     greeting: "Hola",
     overview: "Aquí tienes un resumen de tu trabajo.",

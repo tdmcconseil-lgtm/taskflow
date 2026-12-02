@@ -409,6 +409,15 @@ const it: Dictionary = {
     MEDIUM: "Media",
     HIGH: "Alta",
   },
+  // Esportazione CSV delle sottoattività: etichetta del pulsante + le 5 intestazioni.
+  export: {
+    button: "Esporta",
+    colName: "Nome",
+    colPriority: "Importanza",
+    colDueDate: "Data di fine",
+    colAssignee: "Responsabile",
+    colStatus: "Stato",
+  },
   dashboard: {
     greeting: "Ciao",
     overview: "Ecco una panoramica del tuo lavoro.",

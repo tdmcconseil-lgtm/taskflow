@@ -409,6 +409,15 @@ const de: Dictionary = {
     MEDIUM: "Mittel",
     HIGH: "Hoch",
   },
+  // CSV-Export der Teilaufgaben: Button-Text + die 5 Spaltenüberschriften.
+  export: {
+    button: "Exportieren",
+    colName: "Name",
+    colPriority: "Wichtigkeit",
+    colDueDate: "Fälligkeitsdatum",
+    colAssignee: "Verantwortlich",
+    colStatus: "Status",
+  },
   dashboard: {
     greeting: "Hallo",
     overview: "Hier ist ein Überblick über deine Arbeit.",
