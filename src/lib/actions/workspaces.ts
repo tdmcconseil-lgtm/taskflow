@@ -275,7 +275,7 @@ export async function inviteMember(_prev: FormState, formData: FormData): Promis
       { inviterName: user.name, workspaceName: workspace.name, url: `${appUrl}/app` },
       t,
     );
-    await sendMail({ to: email, subject: mail.subject, body: mail.body });
+    await sendMail({ to: email, subject: mail.subject, text: mail.body });
 
     revalidatePath(`/app/workspaces/${workspaceId}`);
     redirect(`/app/workspaces/${workspaceId}/administration?added=${encodeURIComponent(email)}`);
@@ -314,7 +314,7 @@ export async function inviteMember(_prev: FormState, formData: FormData): Promis
     t,
     locale,
   );
-  await sendMail({ to: email, subject: mail.subject, body: mail.body });
+  await sendMail({ to: email, subject: mail.subject, text: mail.body });
 
   revalidatePath(`/app/workspaces/${workspaceId}`);
   redirect(`/app/workspaces/${workspaceId}/administration?sent=${encodeURIComponent(email)}`);
@@ -365,7 +365,7 @@ export async function resendInvitation(formData: FormData): Promise<void> {
     t,
     locale,
   );
-  await sendMail({ to: invitation.email, subject: mail.subject, body: mail.body });
+  await sendMail({ to: invitation.email, subject: mail.subject, text: mail.body });
 
   revalidatePath(`/app/workspaces/${invitation.workspaceId}`);
   redirect(
@@ -421,7 +421,7 @@ async function notifyInviterAccepted(
     },
     t,
   );
-  await sendMail({ to: inviter.email, subject: mail.subject, body: mail.body });
+  await sendMail({ to: inviter.email, subject: mail.subject, text: mail.body });
 }
 
 const acceptSchema = z

@@ -1051,17 +1051,19 @@ const de: Dictionary = {
       "Hallo {name},\n\nFür dein getRIDA-Konto wurde ein Zurücksetzen des Passworts beantragt. Um ein neues Passwort zu wählen, klicke auf den folgenden Link:\n\n{url}\n\nDieser Link läuft am {expires} ab.\n\nFalls du diese Anfrage nicht gestellt hast, ignoriere diese E-Mail: Dein aktuelles Passwort bleibt unverändert.\n\n— Das getRIDA-Team",
     notifyMentionSubject: "{actor} hat dich in „{task}“ erwähnt",
     notifyMentionBody:
-      "Hallo {name},\n\n{actor} hat dich in der Diskussion der Aufgabe „{task}“ ({workspace}) auf getRIDA erwähnt.\n\nAufgabe ansehen:\n{url}",
+      "Hallo {name},\n\n{actor} hat dich in der Diskussion der Aufgabe „{task}“ ({workspace}) auf getRIDA erwähnt.",
     notifyAssignedSubject: "Dir wurde eine Aufgabe zugewiesen: „{task}“",
     notifyAssignedBody:
-      "Hallo {name},\n\n{actor} hat dir die Aufgabe „{task}“ ({workspace}) auf getRIDA zugewiesen.\n\nAufgabe ansehen:\n{url}",
+      "Hallo {name},\n\n{actor} hat dir die Aufgabe „{task}“ ({workspace}) auf getRIDA zugewiesen.",
     notifyFollowerSubject: "Du folgst jetzt „{task}“",
     notifyFollowerBody:
-      "Hallo {name},\n\n{actor} hat dich als Abonnent der Aufgabe „{task}“ ({workspace}) auf getRIDA hinzugefügt. Du erhältst ab jetzt ihre Aktualisierungen.\n\nAufgabe ansehen:\n{url}",
+      "Hallo {name},\n\n{actor} hat dich als Abonnent der Aufgabe „{task}“ ({workspace}) auf getRIDA hinzugefügt. Du erhältst ab jetzt ihre Aktualisierungen.",
     notifyUpdateSubject: "Aktivität bei „{task}“",
     notifyUpdateBody:
-      "Hallo {name},\n\n{actor} {detail} — Aufgabe „{task}“ ({workspace}) auf getRIDA.\n\nAufgabe ansehen:\n{url}",
+      "Hallo {name},\n\n{actor} {detail} — Aufgabe „{task}“ ({workspace}) auf getRIDA.",
     notifyFooter: "—\nVerwalte deine Benachrichtigungseinstellungen: {manage}\n\n— Das getRIDA-Team",
+    notifyCtaTask: "Aufgabe ansehen",
+    notifyManageLabel: "Benachrichtigungseinstellungen verwalten",
     digestSubject: "Deine getRIDA-Aktivitätszusammenfassung",
     digestIntro:
       "Hallo {name},\n\nHier ist, was es bei den Aufgaben, denen du folgst, seit deiner letzten Zusammenfassung Neues gibt:",

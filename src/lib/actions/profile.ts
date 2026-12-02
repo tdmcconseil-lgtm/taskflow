@@ -243,7 +243,7 @@ export async function requestEmailChange(_prev: FormState, formData: FormData): 
     t,
     locale,
   );
-  await sendMail({ to: parsed.data.newEmail, subject: mail.subject, body: mail.body });
+  await sendMail({ to: parsed.data.newEmail, subject: mail.subject, text: mail.body });
 
   redirect("/app/profile?emailSent=1");
 }

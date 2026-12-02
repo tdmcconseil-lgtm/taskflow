@@ -1074,17 +1074,19 @@ const fr = {
       "Bonjour {name},\n\nUne demande de réinitialisation de mot de passe a été faite pour votre compte getRIDA. Pour choisir un nouveau mot de passe, cliquez sur le lien ci-dessous :\n\n{url}\n\nCe lien expire le {expires}.\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez cet email : votre mot de passe actuel reste inchangé.\n\n— L'équipe getRIDA",
     notifyMentionSubject: "{actor} vous a mentionné dans « {task} »",
     notifyMentionBody:
-      "Bonjour {name},\n\n{actor} vous a mentionné dans la discussion de la tâche « {task} » ({workspace}) sur getRIDA.\n\nVoir la tâche :\n{url}",
+      "Bonjour {name},\n\n{actor} vous a mentionné dans la discussion de la tâche « {task} » ({workspace}) sur getRIDA.",
     notifyAssignedSubject: "Une tâche vous a été assignée : « {task} »",
     notifyAssignedBody:
-      "Bonjour {name},\n\n{actor} vous a assigné la tâche « {task} » ({workspace}) sur getRIDA.\n\nVoir la tâche :\n{url}",
+      "Bonjour {name},\n\n{actor} vous a assigné la tâche « {task} » ({workspace}) sur getRIDA.",
     notifyFollowerSubject: "Vous suivez désormais « {task} »",
     notifyFollowerBody:
-      "Bonjour {name},\n\n{actor} vous a ajouté comme suiveur de la tâche « {task} » ({workspace}) sur getRIDA. Vous recevrez désormais ses mises à jour.\n\nVoir la tâche :\n{url}",
+      "Bonjour {name},\n\n{actor} vous a ajouté comme suiveur de la tâche « {task} » ({workspace}) sur getRIDA. Vous recevrez désormais ses mises à jour.",
     notifyUpdateSubject: "Activité sur « {task} »",
     notifyUpdateBody:
-      "Bonjour {name},\n\n{actor} {detail} — tâche « {task} » ({workspace}) sur getRIDA.\n\nVoir la tâche :\n{url}",
+      "Bonjour {name},\n\n{actor} {detail} — tâche « {task} » ({workspace}) sur getRIDA.",
     notifyFooter: "—\nGérer vos préférences de notification : {manage}\n\n— L'équipe getRIDA",
+    notifyCtaTask: "Voir la tâche",
+    notifyManageLabel: "Gérer vos préférences de notification",
     digestSubject: "Votre récapitulatif d'activité getRIDA",
     digestIntro:
       "Bonjour {name},\n\nVoici les nouveautés sur les tâches que vous suivez depuis votre dernier récapitulatif :",

@@ -18,17 +18,23 @@ import {
   notifyUpdateEmail,
   digestEmail,
   type NotificationMail,
+  type DigestGroup,
 } from "@/lib/mail";
+import {
+  taskUrl,
+  taskTargetUrl,
+  tabForActivityType,
+  workspaceUrl,
+  profileNotificationsUrl,
+} from "@/lib/urls";
 import type { TaskActivityType } from "@/generated/prisma/client";
 
-function appUrl(): string {
-  return process.env.APP_URL ?? "http://localhost:3001";
-}
-function taskUrl(taskId: string): string {
-  return `${appUrl()}/app/tasks/${taskId}`;
-}
 function manageUrl(): string {
-  return `${appUrl()}/app/profile#notifications`;
+  return profileNotificationsUrl();
+}
+// Lien profond vers l'emplacement exact d'une activité sur la fiche de tâche.
+function activityUrl(a: { type: TaskActivityType; taskId: string; targetId: string | null }): string {
+  return taskTargetUrl(a.taskId, tabForActivityType(a.type), a.targetId);
 }
 function normalizeLocale(value: string | null): Locale {
   return (locales as readonly string[]).includes(value ?? "") ? (value as Locale) : defaultLocale;
@@ -52,8 +58,9 @@ type ActivityRow = {
   toValue: string | null;
   targetName: string | null;
   groupId: string | null;
+  targetId: string | null;
   taskId: string;
-  task: { title: string; workspace: { name: string } };
+  task: { title: string; workspace: { id: string; name: string } };
   actor: { name: string };
 };
 
@@ -63,9 +70,10 @@ const ACTIVITY_SELECT = {
   fromValue: true,
   toValue: true,
   targetName: true,
+  targetId: true,
   groupId: true,
   taskId: true,
-  task: { select: { title: true, workspace: { select: { name: true } } } },
+  task: { select: { title: true, workspace: { select: { id: true, name: true } } } },
   actor: { select: { name: true } },
 } as const;
 
@@ -128,7 +136,8 @@ export async function drainInstant(limit = 300): Promise<number> {
       actor: rep.actor.name,
       task: rep.task.title,
       workspace: rep.task.workspace.name,
-      url: taskUrl(rep.taskId),
+      taskHref: taskUrl(rep.taskId),
+      workspaceHref: workspaceUrl(rep.task.workspace.id),
       manageUrl: manageUrl(),
     };
 
@@ -144,11 +153,20 @@ export async function drainInstant(limit = 300): Promise<number> {
         mail = notifyFollowerAddedEmail(base, t);
         break;
       default:
-        mail = notifyUpdateEmail({ ...base, detail: describeActivity(rep, t) }, t);
+        mail = notifyUpdateEmail(
+          { ...base, detail: describeActivity(rep, t), detailHref: activityUrl(rep) },
+          t,
+        );
     }
 
     try {
-      await sendMail({ to: user.email, subject: mail.subject, body: mail.body, headers: mail.headers });
+      await sendMail({
+        to: user.email,
+        subject: mail.subject,
+        text: mail.text,
+        html: mail.html,
+        headers: mail.headers,
+      });
       await markSent(g.rowIds);
       sent++;
     } catch (err) {
@@ -277,27 +295,36 @@ async function buildAndSendDigest(
   const t = await getDictionary(locale);
 
   // Regroupe par tâche, puis par groupId (une sauvegarde multi-champs = 1 ligne).
-  const byTask = new Map<string, { task: string; workspace: string; lines: string[]; seen: Set<string> }>();
+  const byTask = new Map<string, DigestGroup & { seen: Set<string> }>();
   for (const c of items) {
     const g =
       byTask.get(c.taskId) ??
-      { task: c.task.title, workspace: c.task.workspace.name, lines: [] as string[], seen: new Set<string>() };
+      ({
+        task: c.task.title,
+        taskHref: taskUrl(c.taskId),
+        workspace: c.task.workspace.name,
+        workspaceHref: workspaceUrl(c.task.workspace.id),
+        lines: [],
+        seen: new Set<string>(),
+      } as DigestGroup & { seen: Set<string> });
     const groupKey = c.groupId ?? c.id;
     if (!g.seen.has(groupKey)) {
       g.seen.add(groupKey);
-      g.lines.push(
-        t.email.digestLine
-          .replace("{actor}", c.actor.name)
-          .replace("{detail}", describeActivity(c, t)),
-      );
+      g.lines.push({ actor: c.actor.name, detail: describeActivity(c, t), detailHref: activityUrl(c) });
     }
     byTask.set(c.taskId, g);
   }
 
-  const groups = [...byTask.values()].map((g) => ({ task: g.task, workspace: g.workspace, lines: g.lines }));
+  const groups: DigestGroup[] = [...byTask.values()].map(({ seen: _seen, ...g }) => g);
   const mail = digestEmail({ name: user.name, manageUrl: manageUrl(), groups }, t);
 
-  await sendMail({ to: user.email, subject: mail.subject, body: mail.body, headers: mail.headers });
+  await sendMail({
+    to: user.email,
+    subject: mail.subject,
+    text: mail.text,
+    html: mail.html,
+    headers: mail.headers,
+  });
   await prisma.notificationOutbox.createMany({
     data: items.map((c) => ({ userId: user.id, activityId: c.id, kind: "DIGEST", sentAt: now })),
     skipDuplicates: true,

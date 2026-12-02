@@ -1051,17 +1051,19 @@ const it: Dictionary = {
       "Ciao {name},\n\nÈ stata richiesta una reimpostazione della password per il tuo account getRIDA. Per scegliere una nuova password, clicca sul link qui sotto:\n\n{url}\n\nQuesto link scade il {expires}.\n\nSe non hai fatto tu questa richiesta, ignora questa email: la tua password attuale resta invariata.\n\n— Il team getRIDA",
     notifyMentionSubject: "{actor} ti ha menzionato in « {task} »",
     notifyMentionBody:
-      "Ciao {name},\n\n{actor} ti ha menzionato nella discussione dell'attività « {task} » ({workspace}) su getRIDA.\n\nVedi l'attività:\n{url}",
+      "Ciao {name},\n\n{actor} ti ha menzionato nella discussione dell'attività « {task} » ({workspace}) su getRIDA.",
     notifyAssignedSubject: "Ti è stata assegnata un'attività: « {task} »",
     notifyAssignedBody:
-      "Ciao {name},\n\n{actor} ti ha assegnato l'attività « {task} » ({workspace}) su getRIDA.\n\nVedi l'attività:\n{url}",
+      "Ciao {name},\n\n{actor} ti ha assegnato l'attività « {task} » ({workspace}) su getRIDA.",
     notifyFollowerSubject: "Ora segui « {task} »",
     notifyFollowerBody:
-      "Ciao {name},\n\n{actor} ti ha aggiunto come follower dell'attività « {task} » ({workspace}) su getRIDA. Da ora riceverai i suoi aggiornamenti.\n\nVedi l'attività:\n{url}",
+      "Ciao {name},\n\n{actor} ti ha aggiunto come follower dell'attività « {task} » ({workspace}) su getRIDA. Da ora riceverai i suoi aggiornamenti.",
     notifyUpdateSubject: "Attività su « {task} »",
     notifyUpdateBody:
-      "Ciao {name},\n\n{actor} {detail} — attività « {task} » ({workspace}) su getRIDA.\n\nVedi l'attività:\n{url}",
+      "Ciao {name},\n\n{actor} {detail} — attività « {task} » ({workspace}) su getRIDA.",
     notifyFooter: "—\nGestisci le tue preferenze di notifica: {manage}\n\n— Il team getRIDA",
+    notifyCtaTask: "Vedi l'attività",
+    notifyManageLabel: "Gestisci le tue preferenze di notifica",
     digestSubject: "Il tuo riepilogo di attività getRIDA",
     digestIntro:
       "Ciao {name},\n\nEcco le novità sulle attività che segui dal tuo ultimo riepilogo:",

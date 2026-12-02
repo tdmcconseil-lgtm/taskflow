@@ -1051,17 +1051,19 @@ const en: Dictionary = {
       "Hello {name},\n\nA password reset was requested for your getRIDA account. To choose a new password, click the link below:\n\n{url}\n\nThis link expires on {expires}.\n\nIf you did not make this request, ignore this email: your current password stays unchanged.\n\n— The getRIDA team",
     notifyMentionSubject: "{actor} mentioned you in “{task}”",
     notifyMentionBody:
-      "Hello {name},\n\n{actor} mentioned you in the discussion of the task “{task}” ({workspace}) on getRIDA.\n\nView the task:\n{url}",
+      "Hello {name},\n\n{actor} mentioned you in the discussion of the task “{task}” ({workspace}) on getRIDA.",
     notifyAssignedSubject: "A task was assigned to you: “{task}”",
     notifyAssignedBody:
-      "Hello {name},\n\n{actor} assigned you the task “{task}” ({workspace}) on getRIDA.\n\nView the task:\n{url}",
+      "Hello {name},\n\n{actor} assigned you the task “{task}” ({workspace}) on getRIDA.",
     notifyFollowerSubject: "You are now following “{task}”",
     notifyFollowerBody:
-      "Hello {name},\n\n{actor} added you as a follower of the task “{task}” ({workspace}) on getRIDA. You will now receive its updates.\n\nView the task:\n{url}",
+      "Hello {name},\n\n{actor} added you as a follower of the task “{task}” ({workspace}) on getRIDA. You will now receive its updates.",
     notifyUpdateSubject: "Activity on “{task}”",
     notifyUpdateBody:
-      "Hello {name},\n\n{actor} {detail} — task “{task}” ({workspace}) on getRIDA.\n\nView the task:\n{url}",
+      "Hello {name},\n\n{actor} {detail} — task “{task}” ({workspace}) on getRIDA.",
     notifyFooter: "—\nManage your notification preferences: {manage}\n\n— The getRIDA team",
+    notifyCtaTask: "View the task",
+    notifyManageLabel: "Manage your notification preferences",
     digestSubject: "Your getRIDA activity digest",
     digestIntro:
       "Hello {name},\n\nHere is what's new on the tasks you follow since your last digest:",

@@ -1051,17 +1051,19 @@ const es: Dictionary = {
       "Hola {name},\n\nSe ha solicitado restablecer la contraseña de tu cuenta de getRIDA. Para elegir una nueva contraseña, haz clic en el enlace de abajo:\n\n{url}\n\nEste enlace caduca el {expires}.\n\nSi no has solicitado este cambio, ignora este correo: tu contraseña actual no cambia.\n\n— El equipo de getRIDA",
     notifyMentionSubject: "{actor} te mencionó en «{task}»",
     notifyMentionBody:
-      "Hola {name},\n\n{actor} te mencionó en la discusión de la tarea «{task}» ({workspace}) en getRIDA.\n\nVer la tarea:\n{url}",
+      "Hola {name},\n\n{actor} te mencionó en la discusión de la tarea «{task}» ({workspace}) en getRIDA.",
     notifyAssignedSubject: "Se te ha asignado una tarea: «{task}»",
     notifyAssignedBody:
-      "Hola {name},\n\n{actor} te asignó la tarea «{task}» ({workspace}) en getRIDA.\n\nVer la tarea:\n{url}",
+      "Hola {name},\n\n{actor} te asignó la tarea «{task}» ({workspace}) en getRIDA.",
     notifyFollowerSubject: "Ahora sigues «{task}»",
     notifyFollowerBody:
-      "Hola {name},\n\n{actor} te añadió como seguidor de la tarea «{task}» ({workspace}) en getRIDA. A partir de ahora recibirás sus novedades.\n\nVer la tarea:\n{url}",
+      "Hola {name},\n\n{actor} te añadió como seguidor de la tarea «{task}» ({workspace}) en getRIDA. A partir de ahora recibirás sus novedades.",
     notifyUpdateSubject: "Actividad en «{task}»",
     notifyUpdateBody:
-      "Hola {name},\n\n{actor} {detail} — tarea «{task}» ({workspace}) en getRIDA.\n\nVer la tarea:\n{url}",
+      "Hola {name},\n\n{actor} {detail} — tarea «{task}» ({workspace}) en getRIDA.",
     notifyFooter: "—\nGestiona tus preferencias de notificación: {manage}\n\n— El equipo de getRIDA",
+    notifyCtaTask: "Ver la tarea",
+    notifyManageLabel: "Gestiona tus preferencias de notificación",
     digestSubject: "Tu resumen de actividad de getRIDA",
     digestIntro:
       "Hola {name},\n\nEstas son las novedades de las tareas que sigues desde tu último resumen:",

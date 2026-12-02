@@ -49,7 +49,7 @@ export async function requestPasswordReset(
       t,
       locale,
     );
-    await sendMail({ to: user.email, subject: mail.subject, body: mail.body });
+    await sendMail({ to: user.email, subject: mail.subject, text: mail.body });
   }
 
   redirect("/forgot-password?sent=1");
