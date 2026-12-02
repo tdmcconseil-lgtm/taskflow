@@ -1,29 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import { ASSIGNEE_SELECT, toAssigneeInfo, type AssigneeInfo, type RawTask } from "@/lib/task-tree";
 import { describeActivity, aspectLabel, joinWithAnd } from "@/lib/activity-text";
+import { tabForActivityType } from "@/lib/urls";
 import type { Prisma, TaskActivityType } from "@/generated/prisma/client";
 import type { TaskTab } from "@/lib/view";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
 import type { SortState } from "@/lib/sort";
-
-// Onglet de la fiche de tâche à ouvrir selon le type d'événement (niveau 1 du
-// ciblage : on arrive directement au bon endroit depuis le flux).
-function tabForType(type: TaskActivityType): TaskTab {
-  switch (type) {
-    case "COMMENT_ADDED":
-    case "MENTIONED":
-      return "chat";
-    case "DECISION_ADDED":
-      return "decisions";
-    case "DOCUMENT_ADDED":
-      return "docs";
-    case "SUBTASK_ADDED":
-    case "SUBTASK_REMOVED":
-      return "sous";
-    default:
-      return "activite";
-  }
-}
 
 type ActorInfo = NonNullable<RawTask["assignee"]>;
 
@@ -133,7 +115,7 @@ function groupEvents(rows: EventRow[], readAt: Date | null, t: Dictionary): Even
       createdAt,
       summary: summarize(evs, t),
       unread: !readAt || createdAt > readAt,
-      tab: tabForType(head.type),
+      tab: tabForActivityType(head.type),
       targetId: head.targetId,
     };
   });
