@@ -11,14 +11,27 @@ const SEPARATOR = ";";
 // BOM UTF-8 : signale l'encodage à Excel pour que les accents s'affichent.
 const BOM = "﻿";
 
-// Échappe un champ selon RFC 4180 : s'il contient le séparateur, un guillemet
-// ou un saut de ligne, il est entouré de guillemets et ses guillemets internes
-// sont doublés. Sinon il est laissé tel quel.
-export function escapeCsvField(value: string): string {
-  if (/[";\r\n]/.test(value)) {
-    return `"${value.replace(/"/g, '""')}"`;
+// Neutralise une cellule qui serait interprétée comme une FORMULE par Excel /
+// LibreOffice (OWASP « CSV Injection »). Les titres et noms étant saisis par les
+// membres, un champ commençant par « = + - @ » (éventuellement après des
+// espaces) ou par une tabulation / un retour chariot est préfixé d'une
+// apostrophe : la formule n'est plus évaluée, la valeur s'affiche en texte.
+function neutralizeFormula(value: string): string {
+  if (/^\s*[=+\-@]/.test(value) || value.startsWith("\t") || value.startsWith("\r")) {
+    return `'${value}`;
   }
   return value;
+}
+
+// Échappe un champ selon RFC 4180 : d'abord la neutralisation anti-formule, puis
+// — s'il contient le séparateur, un guillemet ou un saut de ligne — il est
+// entouré de guillemets et ses guillemets internes sont doublés.
+export function escapeCsvField(value: string): string {
+  const safe = neutralizeFormula(value);
+  if (/[";\r\n]/.test(safe)) {
+    return `"${safe.replace(/"/g, '""')}"`;
+  }
+  return safe;
 }
 
 // Assemble des lignes (chacune = tableau de champs) en un texte CSV complet :
