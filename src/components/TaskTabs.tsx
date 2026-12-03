@@ -137,6 +137,8 @@ export function TaskTabs({
       tabs={tabs}
       currentTaskId={taskId}
       onSwitchTab={(tab: SearchTab) => open(tab)}
+      historyScopeType="TASK"
+      historyScopeId={taskId}
       renderPanels={(searchOpen) => (
         <>
           <div hidden={searchOpen || active !== "sous"}>{subtasks}</div>

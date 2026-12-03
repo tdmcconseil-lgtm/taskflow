@@ -76,6 +76,8 @@ export function WorkspaceTabs({
       endpoint={`/api/workspaces/${workspaceId}/search`}
       scopeLabel={dict.search.scopeWorkspace.replace("{name}", workspaceName)}
       tabs={tabs}
+      historyScopeType="WORKSPACE"
+      historyScopeId={workspaceId}
       renderPanels={(searchOpen) => (
         <>
           <div hidden={searchOpen || active !== "projets"}>{projets}</div>
