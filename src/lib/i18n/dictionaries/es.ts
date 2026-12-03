@@ -419,6 +419,12 @@ const es: Dictionary = {
     colAssignee: "Responsable",
     colStatus: "Estado",
   },
+  search: {
+    open: "Buscar",
+    close: "Cerrar la búsqueda",
+    placeholder: "Buscar por título o descripción…",
+    noResults: "Ninguna subtarea coincide con tu búsqueda.",
+  },
   dashboard: {
     greeting: "Hola",
     overview: "Aquí tienes un resumen de tu trabajo.",

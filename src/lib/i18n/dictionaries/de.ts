@@ -419,6 +419,12 @@ const de: Dictionary = {
     colAssignee: "Verantwortlich",
     colStatus: "Status",
   },
+  search: {
+    open: "Suchen",
+    close: "Suche schließen",
+    placeholder: "Nach Titel oder Beschreibung suchen…",
+    noResults: "Keine Teilaufgabe entspricht Ihrer Suche.",
+  },
   dashboard: {
     greeting: "Hallo",
     overview: "Hier ist ein Überblick über deine Arbeit.",

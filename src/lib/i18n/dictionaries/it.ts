@@ -419,6 +419,12 @@ const it: Dictionary = {
     colAssignee: "Responsabile",
     colStatus: "Stato",
   },
+  search: {
+    open: "Cerca",
+    close: "Chiudi la ricerca",
+    placeholder: "Cerca per titolo o descrizione…",
+    noResults: "Nessuna sottoattività corrisponde alla tua ricerca.",
+  },
   dashboard: {
     greeting: "Ciao",
     overview: "Ecco una panoramica del tuo lavoro.",

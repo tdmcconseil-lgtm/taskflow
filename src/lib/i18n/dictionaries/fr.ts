@@ -438,6 +438,12 @@ const fr = {
     colAssignee: "Responsable",
     colStatus: "Statut",
   },
+  search: {
+    open: "Rechercher",
+    close: "Fermer la recherche",
+    placeholder: "Rechercher par titre ou description…",
+    noResults: "Aucune sous-tâche ne correspond à votre recherche.",
+  },
   dashboard: {
     greeting: "Bonjour",
     overview: "Voici un aperçu de votre travail.",

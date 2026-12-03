@@ -67,6 +67,24 @@ export function TaskCollection({
   const t = useT();
   const locale = useLocale();
   const [editing, setEditing] = useState(false);
+  // Recherche INLINE (filtre client instantané). `searchOpen` = la loupe est
+  // déployée en champ pleine largeur (masque les autres actions de la ligne 1) ;
+  // `search` = terme saisi. Filtre purement local sur l'arbre déjà chargé —
+  // aucune requête serveur (le module serveur complet est la PR 2).
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [search, setSearch] = useState("");
+
+  // Réduit la recherche (croix) : referme le champ et vide le terme.
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearch("");
+  };
+  // Bascule l'édition de hiérarchie ; on ferme toujours la recherche au passage
+  // (recherche et édition sont mutuellement exclusives dans la barre).
+  const toggleEditing = () => {
+    setEditing((v) => !v);
+    closeSearch();
+  };
 
   // Lien d'export CSV des sous-tâches de cette collection. Le scope découle du
   // parent réordonné : null = tous les projets de l'espace, sinon les descendants
@@ -77,8 +95,31 @@ export function TaskCollection({
       : `/api/tasks/${reorderScope.parentId}/export`
     : null;
 
+  // Filtre de recherche inline : insensible à la casse ET aux accents.
+  const normalize = (s: string) =>
+    s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const query = search.trim();
+  const searching = query.length > 0;
+  const needle = normalize(query);
+  const nodeMatches = (n: TaskNode) =>
+    normalize(n.title).includes(needle) ||
+    normalize(n.description ?? "").includes(needle);
+  // Garde récursivement un nœud si lui-même OU un de ses descendants correspond,
+  // en conservant le chemin (ancêtres) pour que les vues arbre/structure restent
+  // cohérentes. Les enfants sont réduits aux seuls sous-arbres correspondants.
+  const filterNodes = (nodes: TaskNode[]): TaskNode[] =>
+    nodes.reduce<TaskNode[]>((acc, n) => {
+      const kids = filterNodes(n.children);
+      if (nodeMatches(n) || kids.length > 0) acc.push({ ...n, children: kids });
+      return acc;
+    }, []);
+  // Racines effectivement affichées : filtrées pendant une recherche, sinon
+  // l'arbre complet. L'édition de hiérarchie et le réordonnancement opèrent
+  // TOUJOURS sur `roots` (non filtré) — la recherche est désactivée en édition.
+  const displayRoots = searching ? filterNodes(roots) : roots;
+
   // Éléments de la fratrie au format liste (réutilisé par la vue Liste et par
-  // l'éditeur de hiérarchie).
+  // l'éditeur de hiérarchie) — toujours sur l'arbre complet (réordonnancement).
   const siblingItems = (): SubtaskItem[] =>
     roots.map((n) => ({
       id: n.id,
@@ -93,7 +134,7 @@ export function TaskCollection({
       attachmentCount: n.attachmentCount,
       followed: followedIds?.has(n.id) ?? false,
     }));
-  const boardTasks: BoardTask[] = roots.map((n) => ({
+  const boardTasks: BoardTask[] = displayRoots.map((n) => ({
     id: n.id,
     title: n.title,
     isProject: n.parentId === null,
@@ -119,7 +160,7 @@ export function TaskCollection({
         walk(n.children, depth + 1);
       }
     };
-    walk(roots, 0);
+    walk(displayRoots, 0);
   }
 
   const tabClass = (active: boolean) =>
@@ -142,15 +183,158 @@ export function TaskCollection({
     </span>
   );
 
+  // Bouton « Éditer la hiérarchie » / « Terminé » — réutilisé ligne 1 (hors
+  // édition) et dans la barre d'édition. Null si le réordonnancement n'a pas lieu
+  // d'être (pas de scope, ou collection vide).
+  const editToggleButton =
+    reorderScope && roots.length > 0 ? (
+      <span className="inline-flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={toggleEditing}
+          className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${
+            editing
+              ? "border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400"
+              : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          }`}
+        >
+          {editing ? t.hierarchy.editDone : t.hierarchy.editToggle}
+        </button>
+        {!editing && <HintBubble anchor="reordonner" />}
+      </span>
+    ) : null;
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Ligne 1 — ACTIONS : recherche (loupe/champ déployé) + export + éditer + nouveau.
+          En édition : bannière + bouton « Terminé » (les autres actions sont masquées). */}
+      <div className="flex flex-wrap items-center gap-2">
         {editing ? (
-          <span className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
-            <span aria-hidden>↕</span>
-            {t.hierarchy.editingBanner}
-          </span>
+          <>
+            <span className="mr-auto inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+              <span aria-hidden>↕</span>
+              {t.hierarchy.editingBanner}
+            </span>
+            {editToggleButton}
+          </>
+        ) : searchOpen ? (
+          // Champ de recherche déployé sur toute la ligne : masque export/éditer/nouveau.
+          <div className="flex w-full items-center gap-2 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 dark:border-zinc-700 dark:bg-zinc-900">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-4 w-4 shrink-0 text-zinc-400"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="text"
+              autoFocus
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              // Entrée = no-op explicite en PR 1 (le module serveur ouvert par
+              // Entrée est la PR 2 ; aucune route à câbler ici).
+              onKeyDown={(e) => {
+                if (e.key === "Enter") e.preventDefault();
+                if (e.key === "Escape") closeSearch();
+              }}
+              placeholder={t.search.placeholder}
+              aria-label={t.search.open}
+              className="min-w-0 flex-1 bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-white"
+            />
+            <button
+              type="button"
+              onClick={closeSearch}
+              title={t.search.close}
+              aria-label={t.search.close}
+              className="shrink-0 rounded p-1 text-zinc-400 transition hover:text-zinc-700 dark:hover:text-zinc-200"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="h-4 w-4"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
         ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              title={t.search.open}
+              aria-label={t.search.open}
+              className="inline-flex items-center rounded-lg border border-zinc-300 px-2.5 py-1.5 text-zinc-600 transition hover:bg-zinc-100 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="h-4 w-4"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </button>
+            <div className="ml-auto flex items-center gap-2">
+              {exportHref && roots.length > 0 && (
+                <a
+                  href={exportHref}
+                  download
+                  title={t.export.button}
+                  aria-label={t.export.button}
+                  className="inline-flex items-center rounded-lg border border-zinc-300 px-2.5 py-1.5 text-zinc-600 transition hover:bg-zinc-100 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              )}
+              {editToggleButton}
+              {newTaskHref && (
+                <span className="inline-flex items-center gap-1.5">
+                  <ButtonLink href={newTaskHref} variant="primary">
+                    {newTaskLabel}
+                  </ButtonLink>
+                  {newHint && <HintBubble anchor={newHint} placement="left" />}
+                </span>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Ligne 2 — AFFICHAGE : sélecteur de vues (masqué en édition). */}
+      {!editing && (
+        <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <form
               action={setTaskView}
@@ -171,91 +355,45 @@ export function TaskCollection({
               </button>
             </form>
             <HintBubble anchor="vues" />
-            {view === "structure" && (
-              <form
-                action={setStructureDepth}
-                className="ml-2 inline-flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800"
-              >
-                <input type="hidden" name="back" value={toggleBase} />
-                <span className="px-2 text-sm text-zinc-500 dark:text-zinc-400">
-                  {t.task.structureDepthLabel}
-                </span>
-                {STRUCTURE_DEPTH_CHOICES.map((n) => (
-                  <button
-                    key={n}
-                    type="submit"
-                    name="depth"
-                    value={n}
-                    aria-pressed={structureDepth === n}
-                    className={tabClass(structureDepth === n)}
-                  >
-                    {n}
-                  </button>
-                ))}
-                <button
-                  type="submit"
-                  name="depth"
-                  value="tous"
-                  aria-pressed={structureDepth === "tous"}
-                  className={tabClass(structureDepth === "tous")}
-                >
-                  {t.task.structureDepthAll}
-                </button>
-              </form>
-            )}
           </span>
-        )}
-        <div className="flex items-center gap-2">
-          {!editing && exportHref && roots.length > 0 && (
-            <a
-              href={exportHref}
-              download
-              title={t.export.button}
-              aria-label={t.export.button}
-              className="inline-flex items-center rounded-lg border border-zinc-300 px-2.5 py-1.5 text-zinc-600 transition hover:bg-zinc-100 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="h-4 w-4"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-            </a>
-          )}
-          {reorderScope && roots.length > 0 && (
-            <span className="inline-flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setEditing((v) => !v)}
-                className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${
-                  editing
-                    ? "border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400"
-                    : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                }`}
-              >
-                {editing ? t.hierarchy.editDone : t.hierarchy.editToggle}
-              </button>
-              {!editing && <HintBubble anchor="reordonner" />}
-            </span>
-          )}
-          {!editing && newTaskHref && (
-            <span className="inline-flex items-center gap-1.5">
-              <ButtonLink href={newTaskHref} variant="primary">
-                {newTaskLabel}
-              </ButtonLink>
-              {newHint && <HintBubble anchor={newHint} placement="left" />}
-            </span>
-          )}
         </div>
-      </div>
+      )}
+
+      {/* Ligne 3 — NIVEAUX : conditionnelle à la vue Structure (et hors édition). */}
+      {!editing && view === "structure" && (
+        <div className="flex flex-wrap items-center gap-3">
+          <form
+            action={setStructureDepth}
+            className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800"
+          >
+            <input type="hidden" name="back" value={toggleBase} />
+            <span className="px-2 text-sm text-zinc-500 dark:text-zinc-400">
+              {t.task.structureDepthLabel}
+            </span>
+            {STRUCTURE_DEPTH_CHOICES.map((n) => (
+              <button
+                key={n}
+                type="submit"
+                name="depth"
+                value={n}
+                aria-pressed={structureDepth === n}
+                className={tabClass(structureDepth === n)}
+              >
+                {n}
+              </button>
+            ))}
+            <button
+              type="submit"
+              name="depth"
+              value="tous"
+              aria-pressed={structureDepth === "tous"}
+              className={tabClass(structureDepth === "tous")}
+            >
+              {t.task.structureDepthAll}
+            </button>
+          </form>
+        </div>
+      )}
 
       {roots.length === 0 ? (
         <p className="rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
@@ -269,6 +407,10 @@ export function TaskCollection({
           canPromoteToProject={canPromoteToProject ?? false}
           manageableProjectIds={manageableProjectIds}
         />
+      ) : searching && displayRoots.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
+          {t.search.noResults}
+        </p>
       ) : view === "arborescence" ? (
         <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
           <table className="w-full text-sm">
@@ -280,7 +422,7 @@ export function TaskCollection({
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-              {roots.map((node) => {
+              {displayRoots.map((node) => {
                 // Sous-tâches (niveau direct) et sous-sous-tâches (niveau suivant)
                 // non terminées, par rapport à la tâche affichée sur la ligne.
                 const openSub = node.children.filter((c) => c.status !== "DONE").length;
@@ -345,8 +487,12 @@ export function TaskCollection({
           ))}
         </ul>
       ) : view === "tableau" ? (
-        <KanbanBoard tasks={boardTasks} />
-      ) : reorderScope ? (
+        // `key` lié au terme : KanbanBoard copie ses `tasks` dans un state local
+        // (maj optimiste du glisser-déposer) et ne resynchronise pas sur
+        // changement de prop → on le remonte quand le filtre change pour qu'il
+        // reflète les cartes filtrées. Hors recherche, la clé est stable.
+        <KanbanBoard key={searching ? `q:${query}` : "all"} tasks={boardTasks} />
+      ) : reorderScope && !searching ? (
         <ReorderableSubtasks
           parentId={reorderScope.parentId}
           workspaceId={workspaceId}
@@ -355,7 +501,7 @@ export function TaskCollection({
       ) : (
         <div className="space-y-6">
           {STATUS_ORDER.map((status) => {
-            const rootsOfStatus = roots.filter((n) => n.status === status);
+            const rootsOfStatus = displayRoots.filter((n) => n.status === status);
             return (
               <section key={status} className="space-y-2">
                 <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">

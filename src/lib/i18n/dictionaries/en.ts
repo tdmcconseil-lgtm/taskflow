@@ -419,6 +419,12 @@ const en: Dictionary = {
     colAssignee: "Assignee",
     colStatus: "Status",
   },
+  search: {
+    open: "Search",
+    close: "Close search",
+    placeholder: "Search by title or description…",
+    noResults: "No subtask matches your search.",
+  },
   dashboard: {
     greeting: "Hello",
     overview: "Here's an overview of your work.",
