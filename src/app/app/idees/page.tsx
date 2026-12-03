@@ -6,6 +6,8 @@ import { formatDate } from "@/lib/labels";
 import { ButtonLink } from "@/components/Button";
 import { IdeaList } from "@/components/IdeaList";
 import { IdeaControls, type IdeaSort, type IdeaFilter } from "@/components/IdeaControls";
+import { ResetFilters } from "@/components/ResetFilters";
+import { getUserFilterPrefs, resolveIdeaSort, resolveIdeaFilter } from "@/lib/filter-prefs";
 import { toggleIdeaVote, deleteIdea } from "@/lib/actions/ideas";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,10 +25,12 @@ export default async function IdeasPage({ searchParams }: PageProps<"/app/idees"
   const t = await getDictionary(locale);
   const sp = await searchParams;
 
-  const sort: IdeaSort =
-    sp.sort === "recent" || sp.sort === "oldest" ? sp.sort : "votes";
-  const filter: IdeaFilter =
-    sp.filter === "mine" || sp.filter === "others" ? sp.filter : "all";
+  // Hydrater si absent : l'URL fait foi ; à défaut, préférence mémorisée (compte).
+  const prefs = await getUserFilterPrefs(user.id);
+  const sort: IdeaSort = resolveIdeaSort(sp.sort, prefs.idea);
+  const filter: IdeaFilter = resolveIdeaFilter(sp.filter, prefs.idea);
+  const filtersActive =
+    sp.sort !== undefined || sp.filter !== undefined || prefs.idea != null;
 
   const dbUser = await prisma.user.findUnique({
     where: { id: user.id },
@@ -98,7 +102,10 @@ export default async function IdeasPage({ searchParams }: PageProps<"/app/idees"
         </ButtonLink>
       </div>
 
-      <IdeaControls sort={sort} filter={filter} />
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <IdeaControls sort={sort} filter={filter} />
+        {filtersActive && <ResetFilters contentType="idea" params={["sort", "filter"]} />}
+      </div>
 
       <IdeaList
         ideas={items}

@@ -19,7 +19,9 @@ import { EventFilter } from "@/components/EventFilter";
 import { DiscussionList } from "@/components/DiscussionList";
 import { PendingInvitations } from "@/components/PendingInvitations";
 import { SortControl } from "@/components/SortControl";
-import { parseSort, followTaskOrderBy, sortControlProps } from "@/lib/sort";
+import { ResetFilters } from "@/components/ResetFilters";
+import { effectiveSort, followTaskOrderBy, sortControlProps } from "@/lib/sort";
+import { getUserFilterPrefs, resolveIncludeOwn } from "@/lib/filter-prefs";
 
 export default async function WorkspacePage({
   params,
@@ -32,11 +34,23 @@ export default async function WorkspacePage({
   const structureDepth = await getStructureDepth();
   const { workspaceId } = await params;
   const sp = await searchParams;
-  const includeOwn = sp.mine === "1";
+  // Hydrater si absent : l'URL fait foi ; à défaut, préférences mémorisées (compte,
+  // portée globale par type — le même réglage que sur les pages globales).
+  const prefs = await getUserFilterPrefs(user.id);
+  const includeOwn = resolveIncludeOwn(sp.mine, prefs.event);
   const initialTab = sp.tab === "membres" ? "membres" : "projets";
-  const taskSort = parseSort("task", sp);
-  const discussionSort = parseSort("discussion", sp);
-  const eventSort = parseSort("event", sp);
+  const taskSort = effectiveSort("task", sp, prefs.task);
+  const discussionSort = effectiveSort("discussion", sp, prefs.discussion);
+  const eventSort = effectiveSort("event", sp, prefs.event);
+  const taskFiltersActive =
+    sp.tsort !== undefined || sp.tdir !== undefined || prefs.task != null;
+  const discussionFiltersActive =
+    sp.dsort !== undefined || sp.ddir !== undefined || prefs.discussion != null;
+  const eventFiltersActive =
+    sp.mine !== undefined ||
+    sp.esort !== undefined ||
+    sp.edir !== undefined ||
+    prefs.event != null;
 
   const membership = await getMembership(user.id, workspaceId);
   if (!membership) notFound();
@@ -220,7 +234,16 @@ export default async function WorkspacePage({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-zinc-500 dark:text-zinc-400">{t.workspace.followedDesc}</p>
-        {followedTasks.length > 0 && <SortControl {...sortControlProps("task", sp, t)} />}
+        {(followedTasks.length > 0 || taskFiltersActive) && (
+          <div className="flex flex-wrap items-center gap-2">
+            {followedTasks.length > 0 && (
+              <SortControl {...sortControlProps("task", sp, t, prefs.task)} />
+            )}
+            {taskFiltersActive && (
+              <ResetFilters contentType="task" params={["tsort", "tdir"]} />
+            )}
+          </div>
+        )}
       </div>
       {followedTasks.length === 0 ? (
         <p className="rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
@@ -265,7 +288,14 @@ export default async function WorkspacePage({
         <p className="text-sm text-zinc-500 dark:text-zinc-400">{t.workspace.eventsDesc}</p>
         <div className="flex flex-wrap items-center gap-3">
           <EventFilter hideMine={!includeOwn} />
-          {eventGroups.length > 0 && <SortControl {...sortControlProps("event", sp, t)} />}
+          <div className="flex flex-wrap items-center gap-2">
+            {eventGroups.length > 0 && (
+              <SortControl {...sortControlProps("event", sp, t, prefs.event)} />
+            )}
+            {eventFiltersActive && (
+              <ResetFilters contentType="event" params={["mine", "esort", "edir"]} />
+            )}
+          </div>
         </div>
       </div>
       <EventList groups={eventGroups} emptyLabel={t.workspace.eventsEmpty} locale={locale} />
@@ -276,7 +306,16 @@ export default async function WorkspacePage({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-zinc-500 dark:text-zinc-400">{t.workspace.discussionsDesc}</p>
-        {discussionRows.length > 0 && <SortControl {...sortControlProps("discussion", sp, t)} />}
+        {(discussionRows.length > 0 || discussionFiltersActive) && (
+          <div className="flex flex-wrap items-center gap-2">
+            {discussionRows.length > 0 && (
+              <SortControl {...sortControlProps("discussion", sp, t, prefs.discussion)} />
+            )}
+            {discussionFiltersActive && (
+              <ResetFilters contentType="discussion" params={["dsort", "ddir"]} />
+            )}
+          </div>
+        )}
       </div>
       <DiscussionList
         rows={discussionRows}

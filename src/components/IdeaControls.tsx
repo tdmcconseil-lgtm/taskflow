@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useT } from "@/lib/i18n/context";
+import { saveFilterPref } from "@/lib/actions/filter-prefs";
 
 export type IdeaSort = "votes" | "recent" | "oldest";
 export type IdeaFilter = "all" | "mine" | "others";
@@ -22,6 +23,9 @@ export function IdeaControls({ sort, filter }: { sort: IdeaSort; filter: IdeaFil
     else sp.set(key, value);
     const qs = sp.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname);
+    // Write-through : mémorise le tri / filtre des idées par compte (y compris le
+    // défaut, pour qu'une visite à URL vierge le réapplique).
+    void saveFilterPref("idea", key === "sort" ? { sortKey: value } : { ideaFilter: value });
   };
 
   const pill = (active: boolean) =>

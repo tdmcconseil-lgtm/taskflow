@@ -908,6 +908,9 @@ const es: Dictionary = {
     empty:
       "Ninguna discusión. Sigue una tarea o escribe un mensaje para verlas aparecer aquí.",
   },
+  filters: {
+    reset: "Restablecer filtros",
+  },
   sort: {
     by: "Ordenar por",
     asc: "Ascendente",

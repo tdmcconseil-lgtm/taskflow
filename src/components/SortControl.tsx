@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import type { SortDir, SortState } from "@/lib/sort";
+import type { SortDir, SortState, SortType } from "@/lib/sort";
+import { saveFilterPref } from "@/lib/actions/filter-prefs";
 
 type Option = { key: string; label: string; defaultDir: SortDir };
 
@@ -11,6 +12,7 @@ type Option = { key: string; label: string; defaultDir: SortDir };
 // d'espace d'un même type de contenu. Les autres paramètres (onglet, filtre, tri
 // des autres types) sont préservés.
 export function SortControl({
+  contentType,
   param,
   dirParam,
   byLabel,
@@ -19,6 +21,7 @@ export function SortControl({
   options,
   current,
 }: {
+  contentType: SortType;
   param: string;
   dirParam: string;
   byLabel: string;
@@ -37,6 +40,9 @@ export function SortControl({
     sp.set(dirParam, next.dir);
     const qs = sp.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    // Write-through : mémorise le choix par compte (réappliqué à la prochaine
+    // visite à URL vierge, y compris depuis un autre appareil).
+    void saveFilterPref(contentType, { sortKey: next.key, sortDir: next.dir });
   }
 
   function onKeyChange(key: string) {

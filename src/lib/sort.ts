@@ -11,6 +11,7 @@
 
 import type { Prisma } from "@/generated/prisma/client";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
+import type { FilterPref } from "@/lib/filter-prefs";
 
 export type SortDir = "asc" | "desc";
 export type SortType = "task" | "discussion" | "event";
@@ -67,19 +68,41 @@ export function parseSort(type: SortType, sp: SearchParams): SortState {
   return { key: opt.key, dir };
 }
 
+// Tri effectif « hydrater si absent » : si l'URL porte le critère, elle fait foi
+// (parseSort, comportement actuel inchangé) ; sinon on sème depuis la préférence
+// utilisateur si elle est valide ; sinon on retombe sur le défaut du type.
+export function effectiveSort(type: SortType, sp: SearchParams, pref?: FilterPref): SortState {
+  const cfg = CONFIG[type];
+  if (str(sp[cfg.param]) !== undefined) return parseSort(type, sp);
+  const prefOpt = pref?.sortKey ? cfg.options.find((o) => o.key === pref.sortKey) : undefined;
+  if (prefOpt) {
+    const rawDir = pref?.sortDir;
+    const dir: SortDir = rawDir === "asc" || rawDir === "desc" ? rawDir : prefOpt.defaultDir;
+    return { key: prefOpt.key, dir };
+  }
+  return { key: cfg.options[0].key, dir: cfg.options[0].defaultDir };
+}
+
 // Props prêtes à être passées au composant client <SortControl> depuis une page
 // serveur : libellés traduits, options du type, choix courant, noms de paramètres.
-export function sortControlProps(type: SortType, sp: SearchParams, t: Dictionary) {
+// `pref` sème le choix courant quand l'URL est vierge (hydrater si absent).
+export function sortControlProps(
+  type: SortType,
+  sp: SearchParams,
+  t: Dictionary,
+  pref?: FilterPref,
+) {
   const cfg = CONFIG[type];
   const labels = t.sort[type] as Record<string, string>;
   return {
+    contentType: type,
     param: cfg.param,
     dirParam: cfg.dirParam,
     byLabel: t.sort.by,
     ascLabel: t.sort.asc,
     descLabel: t.sort.desc,
     options: cfg.options.map((o) => ({ key: o.key, label: labels[o.key], defaultDir: o.defaultDir })),
-    current: parseSort(type, sp),
+    current: effectiveSort(type, sp, pref),
   };
 }
 
