@@ -68,6 +68,9 @@ export function TaskCollection({
   const locale = useLocale();
   const [editing, setEditing] = useState(false);
 
+  // Bascule l'édition de hiérarchie.
+  const toggleEditing = () => setEditing((v) => !v);
+
   // Lien d'export CSV des sous-tâches de cette collection. Le scope découle du
   // parent réordonné : null = tous les projets de l'espace, sinon les descendants
   // de la tâche (ou du projet) courante. Un simple <a download> suffit.
@@ -142,70 +145,40 @@ export function TaskCollection({
     </span>
   );
 
+  // Bouton « Éditer la hiérarchie » / « Terminé » — réutilisé ligne 1 (hors
+  // édition) et dans la barre d'édition. Null si le réordonnancement n'a pas lieu
+  // d'être (pas de scope, ou collection vide).
+  const editToggleButton =
+    reorderScope && roots.length > 0 ? (
+      <span className="inline-flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={toggleEditing}
+          className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${
+            editing
+              ? "border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400"
+              : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          }`}
+        >
+          {editing ? t.hierarchy.editDone : t.hierarchy.editToggle}
+        </button>
+        {!editing && <HintBubble anchor="reordonner" />}
+      </span>
+    ) : null;
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {editing ? (
-          <span className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+      {/* Ligne 1 — ACTIONS : export + éditer hiérarchie + nouveau (la recherche
+          vit désormais sur la barre d'onglets de la fiche de tâche, pas ici).
+          En édition : bannière + bouton « Terminé » (les autres actions masquées). */}
+      <div className="flex flex-wrap items-center gap-2">
+        {editing && (
+          <span className="mr-auto inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
             <span aria-hidden>↕</span>
             {t.hierarchy.editingBanner}
           </span>
-        ) : (
-          <span className="inline-flex items-center gap-1.5">
-            <form
-              action={setTaskView}
-              className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800"
-            >
-              <input type="hidden" name="back" value={toggleBase} />
-              <button type="submit" name="view" value="tableau" className={tabClass(view === "tableau")}>
-                {t.task.viewBoard}
-              </button>
-              <button type="submit" name="view" value="liste" className={tabClass(view === "liste")}>
-                {t.task.viewList}
-              </button>
-              <button type="submit" name="view" value="arborescence" className={tabClass(view === "arborescence")}>
-                {t.task.viewTree}
-              </button>
-              <button type="submit" name="view" value="structure" className={tabClass(view === "structure")}>
-                {t.task.viewStructure}
-              </button>
-            </form>
-            <HintBubble anchor="vues" />
-            {view === "structure" && (
-              <form
-                action={setStructureDepth}
-                className="ml-2 inline-flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800"
-              >
-                <input type="hidden" name="back" value={toggleBase} />
-                <span className="px-2 text-sm text-zinc-500 dark:text-zinc-400">
-                  {t.task.structureDepthLabel}
-                </span>
-                {STRUCTURE_DEPTH_CHOICES.map((n) => (
-                  <button
-                    key={n}
-                    type="submit"
-                    name="depth"
-                    value={n}
-                    aria-pressed={structureDepth === n}
-                    className={tabClass(structureDepth === n)}
-                  >
-                    {n}
-                  </button>
-                ))}
-                <button
-                  type="submit"
-                  name="depth"
-                  value="tous"
-                  aria-pressed={structureDepth === "tous"}
-                  className={tabClass(structureDepth === "tous")}
-                >
-                  {t.task.structureDepthAll}
-                </button>
-              </form>
-            )}
-          </span>
         )}
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2">
           {!editing && exportHref && roots.length > 0 && (
             <a
               href={exportHref}
@@ -230,22 +203,7 @@ export function TaskCollection({
               </svg>
             </a>
           )}
-          {reorderScope && roots.length > 0 && (
-            <span className="inline-flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setEditing((v) => !v)}
-                className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${
-                  editing
-                    ? "border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400"
-                    : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                }`}
-              >
-                {editing ? t.hierarchy.editDone : t.hierarchy.editToggle}
-              </button>
-              {!editing && <HintBubble anchor="reordonner" />}
-            </span>
-          )}
+          {editToggleButton}
           {!editing && newTaskHref && (
             <span className="inline-flex items-center gap-1.5">
               <ButtonLink href={newTaskHref} variant="primary">
@@ -256,6 +214,69 @@ export function TaskCollection({
           )}
         </div>
       </div>
+
+      {/* Ligne 2 — AFFICHAGE : sélecteur de vues (masqué en édition). */}
+      {!editing && (
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1.5">
+            <form
+              action={setTaskView}
+              className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800"
+            >
+              <input type="hidden" name="back" value={toggleBase} />
+              <button type="submit" name="view" value="tableau" className={tabClass(view === "tableau")}>
+                {t.task.viewBoard}
+              </button>
+              <button type="submit" name="view" value="liste" className={tabClass(view === "liste")}>
+                {t.task.viewList}
+              </button>
+              <button type="submit" name="view" value="arborescence" className={tabClass(view === "arborescence")}>
+                {t.task.viewTree}
+              </button>
+              <button type="submit" name="view" value="structure" className={tabClass(view === "structure")}>
+                {t.task.viewStructure}
+              </button>
+            </form>
+            <HintBubble anchor="vues" />
+          </span>
+        </div>
+      )}
+
+      {/* Ligne 3 — NIVEAUX : conditionnelle à la vue Structure (et hors édition). */}
+      {!editing && view === "structure" && (
+        <div className="flex flex-wrap items-center gap-3">
+          <form
+            action={setStructureDepth}
+            className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800"
+          >
+            <input type="hidden" name="back" value={toggleBase} />
+            <span className="px-2 text-sm text-zinc-500 dark:text-zinc-400">
+              {t.task.structureDepthLabel}
+            </span>
+            {STRUCTURE_DEPTH_CHOICES.map((n) => (
+              <button
+                key={n}
+                type="submit"
+                name="depth"
+                value={n}
+                aria-pressed={structureDepth === n}
+                className={tabClass(structureDepth === n)}
+              >
+                {n}
+              </button>
+            ))}
+            <button
+              type="submit"
+              name="depth"
+              value="tous"
+              aria-pressed={structureDepth === "tous"}
+              className={tabClass(structureDepth === "tous")}
+            >
+              {t.task.structureDepthAll}
+            </button>
+          </form>
+        </div>
+      )}
 
       {roots.length === 0 ? (
         <p className="rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
