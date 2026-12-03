@@ -424,6 +424,7 @@ const es: Dictionary = {
     close: "Cerrar la búsqueda",
     placeholder: "Buscar por palabra clave…",
     scope: "Búsqueda en {task} y sus subniveles",
+    scopeWorkspace: "Búsqueda en el espacio {name} y todo su contenido",
     results: "{n} resultado(s)",
     noResults: "Sin resultados",
     loading: "Buscando…",

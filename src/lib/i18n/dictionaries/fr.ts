@@ -443,6 +443,7 @@ const fr = {
     close: "Fermer la recherche",
     placeholder: "Rechercher par mot-clé…",
     scope: "Recherche dans {task} et ses sous-niveaux",
+    scopeWorkspace: "Recherche dans l'espace {name} et tout son contenu",
     results: "{n} résultat(s)",
     noResults: "Aucun résultat",
     loading: "Recherche…",
