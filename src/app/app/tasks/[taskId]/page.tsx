@@ -437,6 +437,7 @@ export default async function TaskDetailPage({
       <ScrollToTarget targetId={target} />
       <TaskTabs
         taskId={task.id}
+        taskTitle={task.title}
         initialTab={initialTab}
         chatUnread={chatUnread}
         counts={{

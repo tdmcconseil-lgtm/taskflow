@@ -422,8 +422,15 @@ const en: Dictionary = {
   search: {
     open: "Search",
     close: "Close search",
-    placeholder: "Search by title or description…",
-    noResults: "No subtask matches your search.",
+    placeholder: "Search by keyword…",
+    scope: "Search in {task} and its sub-levels",
+    results: "{n} result(s)",
+    noResults: "No results",
+    loading: "Searching…",
+    typeSubtask: "Subtask",
+    typeComment: "Discussion",
+    typeDecision: "Decision",
+    typeDocument: "Document",
   },
   dashboard: {
     greeting: "Hello",

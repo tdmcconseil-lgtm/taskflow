@@ -422,8 +422,15 @@ const de: Dictionary = {
   search: {
     open: "Suchen",
     close: "Suche schließen",
-    placeholder: "Nach Titel oder Beschreibung suchen…",
-    noResults: "Keine Teilaufgabe entspricht Ihrer Suche.",
+    placeholder: "Nach Stichwort suchen…",
+    scope: "Suche in {task} und den Unterebenen",
+    results: "{n} Treffer",
+    noResults: "Keine Treffer",
+    loading: "Suche…",
+    typeSubtask: "Teilaufgabe",
+    typeComment: "Diskussion",
+    typeDecision: "Entscheidung",
+    typeDocument: "Dokument",
   },
   dashboard: {
     greeting: "Hallo",

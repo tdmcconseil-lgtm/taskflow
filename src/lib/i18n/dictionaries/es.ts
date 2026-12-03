@@ -422,8 +422,15 @@ const es: Dictionary = {
   search: {
     open: "Buscar",
     close: "Cerrar la búsqueda",
-    placeholder: "Buscar por título o descripción…",
-    noResults: "Ninguna subtarea coincide con tu búsqueda.",
+    placeholder: "Buscar por palabra clave…",
+    scope: "Búsqueda en {task} y sus subniveles",
+    results: "{n} resultado(s)",
+    noResults: "Sin resultados",
+    loading: "Buscando…",
+    typeSubtask: "Subtarea",
+    typeComment: "Conversación",
+    typeDecision: "Decisión",
+    typeDocument: "Documento",
   },
   dashboard: {
     greeting: "Hola",

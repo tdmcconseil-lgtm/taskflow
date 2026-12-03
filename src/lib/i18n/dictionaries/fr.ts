@@ -441,8 +441,15 @@ const fr = {
   search: {
     open: "Rechercher",
     close: "Fermer la recherche",
-    placeholder: "Rechercher par titre ou description…",
-    noResults: "Aucune sous-tâche ne correspond à votre recherche.",
+    placeholder: "Rechercher par mot-clé…",
+    scope: "Recherche dans {task} et ses sous-niveaux",
+    results: "{n} résultat(s)",
+    noResults: "Aucun résultat",
+    loading: "Recherche…",
+    typeSubtask: "Sous-tâche",
+    typeComment: "Discussion",
+    typeDecision: "Décision",
+    typeDocument: "Document",
   },
   dashboard: {
     greeting: "Bonjour",

@@ -422,8 +422,15 @@ const it: Dictionary = {
   search: {
     open: "Cerca",
     close: "Chiudi la ricerca",
-    placeholder: "Cerca per titolo o descrizione…",
-    noResults: "Nessuna sottoattività corrisponde alla tua ricerca.",
+    placeholder: "Cerca per parola chiave…",
+    scope: "Ricerca in {task} e nei suoi sottolivelli",
+    results: "{n} risultato/i",
+    noResults: "Nessun risultato",
+    loading: "Ricerca…",
+    typeSubtask: "Sottoattività",
+    typeComment: "Discussione",
+    typeDecision: "Decisione",
+    typeDocument: "Documento",
   },
   dashboard: {
     greeting: "Ciao",
