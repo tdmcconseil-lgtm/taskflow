@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useT } from "@/lib/i18n/context";
 import { ToggleSwitch } from "@/components/ToggleSwitch";
+import { saveFilterPref } from "@/lib/actions/filter-prefs";
 
 // Case « Masquer mes actions » (cochée par défaut). Décocher ajoute ?mine=1
 // pour inclure ses propres actions dans le flux. Les autres paramètres d'URL
@@ -19,6 +20,8 @@ export function EventFilter({ hideMine }: { hideMine: boolean }) {
     else sp.set("mine", "1");
     const qs = sp.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    // Write-through : coché = masquer mes actions (includeOwn = false).
+    void saveFilterPref("event", { includeOwn: !checked });
   }
 
   return (

@@ -5,8 +5,10 @@ import { prisma } from "@/lib/prisma";
 import { StatusBadge, PriorityBadge } from "@/components/badges";
 import { formatDate, isOverdue } from "@/lib/labels";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
-import { parseSort, taskOrderBy, sortControlProps } from "@/lib/sort";
+import { effectiveSort, taskOrderBy, sortControlProps } from "@/lib/sort";
+import { getUserFilterPrefs, resolveShowProjects } from "@/lib/filter-prefs";
 import { SortControl } from "@/components/SortControl";
+import { ResetFilters } from "@/components/ResetFilters";
 import { TypeIcon } from "@/components/TypeIcon";
 import { TasksProjectFilter } from "@/components/TasksProjectFilter";
 
@@ -25,10 +27,18 @@ export default async function TasksPage({
   const t = await getDictionary();
   const locale = await getLocale();
   const sp = await searchParams;
-  const sort = parseSort("task", sp);
+  // Hydrater si absent : l'URL fait foi ; à défaut on sème depuis la préférence
+  // mémorisée par compte (multi-appareils), sinon le défaut.
+  const prefs = await getUserFilterPrefs(user.id);
+  const sort = effectiveSort("task", sp, prefs.task);
   // Toggle « Afficher mes projets » activé par défaut ; ?projects=0 exclut les
   // projets (tâches racines) de la liste via un filtre SQL.
-  const showProjects = sp.projects !== "0";
+  const showProjects = resolveShowProjects(sp.projects, prefs.task);
+  const filtersActive =
+    sp.projects !== undefined ||
+    sp.tsort !== undefined ||
+    sp.tdir !== undefined ||
+    prefs.task != null;
 
   const myTasks = await prisma.task.findMany({
     where: {
@@ -47,7 +57,10 @@ export default async function TasksPage({
         <h1 className="text-2xl font-semibold tracking-tight">{t.dashboard.myTasks}</h1>
         <div className="flex flex-wrap items-center gap-3">
           <TasksProjectFilter showProjects={showProjects} />
-          <SortControl {...sortControlProps("task", sp, t)} />
+          <SortControl {...sortControlProps("task", sp, t, prefs.task)} />
+          {filtersActive && (
+            <ResetFilters contentType="task" params={["projects", "tsort", "tdir"]} />
+          )}
         </div>
       </div>
 

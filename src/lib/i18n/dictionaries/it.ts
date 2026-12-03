@@ -908,6 +908,9 @@ const it: Dictionary = {
     empty:
       "Nessuna discussione. Segui un'attività o scrivi un messaggio per vederle comparire qui.",
   },
+  filters: {
+    reset: "Reimposta filtri",
+  },
   sort: {
     by: "Ordina per",
     asc: "Crescente",

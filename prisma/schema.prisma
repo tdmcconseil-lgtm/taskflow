@@ -166,6 +166,8 @@ model User {
   taskOrders    TaskOrder[]  @relation("UserTaskOrders")
   // Historique personnel des recherches (par tâche ou par espace).
   searchHistory SearchHistory[] @relation("UserSearchHistory")
+  // Filtres/tri mémorisés par type de contenu (synchro multi-appareils).
+  filterPreferences UserFilterPreference[] @relation("UserFilterPreferences")
 
   @@index([email])
 }
@@ -475,6 +477,38 @@ model TaskOrder {
   @@unique([userId, taskId])
   @@index([userId])
   @@index([taskId])
+}
+
+// --- Préférences de filtres/tri par utilisateur ---
+// Mémorise, PAR COMPTE (synchro multi-appareils, comme dismissedHints/TaskOrder),
+// les filtres et le tri choisis sur les pages à filtres, par type de contenu
+// (task / discussion / event / idea). La portée est globale au type : un même
+// réglage alimente la page globale ET l'onglet d'espace correspondant. Mécanisme
+// « hydrater si absent » : ces valeurs ne sèment l'état initial QUE lorsque le
+// paramètre d'URL correspondant est absent ; dès que l'utilisateur agit, l'URL
+// reste prioritaire (partage d'URL inchangé) et on réécrit la préférence ici
+// (write-through). Une ligne par (userId, contentType) ; champs non pertinents à
+// null selon le type.
+model UserFilterPreference {
+  id          String  @id @default(cuid())
+  userId      String
+  user        User    @relation("UserFilterPreferences", fields: [userId], references: [id], onDelete: Cascade)
+  // Type de contenu ciblé : "task" | "discussion" | "event" | "idea".
+  contentType String
+  // Tri : critère + sens. Pour les idées, sortKey ∈ {votes,recent,oldest} et le
+  // sens est implicite au critère (sortDir inutilisé).
+  sortKey      String?
+  sortDir      String?
+  // Interrupteur « Afficher mes projets » de la page Tâches (contentType=task).
+  showProjects Boolean?
+  // Inclure mes propres actions dans le flux d'événements (contentType=event).
+  includeOwn   Boolean?
+  // Filtre de la liste d'idées : "all" | "mine" | "others" (contentType=idea).
+  ideaFilter   String?
+  updatedAt    DateTime @updatedAt
+
+  @@unique([userId, contentType])
+  @@index([userId])
 }
 
 // --- Accès à un projet restreint ---

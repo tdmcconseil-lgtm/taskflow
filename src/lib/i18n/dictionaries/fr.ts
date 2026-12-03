@@ -931,6 +931,9 @@ const fr = {
     empty:
       "Aucune discussion. Suivez une tâche ou écrivez un message pour en voir apparaître ici.",
   },
+  filters: {
+    reset: "Réinitialiser les filtres",
+  },
   sort: {
     by: "Trier par",
     asc: "Croissant",

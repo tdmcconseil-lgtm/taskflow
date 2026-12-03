@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useT } from "@/lib/i18n/context";
 import { ToggleSwitch } from "@/components/ToggleSwitch";
+import { saveFilterPref } from "@/lib/actions/filter-prefs";
 
 // Interrupteur « Afficher mes projets » (activé par défaut) sur la page « Mes
 // tâches à faire ». Décocher ajoute ?projects=0 pour exclure les projets (tâches
@@ -19,6 +20,8 @@ export function TasksProjectFilter({ showProjects }: { showProjects: boolean }) 
     else sp.set("projects", "0");
     const qs = sp.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    // Write-through : mémorise l'état « Afficher mes projets » par compte.
+    void saveFilterPref("task", { showProjects: checked });
   }
 
   return (
