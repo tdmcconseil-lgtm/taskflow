@@ -13,12 +13,16 @@ www.{$DOMAIN} {
 # une stack séparée (docker-compose.staging.yml), jointe au réseau "edge" sous
 # l'alias "staging-app".
 staging.{$DOMAIN} {
-	# Le webhook Stripe doit être joignable sans mot de passe (Stripe n'envoie
-	# pas de basic auth). C'est sûr : le handler vérifie la signature Stripe
-	# (constructEvent avec STRIPE_WEBHOOK_SECRET) → une requête non signée = 400.
-	@protected not path /api/stripe/webhook
-	basic_auth @protected {
-		{$STAGING_USER} {$STAGING_HASH}
+	# Le webhook Stripe doit être joignable sans mot de passe (Stripe n'envoie pas
+	# de basic auth). Sûr : le handler vérifie la signature Stripe → requête non signée = 400.
+	handle /api/stripe/webhook {
+		reverse_proxy staging-app:3001
 	}
-	reverse_proxy staging-app:3001
+	# Tout le reste de la préprod reste protégé par mot de passe.
+	handle {
+		basic_auth {
+			{$STAGING_USER} {$STAGING_HASH}
+		}
+		reverse_proxy staging-app:3001
+	}
 }
