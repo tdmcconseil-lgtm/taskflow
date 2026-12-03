@@ -425,6 +425,8 @@ const en: Dictionary = {
     placeholder: "Search by keyword…",
     scope: "Search in {task} and its sub-levels",
     scopeWorkspace: "Search in the {name} workspace and all its content",
+    history: "Recent searches",
+    historyEmpty: "No recent searches",
     results: "{n} result(s)",
     noResults: "No results",
     loading: "Searching…",

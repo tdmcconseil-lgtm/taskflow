@@ -425,6 +425,8 @@ const de: Dictionary = {
     placeholder: "Nach Stichwort suchen…",
     scope: "Suche in {task} und den Unterebenen",
     scopeWorkspace: "Suche im Arbeitsbereich {name} und seinem gesamten Inhalt",
+    history: "Letzte Suchen",
+    historyEmpty: "Keine letzten Suchen",
     results: "{n} Treffer",
     noResults: "Keine Treffer",
     loading: "Suche…",

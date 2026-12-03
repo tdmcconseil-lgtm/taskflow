@@ -164,6 +164,8 @@ model User {
   recoveryActions RecoveryAction[] @relation("RecoveryActor")
   // Ordre d'affichage personnel des fratries de tâches (projets et sous-tâches).
   taskOrders    TaskOrder[]  @relation("UserTaskOrders")
+  // Historique personnel des recherches (par tâche ou par espace).
+  searchHistory SearchHistory[] @relation("UserSearchHistory")
 
   @@index([email])
 }
@@ -758,4 +760,32 @@ model IdeaVote {
 
   @@unique([ideaId, userId]) // un pouce par personne
   @@index([ideaId])
+}
+
+// Portée d'une recherche enregistrée : une tâche (et son sous-arbre) ou un espace.
+enum SearchScopeType {
+  TASK
+  WORKSPACE
+}
+
+// Historique personnel des recherches « abouties » (un résultat ouvert ou une
+// validation par Entrée), par utilisateur et par portée. Sert à reproposer les
+// dernières recherches dans la même tâche ou le même espace. scopeId n'est PAS
+// une clé étrangère (il vaut un taskId ou un workspaceId selon scopeType) :
+// l'accès est revérifié à chaque lecture/écriture, et une portée supprimée ne
+// laisse au pire que des lignes orphelines inoffensives (jamais relues).
+model SearchHistory {
+  id        String          @id @default(cuid())
+  query     String
+  scopeType SearchScopeType
+  scopeId   String
+  createdAt DateTime        @default(now())
+
+  userId String
+  user   User   @relation("UserSearchHistory", fields: [userId], references: [id], onDelete: Cascade)
+
+  // Une seule entrée par (utilisateur, portée, texte) : re-chercher un terme déjà
+  // présent le remonte en tête (mise à jour de createdAt) au lieu de le dupliquer.
+  @@unique([userId, scopeType, scopeId, query])
+  @@index([userId, scopeType, scopeId, createdAt])
 }
