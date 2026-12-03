@@ -375,7 +375,6 @@ const es: Dictionary = {
     viewStructure: "Estructura",
     viewLabel: "Vista",
     structureDepthLabel: "Niveles mostrados",
-    structureDepthCapHint: "Visualización limitada a 5 niveles — más allá, usa la exportación.",
     goUp: "Subir",
     treeTaskCol: "Tarea",
     treeOpenSubtasks: "Subtareas sin terminar",

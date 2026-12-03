@@ -116,12 +116,6 @@ export function TaskCollection({
   const shownDepth =
     structureDepth === "tous" ? SCREEN_DEPTH_CAP : Math.min(structureDepth, SCREEN_DEPTH_CAP);
 
-  // Profondeur réelle de l'arbre (racine = 1), pour n'afficher le rappel
-  // « 5 niveaux max » que lorsque la hiérarchie dépasse effectivement le plafond.
-  const treeDepth = (nodes: TaskNode[]): number =>
-    nodes.reduce((max, n) => Math.max(max, 1 + treeDepth(n.children)), 0);
-  const exceedsCap = view === "structure" && treeDepth(roots) > SCREEN_DEPTH_CAP;
-
   // Arbre aplati en profondeur d'abord. L'ordre de `children` est déjà l'ordre
   // d'affichage personnel (buildTaskIndex) : on le conserve tel quel.
   // « N niveaux » = profondeurs 0..N-1.
@@ -154,9 +148,28 @@ export function TaskCollection({
   const iconBtn =
     "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 text-zinc-600 transition hover:bg-zinc-100 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800";
 
-  // Classe commune des droplists (Vue / Niveaux affichés).
+  // Classe commune des droplists (Vue / Niveaux affichés). `appearance-none`
+  // masque la flèche native (coins droits sur Chrome/Windows) pour que le
+  // `rounded-lg` s'applique ; un chevron custom est ajouté par-dessus.
   const selectClass =
-    "rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm font-medium text-zinc-800 transition hover:border-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+    "appearance-none rounded-lg border border-zinc-300 bg-white py-1.5 pl-2.5 pr-8 text-sm font-medium text-zinc-800 transition hover:border-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+
+  // Chevron custom superposé au `<select>` (le select reste un vrai select
+  // cliquable/clavier dessous — le chevron ne capte pas les clics).
+  const selectChevron = (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
+    >
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  );
 
   const canEditHierarchy = reorderScope && roots.length > 0;
 
@@ -191,30 +204,33 @@ export function TaskCollection({
                 <label htmlFor="tf-view" className="text-sm text-zinc-500 dark:text-zinc-400">
                   {t.task.viewLabel}
                 </label>
-                <select
-                  id="tf-view"
-                  name="view"
-                  defaultValue={view}
-                  onChange={(e) => e.currentTarget.form?.requestSubmit()}
-                  className={selectClass}
-                >
-                  <option value="tableau">{t.task.viewBoard}</option>
-                  <option value="liste">{t.task.viewList}</option>
-                  <option value="arborescence">{t.task.viewTree}</option>
-                  <option value="structure">{t.task.viewStructure}</option>
-                </select>
+                <span className="relative inline-flex">
+                  <select
+                    id="tf-view"
+                    name="view"
+                    defaultValue={view}
+                    onChange={(e) => e.currentTarget.form?.requestSubmit()}
+                    className={selectClass}
+                  >
+                    <option value="tableau">{t.task.viewBoard}</option>
+                    <option value="liste">{t.task.viewList}</option>
+                    <option value="arborescence">{t.task.viewTree}</option>
+                    <option value="structure">{t.task.viewStructure}</option>
+                  </select>
+                  {selectChevron}
+                </span>
               </form>
               <HintBubble anchor="vues" />
             </span>
 
             {/* GAUCHE — droplist « Niveaux affichés » (uniquement en Structure) */}
             {view === "structure" && (
-              <span className="inline-flex items-center gap-2">
-                <form action={setStructureDepth} className="inline-flex items-center gap-1.5">
-                  <input type="hidden" name="back" value={toggleBase} />
-                  <label htmlFor="tf-depth" className="text-sm text-zinc-500 dark:text-zinc-400">
-                    {t.task.structureDepthLabel}
-                  </label>
+              <form action={setStructureDepth} className="inline-flex items-center gap-1.5">
+                <input type="hidden" name="back" value={toggleBase} />
+                <label htmlFor="tf-depth" className="text-sm text-zinc-500 dark:text-zinc-400">
+                  {t.task.structureDepthLabel}
+                </label>
+                <span className="relative inline-flex">
                   <select
                     id="tf-depth"
                     name="depth"
@@ -228,13 +244,9 @@ export function TaskCollection({
                       </option>
                     ))}
                   </select>
-                </form>
-                {exceedsCap && (
-                  <span className="max-w-[18rem] text-xs leading-tight text-zinc-400 dark:text-zinc-500">
-                    {t.task.structureDepthCapHint}
-                  </span>
-                )}
-              </span>
+                  {selectChevron}
+                </span>
+              </form>
             )}
 
             {/* DROITE — 3 actions en icônes compactes (title + aria-label) */}

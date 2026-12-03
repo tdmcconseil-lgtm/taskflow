@@ -394,7 +394,6 @@ const fr = {
     viewStructure: "Structure",
     viewLabel: "Vue",
     structureDepthLabel: "Niveaux affichés",
-    structureDepthCapHint: "Affichage limité à 5 niveaux — au-delà, utilisez l'export.",
     goUp: "Remonter",
     treeTaskCol: "Tâche",
     treeOpenSubtasks: "Sous-tâches non terminées",
@@ -845,7 +844,7 @@ const fr = {
   },
 
   hierarchy: {
-    editToggle: "Éditer la hiérarchie",
+    editToggle: "Modifier la hiérarchie",
     editDone: "Terminer",
     editingBanner: "Mode édition de la hiérarchie",
     promote: "Monter d'un niveau",
