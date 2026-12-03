@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ButtonLink } from "@/components/Button";
 import { KanbanBoard, type BoardTask } from "@/components/KanbanBoard";
 import { TaskRow } from "@/components/TaskRow";
 import { ReorderableSubtasks, type SubtaskItem } from "@/components/ReorderableSubtasks";
@@ -109,14 +108,27 @@ export function TaskCollection({
     subtaskCount: n.children.length,
   }));
 
-  // Vue Structure : arbre aplati en profondeur d'abord. L'ordre de `children` est
-  // déjà l'ordre d'affichage personnel (buildTaskIndex) : on le conserve tel quel.
-  // « N niveaux » = profondeurs 0..N-1 ; « tous » = illimité.
+  // Vue Structure : plafond d'AFFICHAGE À L'ÉCRAN fixé à 5 niveaux. Au-delà, la
+  // hiérarchie reste accessible via l'export CSV (non plafonné — colonne
+  // « Niveau »). L'ancienne valeur « tous » (cookie historique) est ramenée au
+  // plafond ; le sélecteur n'offre plus que 1..5.
+  const SCREEN_DEPTH_CAP = 5;
+  const shownDepth =
+    structureDepth === "tous" ? SCREEN_DEPTH_CAP : Math.min(structureDepth, SCREEN_DEPTH_CAP);
+
+  // Profondeur réelle de l'arbre (racine = 1), pour n'afficher le rappel
+  // « 5 niveaux max » que lorsque la hiérarchie dépasse effectivement le plafond.
+  const treeDepth = (nodes: TaskNode[]): number =>
+    nodes.reduce((max, n) => Math.max(max, 1 + treeDepth(n.children)), 0);
+  const exceedsCap = view === "structure" && treeDepth(roots) > SCREEN_DEPTH_CAP;
+
+  // Arbre aplati en profondeur d'abord. L'ordre de `children` est déjà l'ordre
+  // d'affichage personnel (buildTaskIndex) : on le conserve tel quel.
+  // « N niveaux » = profondeurs 0..N-1.
   const structureRows: { node: TaskNode; depth: number }[] = [];
   if (view === "structure") {
-    const maxDepth = structureDepth === "tous" ? Infinity : structureDepth;
     const walk = (nodes: TaskNode[], depth: number) => {
-      if (depth >= maxDepth) return;
+      if (depth >= shownDepth) return;
       for (const n of nodes) {
         structureRows.push({ node: n, depth });
         walk(n.children, depth + 1);
@@ -124,13 +136,6 @@ export function TaskCollection({
     };
     walk(roots, 0);
   }
-
-  const tabClass = (active: boolean) =>
-    `rounded-md px-3 py-1 text-sm font-medium transition ${
-      active
-        ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-white"
-        : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
-    }`;
 
   // Pastille de compte pour la vue Arborescence : mise en avant si > 0, grisée à 0.
   const countBadge = (n: number) => (
@@ -145,138 +150,176 @@ export function TaskCollection({
     </span>
   );
 
-  // Bouton « Éditer la hiérarchie » / « Terminé » — réutilisé ligne 1 (hors
-  // édition) et dans la barre d'édition. Null si le réordonnancement n'a pas lieu
-  // d'être (pas de scope, ou collection vide).
-  const editToggleButton =
-    reorderScope && roots.length > 0 ? (
-      <span className="inline-flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={toggleEditing}
-          className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${
-            editing
-              ? "border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400"
-              : "border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-          }`}
-        >
-          {editing ? t.hierarchy.editDone : t.hierarchy.editToggle}
-        </button>
-        {!editing && <HintBubble anchor="reordonner" />}
-      </span>
-    ) : null;
+  // Classe commune des boutons-icônes d'action (ghost, bordé).
+  const iconBtn =
+    "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 text-zinc-600 transition hover:bg-zinc-100 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800";
+
+  // Classe commune des droplists (Vue / Niveaux affichés).
+  const selectClass =
+    "rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm font-medium text-zinc-800 transition hover:border-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+
+  const canEditHierarchy = reorderScope && roots.length > 0;
 
   return (
     <div className="space-y-4">
-      {/* Ligne 1 — ACTIONS : export + éditer hiérarchie + nouveau (la recherche
-          vit désormais sur la barre d'onglets de la fiche de tâche, pas ici).
-          En édition : bannière + bouton « Terminé » (les autres actions masquées). */}
-      <div className="flex flex-wrap items-center gap-2">
-        {editing && (
-          <span className="mr-auto inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
-            <span aria-hidden>↕</span>
-            {t.hierarchy.editingBanner}
-          </span>
-        )}
-        <div className="ml-auto flex items-center gap-2">
-          {!editing && exportHref && roots.length > 0 && (
-            <a
-              href={exportHref}
-              download
-              title={t.export.button}
-              aria-label={t.export.button}
-              className="inline-flex items-center rounded-lg border border-zinc-300 px-2.5 py-1.5 text-zinc-600 transition hover:bg-zinc-100 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="h-4 w-4"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-            </a>
-          )}
-          {editToggleButton}
-          {!editing && newTaskHref && (
-            <span className="inline-flex items-center gap-1.5">
-              <ButtonLink href={newTaskHref} variant="primary">
-                {newTaskLabel}
-              </ButtonLink>
-              {newHint && <HintBubble anchor={newHint} placement="left" />}
+      {/* Barre d'outils compacte — UNE SEULE LIGNE (hors édition) : à gauche la
+          vue (+ « Niveaux affichés » si Structure), à droite les 3 actions en
+          icônes (Exporter / Modifier la hiérarchie / Nouvelle tâche). La recherche
+          vit sur la barre d'onglets, pas ici. En édition : bannière + « Terminé »
+          (les autres contrôles masqués). */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {editing ? (
+          <>
+            <span className="mr-auto inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+              <span aria-hidden>↕</span>
+              {t.hierarchy.editingBanner}
             </span>
-          )}
-        </div>
-      </div>
-
-      {/* Ligne 2 — AFFICHAGE : sélecteur de vues (masqué en édition). */}
-      {!editing && (
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-1.5">
-            <form
-              action={setTaskView}
-              className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800"
-            >
-              <input type="hidden" name="back" value={toggleBase} />
-              <button type="submit" name="view" value="tableau" className={tabClass(view === "tableau")}>
-                {t.task.viewBoard}
-              </button>
-              <button type="submit" name="view" value="liste" className={tabClass(view === "liste")}>
-                {t.task.viewList}
-              </button>
-              <button type="submit" name="view" value="arborescence" className={tabClass(view === "arborescence")}>
-                {t.task.viewTree}
-              </button>
-              <button type="submit" name="view" value="structure" className={tabClass(view === "structure")}>
-                {t.task.viewStructure}
-              </button>
-            </form>
-            <HintBubble anchor="vues" />
-          </span>
-        </div>
-      )}
-
-      {/* Ligne 3 — NIVEAUX : conditionnelle à la vue Structure (et hors édition). */}
-      {!editing && view === "structure" && (
-        <div className="flex flex-wrap items-center gap-3">
-          <form
-            action={setStructureDepth}
-            className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800"
-          >
-            <input type="hidden" name="back" value={toggleBase} />
-            <span className="px-2 text-sm text-zinc-500 dark:text-zinc-400">
-              {t.task.structureDepthLabel}
-            </span>
-            {STRUCTURE_DEPTH_CHOICES.map((n) => (
-              <button
-                key={n}
-                type="submit"
-                name="depth"
-                value={n}
-                aria-pressed={structureDepth === n}
-                className={tabClass(structureDepth === n)}
-              >
-                {n}
-              </button>
-            ))}
             <button
-              type="submit"
-              name="depth"
-              value="tous"
-              aria-pressed={structureDepth === "tous"}
-              className={tabClass(structureDepth === "tous")}
+              type="button"
+              onClick={toggleEditing}
+              className="rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-600 transition hover:bg-indigo-100 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400 dark:hover:bg-indigo-950/60"
             >
-              {t.task.structureDepthAll}
+              {t.hierarchy.editDone}
             </button>
-          </form>
-        </div>
-      )}
+          </>
+        ) : (
+          <>
+            {/* GAUCHE — droplist « Vue » (4 modes) */}
+            <span className="inline-flex items-center gap-1.5">
+              <form action={setTaskView} className="inline-flex items-center gap-1.5">
+                <input type="hidden" name="back" value={toggleBase} />
+                <label htmlFor="tf-view" className="text-sm text-zinc-500 dark:text-zinc-400">
+                  {t.task.viewLabel}
+                </label>
+                <select
+                  id="tf-view"
+                  name="view"
+                  defaultValue={view}
+                  onChange={(e) => e.currentTarget.form?.requestSubmit()}
+                  className={selectClass}
+                >
+                  <option value="tableau">{t.task.viewBoard}</option>
+                  <option value="liste">{t.task.viewList}</option>
+                  <option value="arborescence">{t.task.viewTree}</option>
+                  <option value="structure">{t.task.viewStructure}</option>
+                </select>
+              </form>
+              <HintBubble anchor="vues" />
+            </span>
+
+            {/* GAUCHE — droplist « Niveaux affichés » (uniquement en Structure) */}
+            {view === "structure" && (
+              <span className="inline-flex items-center gap-2">
+                <form action={setStructureDepth} className="inline-flex items-center gap-1.5">
+                  <input type="hidden" name="back" value={toggleBase} />
+                  <label htmlFor="tf-depth" className="text-sm text-zinc-500 dark:text-zinc-400">
+                    {t.task.structureDepthLabel}
+                  </label>
+                  <select
+                    id="tf-depth"
+                    name="depth"
+                    defaultValue={String(shownDepth)}
+                    onChange={(e) => e.currentTarget.form?.requestSubmit()}
+                    className={selectClass}
+                  >
+                    {STRUCTURE_DEPTH_CHOICES.map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </form>
+                {exceedsCap && (
+                  <span className="max-w-[18rem] text-xs leading-tight text-zinc-400 dark:text-zinc-500">
+                    {t.task.structureDepthCapHint}
+                  </span>
+                )}
+              </span>
+            )}
+
+            {/* DROITE — 3 actions en icônes compactes (title + aria-label) */}
+            <div className="ml-auto flex items-center gap-2">
+              {exportHref && roots.length > 0 && (
+                <a
+                  href={exportHref}
+                  download
+                  title={t.export.button}
+                  aria-label={t.export.button}
+                  className={iconBtn}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              )}
+              {canEditHierarchy && (
+                <span className="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={toggleEditing}
+                    aria-pressed={false}
+                    title={t.hierarchy.editToggle}
+                    aria-label={t.hierarchy.editToggle}
+                    className={iconBtn}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                    >
+                      <rect x="9" y="3" width="6" height="5" rx="1" />
+                      <rect x="3" y="16" width="6" height="5" rx="1" />
+                      <rect x="15" y="16" width="6" height="5" rx="1" />
+                      <path d="M12 8v3M6 16v-1.5a1.5 1.5 0 0 1 1.5-1.5h9a1.5 1.5 0 0 1 1.5 1.5V16" />
+                    </svg>
+                  </button>
+                  <HintBubble anchor="reordonner" />
+                </span>
+              )}
+              {newTaskHref && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Link
+                    href={newTaskHref}
+                    title={newTaskLabel}
+                    aria-label={newTaskLabel}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1 dark:focus:ring-offset-zinc-900"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                    >
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </Link>
+                  {newHint && <HintBubble anchor={newHint} placement="left" />}
+                </span>
+              )}
+            </div>
+          </>
+        )}
+      </div>
 
       {roots.length === 0 ? (
         <p className="rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
