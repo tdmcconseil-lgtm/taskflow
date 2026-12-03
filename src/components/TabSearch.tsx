@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { TypeIcon } from "@/components/TypeIcon";
 import { useT } from "@/lib/i18n/context";
@@ -65,6 +65,11 @@ export function TabSearch({
   const [results, setResults] = useState<SearchHit[] | null>(null);
   const [loading, setLoading] = useState(false);
 
+  // Valeur courante du champ, lisible par l'écouteur clavier au niveau document
+  // sans se réabonner à chaque frappe (on lit toujours la dernière valeur).
+  const queryRef = useRef(query);
+  queryRef.current = query;
+
   // Recherche serveur débouncée : relancée à chaque frappe tant que le champ est
   // ouvert. Annule la requête précédente pour éviter les réponses en désordre.
   useEffect(() => {
@@ -102,6 +107,39 @@ export function TabSearch({
     setResults(null);
     setLoading(false);
   }
+
+  // Échap sur la recherche (demande directe) :
+  //  - champ NON vide → on efface le texte seulement ; la recherche reste
+  //    ouverte (résultats vidés, le champ garde le focus) ;
+  //  - champ VIDE → on ferme et on restaure le panneau d'avant (closeSearch),
+  //    comme si la loupe n'avait jamais été cliquée.
+  // Appelé uniquement par l'écouteur document (une fois par frappe).
+  function handleEscape() {
+    if (queryRef.current !== "") {
+      setQuery("");
+      setResults(null);
+      setLoading(false);
+    } else {
+      closeSearch();
+    }
+  }
+
+  // Écouteur clavier GLOBAL monté tant que la recherche est ouverte : Échap agit
+  // où que soit le focus dans la page, pas seulement dans le champ. Retiré à la
+  // fermeture (pas de fuite ni de double-abonnement). handleEscape lit queryRef
+  // (toujours à jour) et n'appelle que des setters stables, d'où un abonnement
+  // qui ne dépend que de searchOpen.
+  useEffect(() => {
+    if (!searchOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      handleEscape();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchOpen]);
 
   // Clic sur un résultat → va directement à l'élément. Sur la tâche courante
   // (si fournie), on bascule l'onglet côté client et on met à jour l'URL
@@ -156,9 +194,14 @@ export function TabSearch({
               onChange={(e) => setQuery(e.target.value)}
               // Entrée = no-op explicite (le filtrage se fait à la frappe ;
               // l'ouverture d'un module plus riche par Entrée est la PR 2).
+              // Échap est géré UNIQUEMENT par l'écouteur document (ci-dessus) :
+              // comme `document` est un ancêtre de la racine React, il reçoit
+              // aussi la touche quand le champ a le focus. Le gérer en plus ici
+              // déclencherait handleEscape deux fois sur une seule frappe, et
+              // React réconcilie entre les deux (le champ se vide, puis le second
+              // appel voit « vide » et ferme) → effacer+fermer d'un coup.
               onKeyDown={(e) => {
                 if (e.key === "Enter") e.preventDefault();
-                if (e.key === "Escape") closeSearch();
               }}
               placeholder={dict.search.placeholder}
               aria-label={dict.search.open}
