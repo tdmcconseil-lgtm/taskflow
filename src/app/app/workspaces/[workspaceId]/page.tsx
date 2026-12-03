@@ -332,6 +332,8 @@ export default async function WorkspacePage({
 
       <WorkspaceTabs
         key={workspace.id}
+        workspaceId={workspace.id}
+        workspaceName={workspace.name}
         initialTab={initialTab}
         memberCount={workspace._count.members}
         projets={projetsPanel}
