@@ -392,8 +392,8 @@ const fr = {
     viewList: "Liste",
     viewTree: "Arborescence",
     viewStructure: "Structure",
-    structureDepthLabel: "Niveaux",
-    structureDepthAll: "Tous",
+    viewLabel: "Vue",
+    structureDepthLabel: "Niveaux affichés",
     goUp: "Remonter",
     treeTaskCol: "Tâche",
     treeOpenSubtasks: "Sous-tâches non terminées",
@@ -844,7 +844,7 @@ const fr = {
   },
 
   hierarchy: {
-    editToggle: "Éditer la hiérarchie",
+    editToggle: "Modifier la hiérarchie",
     editDone: "Terminer",
     editingBanner: "Mode édition de la hiérarchie",
     promote: "Monter d'un niveau",
