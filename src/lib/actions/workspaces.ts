@@ -71,6 +71,54 @@ export async function createWorkspace(_prev: FormState, formData: FormData): Pro
   redirect(`/app/workspaces/${ws.id}/administration`);
 }
 
+// État du renommage en place : erreur localisée, ou succès (pour refermer le
+// champ côté client). Même forme que AdminFormState (cf. actions/admin.ts).
+export type RenameWorkspaceState = { error?: string; ok?: boolean } | undefined;
+
+// Longueur max du nom d'un espace. La création (workspaceSchema, plus haut) ne
+// pose qu'un minimum (2 caractères) et aucun maximum ; la colonne `name` n'est
+// pas bornée en base. On aligne donc le minimum sur la création et on ajoute un
+// plafond raisonnable, le nom s'affichant dans le titre, le fil d'Ariane et la
+// nav latérale.
+const WORKSPACE_NAME_MAX = 80;
+
+const renameSchema = z.object({
+  workspaceId: z.string().min(1),
+  name: z.string().trim().min(2, "nameMin2").max(WORKSPACE_NAME_MAX, "workspaceNameTooLong"),
+});
+
+// Renomme un espace de travail. Réservé aux administrateurs (OWNER ou ADMIN),
+// même garde que updateAllowedEmailDomains. Revalide la page de l'espace ET
+// `/app` : le nom apparaît aussi dans la nav latérale et sur l'accueil.
+export async function renameWorkspace(
+  _prev: RenameWorkspaceState,
+  formData: FormData,
+): Promise<RenameWorkspaceState> {
+  const user = await requireUser();
+  const t = await getDictionary();
+
+  const parsed = renameSchema.safeParse({
+    workspaceId: formData.get("workspaceId"),
+    name: formData.get("name") ?? "",
+  });
+  if (!parsed.success) {
+    return { error: zodError(t, parsed.error.issues[0]?.message) };
+  }
+
+  const { workspaceId, name } = parsed.data;
+  const adminError = await ensureAdmin(user.id, workspaceId);
+  if (adminError) return { error: adminError };
+
+  await prisma.workspace.update({
+    where: { id: workspaceId },
+    data: { name },
+  });
+
+  revalidatePath(`/app/workspaces/${workspaceId}`);
+  revalidatePath("/app");
+  return { ok: true };
+}
+
 // Change le rôle d'un membre (admin uniquement ; le créateur n'est pas modifiable).
 export async function setMemberRole(
   workspaceId: string,

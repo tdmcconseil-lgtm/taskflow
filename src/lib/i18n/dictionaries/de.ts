@@ -551,6 +551,10 @@ const de: Dictionary = {
       "Diskussionen zu den Aufgaben dieses Arbeitsbereichs mit einer Nachricht, die eingegangen ist, während du gefolgt bist.",
     discussionsEmpty: "Keine Diskussion in diesem Arbeitsbereich.",
     notFollowing: "(nicht mehr verfolgt)",
+    rename: "Arbeitsbereich umbenennen",
+    renameSave: "Speichern",
+    renameCancel: "Abbrechen",
+    renameEmpty: "Gib einen Namen ein.",
   },
   identity: {
     desc: "Unternehmensinformationen zu diesem Arbeitsbereich.",
@@ -1300,6 +1304,7 @@ const de: Dictionary = {
     assigneeMustBeMember: "Die zugewiesene Person muss Mitglied des Arbeitsbereichs sein.",
     taskNotFound: "Aufgabe nicht gefunden.",
     nameMin2: "Der Name muss mindestens 2 Zeichen lang sein.",
+    workspaceNameTooLong: "Der Name darf höchstens 80 Zeichen lang sein.",
     ownerOnly: "Nur der Inhaber kann diese Aktion ausführen.",
     adminOnly: "Nur ein Administrator kann diese Aktion ausführen.",
     workspaceNotFound: "Arbeitsbereich nicht gefunden.",

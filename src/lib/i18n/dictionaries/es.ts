@@ -551,6 +551,10 @@ const es: Dictionary = {
       "Las discusiones de las tareas de este espacio con un mensaje recibido mientras seguías.",
     discussionsEmpty: "Ninguna discusión en este espacio.",
     notFollowing: "(ya no seguida)",
+    rename: "Renombrar el espacio",
+    renameSave: "Guardar",
+    renameCancel: "Cancelar",
+    renameEmpty: "Escribe un nombre.",
   },
   identity: {
     desc: "Información de la empresa asociada a este espacio.",
@@ -1300,6 +1304,7 @@ const es: Dictionary = {
     assigneeMustBeMember: "La persona asignada debe ser miembro del espacio de trabajo.",
     taskNotFound: "Tarea no encontrada.",
     nameMin2: "El nombre debe tener al menos 2 caracteres.",
+    workspaceNameTooLong: "El nombre no debe superar los 80 caracteres.",
     ownerOnly: "Solo el propietario puede realizar esta acción.",
     adminOnly: "Solo un administrador puede realizar esta acción.",
     workspaceNotFound: "Espacio de trabajo no encontrado.",
