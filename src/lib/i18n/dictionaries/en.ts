@@ -551,6 +551,10 @@ const en: Dictionary = {
       "Discussions on this workspace's tasks with a message received while you were following.",
     discussionsEmpty: "No discussion in this workspace.",
     notFollowing: "(no longer followed)",
+    rename: "Rename workspace",
+    renameSave: "Save",
+    renameCancel: "Cancel",
+    renameEmpty: "Enter a name.",
   },
   identity: {
     desc: "Company information attached to this workspace.",
@@ -1300,6 +1304,7 @@ const en: Dictionary = {
     assigneeMustBeMember: "The assignee must be a member of the workspace.",
     taskNotFound: "Task not found.",
     nameMin2: "Name must be at least 2 characters.",
+    workspaceNameTooLong: "Name must be at most 80 characters.",
     ownerOnly: "Only the owner can perform this action.",
     adminOnly: "Only an administrator can perform this action.",
     workspaceNotFound: "Workspace not found.",

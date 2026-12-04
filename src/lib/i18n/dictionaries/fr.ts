@@ -570,6 +570,10 @@ const fr = {
       "Les discussions des tâches de cet espace avec un message reçu alors que vous êtes abonné.",
     discussionsEmpty: "Aucune discussion dans cet espace.",
     notFollowing: "(plus suivie)",
+    rename: "Renommer l'espace",
+    renameSave: "Valider",
+    renameCancel: "Annuler",
+    renameEmpty: "Entrez un nom.",
   },
   identity: {
     desc: "Informations de l'entreprise rattachée à cet espace.",
@@ -1326,6 +1330,7 @@ const fr = {
     assigneeMustBeMember: "La personne assignée doit être membre de l'espace de travail.",
     taskNotFound: "Tâche introuvable.",
     nameMin2: "Le nom doit faire au moins 2 caractères.",
+    workspaceNameTooLong: "Le nom ne doit pas dépasser 80 caractères.",
     ownerOnly: "Seul le propriétaire peut effectuer cette action.",
     adminOnly: "Seul un administrateur peut effectuer cette action.",
     workspaceNotFound: "Espace de travail introuvable.",

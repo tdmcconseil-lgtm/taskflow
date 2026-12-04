@@ -11,6 +11,7 @@ import { getEventFeed } from "@/lib/events";
 import { getDiscussionRows } from "@/lib/discussions";
 import { TaskCollection } from "@/components/TaskCollection";
 import { HintBubble } from "@/components/HintBubble";
+import { WorkspaceNameEditor } from "@/components/WorkspaceNameEditor";
 import { TypeIcon } from "@/components/TypeIcon";
 import { StatusBadge, PriorityBadge } from "@/components/badges";
 import { WorkspaceTabs } from "@/components/WorkspaceTabs";
@@ -330,10 +331,14 @@ export default async function WorkspacePage({
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            <span className="text-zinc-400 dark:text-zinc-500">{t.workspace.prefix} </span>
-            {workspace.name}
-            <HintBubble anchor="projet-tache" className="ml-2" />
+          <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl font-semibold tracking-tight">
+            <span className="text-zinc-400 dark:text-zinc-500">{t.workspace.prefix}</span>
+            <WorkspaceNameEditor
+              workspaceId={workspace.id}
+              name={workspace.name}
+              canEdit={isAdmin}
+              hint={<HintBubble anchor="projet-tache" />}
+            />
           </h1>
         </div>
         {isAdmin && (
