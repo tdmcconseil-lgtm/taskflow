@@ -608,6 +608,11 @@ const de: Dictionary = {
       "Du näherst dich deinem Tariflimit für: {items}. Erwäge ein Upgrade deines Abonnements.",
     pendingPlanNotice:
       "Wechsel zu {plan} gespeichert: Er wird beim nächsten nächtlichen Lauf wirksam.",
+    activatePlan: "Tarif aktivieren",
+    activateImmediateNote:
+      "Der Tarif wird sofort wirksam, sobald das Limit festgelegt und eine Karte hinterlegt ist.",
+    planErrorNoCard:
+      "Um {plan} zu aktivieren, hinterlege zuerst unten eine Zahlungskarte.",
   },
   billingInfo: {
     title: "So funktioniert die Abrechnung",
@@ -666,6 +671,9 @@ const de: Dictionary = {
     paymentUpdate: "Karte ändern",
     paymentHint:
       "Du wirst auf die sichere Seite von Stripe weitergeleitet; keine Kartendaten laufen über getRIDA.",
+    paymentRemove: "Karte entfernen",
+    paymentRemoveWarning:
+      "Wenn du die Karte entfernst, kann der Arbeitsbereich bei einer unbezahlten Rechnung gesperrt werden (eine unbezahlte Rechnung sperrt den Arbeitsbereich).",
   },
   billing: {
     planChangePending: "Dein Tarifwechsel wird heute Nacht wirksam.",

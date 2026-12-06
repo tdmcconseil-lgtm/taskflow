@@ -608,6 +608,11 @@ const es: Dictionary = {
       "Te acercas al límite de tu plan en: {items}. Considera mejorar la suscripción.",
     pendingPlanNotice:
       "Cambio a {plan} registrado: se aplicará en el próximo proceso nocturno.",
+    activatePlan: "Activar el plan",
+    activateImmediateNote:
+      "El plan surte efecto de inmediato, en cuanto se define el tope y se registra una tarjeta.",
+    planErrorNoCard:
+      "Para activar {plan}, registra primero una tarjeta de pago más abajo.",
   },
   billingInfo: {
     title: "Cómo funciona la facturación",
@@ -666,6 +671,9 @@ const es: Dictionary = {
     paymentUpdate: "Cambiar de tarjeta",
     paymentHint:
       "Se te redirigirá a la página segura de Stripe; ningún dato de tarjeta pasa por getRIDA.",
+    paymentRemove: "Quitar la tarjeta",
+    paymentRemoveWarning:
+      "Si quitas la tarjeta, el espacio puede quedar bloqueado si una factura queda impagada (una factura sin pagar suspende el espacio).",
   },
   billing: {
     planChangePending: "El cambio de oferta se aplicará esta noche.",

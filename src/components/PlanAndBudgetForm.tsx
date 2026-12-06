@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { setPlanAndBudget } from "@/lib/actions/admin";
+import { startCardSetup } from "@/lib/actions/stripe";
 import {
   PLANS,
   PLAN_DEFS,
@@ -22,6 +23,14 @@ import { useT } from "@/lib/i18n/context";
 // prix unitaire, ou la limite de la formule pour FREE) se mettent à jour en
 // direct ; si les membres actifs dépassent ces sièges, on alerte (augmenter le
 // plafond pour couvrir les sièges facturés).
+//
+// Activation FREE → payant : écran GATÉ sur un seul formulaire — plan + plafond
+// (obligatoire) + bloc moyen de paiement. Le bouton « Activer l'offre » reste
+// grisé tant que le plafond ou la carte manquent. Le bouton « Enregistrer une
+// carte » soumet CE MÊME formulaire à startCardSetup (via formAction) : le plan et
+// le plafond saisis partent donc dans le round-trip Checkout (Option A), et au
+// retour l'écran se rouvre pré-rempli, carte au vert. La carte n'est exigée que si
+// Stripe est configuré (en local/dev sans Stripe, activation sans carte).
 export function PlanAndBudgetForm({
   plan,
   triedPlan = null,
@@ -29,6 +38,8 @@ export function PlanAndBudgetForm({
   workspaceId,
   budgetCapCents,
   activeMembers,
+  stripeEnabled,
+  cardOnFile,
   defaultOpen = false,
 }: {
   // Offre actuellement en vigueur (affichée dans le récapitulatif).
@@ -41,7 +52,12 @@ export function PlanAndBudgetForm({
   workspaceId: string;
   budgetCapCents: number | null;
   activeMembers: number;
-  // Ouvre d'emblée le formulaire (ex. après un refus serveur à corriger).
+  // Encaissement Stripe configuré (clé ou mock) : conditionne l'exigence de carte.
+  stripeEnabled: boolean;
+  // Une carte est enregistrée pour cet espace (Workspace.stripeDefaultPaymentMethodId).
+  cardOnFile: boolean;
+  // Ouvre d'emblée le formulaire (ex. après un refus serveur à corriger, ou au
+  // retour de Checkout).
   defaultOpen?: boolean;
 }) {
   const t = useT();
@@ -61,6 +77,14 @@ export function PlanAndBudgetForm({
   const cents = euros.trim() === "" ? null : Math.round(Number(euros) * 100);
   const validAmount = cents != null && Number.isFinite(cents) && cents >= 0;
   const capMissing = paid && !validAmount;
+
+  // Activation FREE → payant en cours : offre courante gratuite ET offre choisie
+  // payante. Ce seul cas déclenche l'écran gaté (carte requise + effet immédiat).
+  const currentPaid = PLAN_DEFS[plan].priceCentsPerUser > 0;
+  const activating = !currentPaid && paid;
+  // Carte exigée uniquement si Stripe est configuré (sinon dev/local sans carte).
+  const cardRequired = activating && stripeEnabled;
+  const cardMissing = cardRequired && !cardOnFile;
 
   // Sièges max : FREE = limite de la formule ; payant = plafond / prix unitaire.
   const seats = maxSeats(sel, paid ? (validAmount ? cents : null) : null);
@@ -197,12 +221,44 @@ export function PlanAndBudgetForm({
           </p>
         ))}
 
-      {/* Changement d'offre (≠ offre courante) : il ne sera pas appliqué tout de
-          suite mais au traitement de nuit — on le dit avant de valider. */}
-      {editing && sel !== plan && (
+      {/* Activation FREE → payant : bloc moyen de paiement sur le MÊME écran. Le
+          bouton « Enregistrer une carte » soumet ce formulaire à startCardSetup
+          (formAction) — plan + plafond saisis partent dans le round-trip Checkout.
+          N'apparaît que si Stripe est configuré (sinon activation sans carte). */}
+      {editing && cardRequired && (
+        <div className="space-y-2 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+          <h4 className={labelCls}>{t.billingInfo.paymentTitle}</h4>
+          <p
+            className={`text-sm ${
+              cardOnFile ? "text-green-700 dark:text-green-400" : "text-zinc-600 dark:text-zinc-300"
+            }`}
+          >
+            {cardOnFile ? `✓ ${t.billingInfo.paymentCardOnFile}` : t.billingInfo.paymentNoCard}
+          </p>
+          <button
+            type="submit"
+            formAction={startCardSetup}
+            className="cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+          >
+            {cardOnFile ? t.billingInfo.paymentUpdate : t.billingInfo.paymentAdd}
+          </button>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">{t.billingInfo.paymentHint}</p>
+        </div>
+      )}
+
+      {/* Prise d'effet : FREE → payant est IMMÉDIAT (dès carte + plafond) ; tout
+          autre changement d'offre reste appliqué au traitement de nuit. */}
+      {editing && activating ? (
         <p className="text-sm text-indigo-700 dark:text-indigo-300">
-          {t.billing.planChangePending}
+          {t.usage.activateImmediateNote}
         </p>
+      ) : (
+        editing &&
+        sel !== plan && (
+          <p className="text-sm text-indigo-700 dark:text-indigo-300">
+            {t.billing.planChangePending}
+          </p>
+        )
       )}
 
       {editing && (
@@ -214,7 +270,9 @@ export function PlanAndBudgetForm({
           >
             {t.usage.cancel}
           </button>
-          <SubmitButton disabled={capMissing || over}>{t.usage.applyChange}</SubmitButton>
+          <SubmitButton disabled={capMissing || over || cardMissing}>
+            {activating ? t.usage.activatePlan : t.usage.applyChange}
+          </SubmitButton>
         </div>
       )}
     </form>
