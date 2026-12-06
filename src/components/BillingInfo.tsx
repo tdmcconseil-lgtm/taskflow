@@ -5,7 +5,7 @@ import { formatDate, formatMonth } from "@/lib/labels";
 import { formatPrice, type WorkspacePlan } from "@/lib/plans";
 import { isPaidPlan, unitPriceCents } from "@/lib/billing/budget";
 import { getBillingNow } from "@/lib/billing/clock";
-import { startCardSetup } from "@/lib/actions/stripe";
+import { startCardSetup, removeCard } from "@/lib/actions/stripe";
 
 // Une facture présentée dans la liste : le mois en cours (montant estimé, pas
 // encore facturé) ou une facture mensuelle émise (montant figé, statut + échéance).
@@ -103,6 +103,22 @@ export function BillingInfo({
             </button>
           </form>
           <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">{b.paymentHint}</p>
+
+          {/* Retrait de carte (décision figée) : autorisé même sur espace payant,
+              SANS retour FREE ni solde prorata. On avertit du risque de blocage en
+              cas de facture impayée (couvert par le filet existant runRecovery). */}
+          {cardOnFile && (
+            <form action={removeCard} className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+              <input type="hidden" name="workspaceId" value={workspaceId} />
+              <p className="text-xs text-amber-700 dark:text-amber-400">{b.paymentRemoveWarning}</p>
+              <button
+                type="submit"
+                className="mt-2 cursor-pointer rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950/50"
+              >
+                {b.paymentRemove}
+              </button>
+            </form>
+          )}
         </section>
       )}
 

@@ -4,8 +4,9 @@ import { PlanAndBudgetForm } from "@/components/PlanAndBudgetForm";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
 
 // Erreur de changement d'offre affichée dans le volet : les garde-fous de sièges
-// (SeatIssue : plafond non défini, ou membres actifs dépassant le plafond choisi).
-export type PlanError = SeatIssue;
+// (SeatIssue : plafond non défini, ou membres actifs dépassant le plafond choisi),
+// plus « noCard » (activation FREE → payant refusée faute de carte enregistrée).
+export type PlanError = SeatIssue | "noCard";
 
 // Volet Formule (premier onglet de l'administration) : l'encart de description
 // de l'abonnement (récap + bouton « Modifier » en haut à droite) et le
@@ -21,6 +22,9 @@ export function PlanPanel({
   planError,
   triedPlan,
   triedBudgetEuros,
+  stripeEnabled,
+  cardOnFile,
+  cardReturn = false,
   t,
 }: {
   workspaceId: string;
@@ -32,17 +36,28 @@ export function PlanPanel({
   planError: PlanError | null;
   triedPlan: WorkspacePlan | null;
   triedBudgetEuros: string | null;
+  // Encaissement Stripe configuré (clé ou mock) : conditionne l'exigence de carte.
+  stripeEnabled: boolean;
+  // Une carte est enregistrée pour cet espace.
+  cardOnFile: boolean;
+  // Retour de Checkout (?card=ok/cancel) avec une offre visée : rouvrir le
+  // formulaire pré-rempli pour terminer (ou abandonner) l'activation.
+  cardReturn?: boolean;
   t: Dictionary;
 }) {
+  const planErrorMessage =
+    planError === "budgetCapUnset"
+      ? t.usage.planErrorCapUnset
+      : planError === "seatLimitReached"
+        ? t.usage.planErrorSeatLimit
+        : planError === "noCard"
+          ? t.usage.planErrorNoCard
+          : "";
   return (
     <div className="space-y-6">
       {planError && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
-          {(planError === "budgetCapUnset"
-            ? t.usage.planErrorCapUnset
-            : t.usage.planErrorSeatLimit)
-            .replace("{plan}", triedPlan ?? "")
-            .replace("{n}", String(activeMembers))}
+          {planErrorMessage.replace("{plan}", triedPlan ?? "").replace("{n}", String(activeMembers))}
         </div>
       )}
 
@@ -62,7 +77,9 @@ export function PlanPanel({
         triedBudgetEuros={triedBudgetEuros}
         budgetCapCents={budgetCapCents}
         activeMembers={activeMembers}
-        defaultOpen={planError != null}
+        stripeEnabled={stripeEnabled}
+        cardOnFile={cardOnFile}
+        defaultOpen={planError != null || cardReturn}
       />
     </div>
   );
