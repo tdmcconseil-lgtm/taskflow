@@ -42,7 +42,7 @@
 "comparatif.shared.rows.1.getrida","Europe","Europe","Europe","yes",""
 "comparatif.shared.rows.2.key","souverainete","souverainete","souverainete","yes",""
 "comparatif.shared.rows.2.label","Souveraineté et export","Sovereignty and export","Suveränitet och export","",""
-"comparatif.shared.rows.2.getrida","Données maîtrisées, exportables à tout moment","Data you control, exportable anytime","Du har kontroll över data, som kan exporteras när som helst","",""
+"comparatif.shared.rows.2.getrida","Données maîtrisées, exportables à tout moment","Data you control, exportable anytime","Du kontrollerar dina data, som kan exporteras när som helst","",""
 "comparatif.shared.rows.3.key","sousTaches","sousTaches","sousTaches","yes",""
 "comparatif.shared.rows.3.label","Sous-tâches imbriquées","Nested subtasks","Nästlade deluppgifter","",""
 "comparatif.shared.rows.3.getrida","Oui, imbrication profonde","Yes, deep nesting","Ja, djup nästling","",""
@@ -633,7 +633,7 @@
 "decisions.taskDecisions","Décisions","Decisions","Beslut","",""
 "decisions.add","Ajouter","Add","Lägg till","",""
 "decisions.noDecisions","Aucune décision pour cette tâche.","No decision for this task.","Inga beslut för den här uppgiften.","",""
-"decisions.unmarkTitle","Retirer la remontée au niveau du projet","Remove from project level","Ta bort lyftet till projektnivå","",""
+"decisions.unmarkTitle","Retirer la remontée au niveau du projet","Remove from project level","Ta bort från projektnivå","",""
 "decisions.markTitle","Faire remonter cette décision au niveau du projet","Raise this decision to project level","Lyft det här beslutet till projektnivå","",""
 "decisions.projectDecision","Décision projet","Project decision","Projektbeslut","",""
 "decisions.markProjectDecision","Marquer décision projet","Mark as project decision","Markera som projektbeslut","",""
@@ -802,7 +802,7 @@
 "documentPage.uploadedBy","Chargé par","Uploaded by","Uppladdat av","",""
 "documentPage.uploadedOn","Date de chargement","Upload date","Uppladdningsdatum","",""
 "documentPage.size","Taille","Size","Storlek","",""
-"documentPage.linkedTasks","Actions liées","Linked tasks","Kopplade åtgärder","",""
+"documentPage.linkedTasks","Actions liées","Linked tasks","Kopplade uppgifter","",""
 "documentPage.noLinks","Ce document n'est lié à aucune tâche.","This document is not linked to any task.","Det här dokumentet är inte kopplat till någon uppgift.","",""
 "documentPage.cancel","Annuler","Cancel","Avbryt","",""
 "documentPage.newTitle","Ajouter un document","Add a document","Lägg till ett dokument","",""
@@ -895,7 +895,17 @@ This link expires on {expires}.
 
 If you did not make this request, ignore this email: your current address stays unchanged.
 
-— The getRIDA team","Hej {name},\n\nDet har gjorts en begäran om att ändra e-postadressen till ”{newEmail}” på ditt getRIDA-konto. Klicka på länken nedan för att bekräfta:\n\n{url}\n\nLänken går ut den {expires}.\n\nOm det inte var du som gjorde begäran kan du bortse från det här mejlet: din nuvarande adress förblir oförändrad.\n\n— getRIDA-teamet","","{name} {newEmail} {url} {expires}"
+— The getRIDA team","Hej {name},
+
+Det har gjorts en begäran om att ändra e-postadressen till ”{newEmail}” på ditt getRIDA-konto. Klicka på länken nedan för att bekräfta:
+
+{url}
+
+Länken går ut den {expires}.
+
+Om det inte var du som gjorde begäran kan du bortse från det här mejlet: din nuvarande adress förblir oförändrad.
+
+— getRIDA-teamet","","{name} {newEmail} {url} {expires}"
 "email.inviteSubject","{inviter} vous invite à rejoindre « {workspace} » sur getRIDA","{inviter} invites you to join “{workspace}” on getRIDA","{inviter} bjuder in dig att gå med i ”{workspace}” på getRIDA","","{inviter} {workspace}"
 "email.inviteBody","Bonjour,
 
@@ -917,7 +927,17 @@ This link expires on {expires}.
 
 If this does not concern you, simply ignore this email.
 
-— The getRIDA team","Hej,\n\n{inviter} bjuder in dig att samarbeta i arbetsutrymmet ”{workspace}” på getRIDA. Klicka på länken nedan för att skapa ditt konto och gå med:\n\n{url}\n\nLänken går ut den {expires}.\n\nOm detta inte berör dig kan du helt enkelt bortse från det här mejlet.\n\n— getRIDA-teamet","","{inviter} {workspace} {url} {expires}"
+— The getRIDA team","Hej,
+
+{inviter} bjuder in dig att samarbeta i arbetsutrymmet ”{workspace}” på getRIDA. Klicka på länken nedan för att skapa ditt konto och gå med:
+
+{url}
+
+Länken går ut den {expires}.
+
+Om detta inte berör dig kan du helt enkelt bortse från det här mejlet.
+
+— getRIDA-teamet","","{inviter} {workspace} {url} {expires}"
 "email.inviteAcceptedSubject","{member} a rejoint « {workspace} » sur getRIDA","{member} joined “{workspace}” on getRIDA","{member} har gått med i ”{workspace}” på getRIDA","","{member} {workspace}"
 "email.inviteAcceptedBody","Bonjour {inviter},
 
@@ -935,7 +955,15 @@ You can find them among the workspace members:
 
 {url}
 
-— The getRIDA team","Hej {inviter},\n\n{member} ({email}) har tackat ja till din inbjudan och har gått med i arbetsutrymmet ”{workspace}” på getRIDA.\n\nDu hittar personen bland utrymmets medlemmar:\n\n{url}\n\n— getRIDA-teamet","","{inviter} {member} {email} {workspace} {url}"
+— The getRIDA team","Hej {inviter},
+
+{member} ({email}) har tackat ja till din inbjudan och har gått med i arbetsutrymmet ”{workspace}” på getRIDA.
+
+Du hittar personen bland utrymmets medlemmar:
+
+{url}
+
+— getRIDA-teamet","","{inviter} {member} {email} {workspace} {url}"
 "email.addedSubject","{inviter} vous a ajouté à « {workspace} » sur getRIDA","{inviter} added you to “{workspace}” on getRIDA","{inviter} har lagt till dig i ”{workspace}” på getRIDA","","{inviter} {workspace}"
 "email.addedBody","Bonjour,
 
@@ -953,7 +981,15 @@ Si vous n'êtes pas concerné, ignorez simplement cet email.
 
 If this does not concern you, simply ignore this email.
 
-— The getRIDA team","Hej,\n\n{inviter} har lagt till dig i arbetsutrymmet ”{workspace}” på getRIDA. Du har åtkomst redan nu:\n\n{url}\n\nOm detta inte berör dig kan du helt enkelt bortse från det här mejlet.\n\n— getRIDA-teamet","","{inviter} {workspace} {url}"
+— The getRIDA team","Hej,
+
+{inviter} har lagt till dig i arbetsutrymmet ”{workspace}” på getRIDA. Du har åtkomst redan nu:
+
+{url}
+
+Om detta inte berör dig kan du helt enkelt bortse från det här mejlet.
+
+— getRIDA-teamet","","{inviter} {workspace} {url}"
 "email.resetSubject","Réinitialisation de votre mot de passe getRIDA","Reset your getRIDA password","Återställning av ditt getRIDA-lösenord","",""
 "email.resetBody","Bonjour {name},
 
@@ -975,38 +1011,59 @@ This link expires on {expires}.
 
 If you did not make this request, ignore this email: your current password stays unchanged.
 
-— The getRIDA team","Hej {name},\n\nDet har gjorts en begäran om att återställa lösenordet för ditt getRIDA-konto. Klicka på länken nedan för att välja ett nytt lösenord:\n\n{url}\n\nLänken går ut den {expires}.\n\nOm det inte var du som gjorde begäran kan du bortse från det här mejlet: ditt nuvarande lösenord förblir oförändrat.\n\n— getRIDA-teamet","","{name} {url} {expires}"
+— The getRIDA team","Hej {name},
+
+Det har gjorts en begäran om att återställa lösenordet för ditt getRIDA-konto. Klicka på länken nedan för att välja ett nytt lösenord:
+
+{url}
+
+Länken går ut den {expires}.
+
+Om det inte var du som gjorde begäran kan du bortse från det här mejlet: ditt nuvarande lösenord förblir oförändrat.
+
+— getRIDA-teamet","","{name} {url} {expires}"
 "email.notifyMentionSubject","{actor} vous a mentionné dans « {task} »","{actor} mentioned you in “{task}”","{actor} nämnde dig i ”{task}”","","{actor} {task}"
 "email.notifyMentionBody","Bonjour {name},
 
 {actor} vous a mentionné dans la discussion de la tâche « {task} » ({workspace}) sur getRIDA.","Hello {name},
 
-{actor} mentioned you in the discussion of the task “{task}” ({workspace}) on getRIDA.","Hej {name},\n\n{actor} nämnde dig i diskussionen för uppgiften ”{task}” ({workspace}) på getRIDA.","","{name} {actor} {task} {workspace}"
+{actor} mentioned you in the discussion of the task “{task}” ({workspace}) on getRIDA.","Hej {name},
+
+{actor} nämnde dig i diskussionen för uppgiften ”{task}” ({workspace}) på getRIDA.","","{name} {actor} {task} {workspace}"
 "email.notifyAssignedSubject","Une tâche vous a été assignée : « {task} »","A task was assigned to you: “{task}”","En uppgift har tilldelats dig: ”{task}”","","{task}"
 "email.notifyAssignedBody","Bonjour {name},
 
 {actor} vous a assigné la tâche « {task} » ({workspace}) sur getRIDA.","Hello {name},
 
-{actor} assigned you the task “{task}” ({workspace}) on getRIDA.","Hej {name},\n\n{actor} har tilldelat dig uppgiften ”{task}” ({workspace}) på getRIDA.","","{name} {actor} {task} {workspace}"
+{actor} assigned you the task “{task}” ({workspace}) on getRIDA.","Hej {name},
+
+{actor} har tilldelat dig uppgiften ”{task}” ({workspace}) på getRIDA.","","{name} {actor} {task} {workspace}"
 "email.notifyFollowerSubject","Vous suivez désormais « {task} »","You are now following “{task}”","Du följer nu ”{task}”","","{task}"
 "email.notifyFollowerBody","Bonjour {name},
 
 {actor} vous a ajouté comme suiveur de la tâche « {task} » ({workspace}) sur getRIDA. Vous recevrez désormais ses mises à jour.","Hello {name},
 
-{actor} added you as a follower of the task “{task}” ({workspace}) on getRIDA. You will now receive its updates.","Hej {name},\n\n{actor} har lagt till dig som följare av uppgiften ”{task}” ({workspace}) på getRIDA. Du får nu uppdateringar om den.","","{name} {actor} {task} {workspace}"
+{actor} added you as a follower of the task “{task}” ({workspace}) on getRIDA. You will now receive its updates.","Hej {name},
+
+{actor} har lagt till dig som följare av uppgiften ”{task}” ({workspace}) på getRIDA. Du får nu uppdateringar om den.","","{name} {actor} {task} {workspace}"
 "email.notifyUpdateSubject","Activité sur « {task} »","Activity on “{task}”","Aktivitet i ”{task}”","","{task}"
 "email.notifyUpdateBody","Bonjour {name},
 
 {actor} {detail} — tâche « {task} » ({workspace}) sur getRIDA.","Hello {name},
 
-{actor} {detail} — task “{task}” ({workspace}) on getRIDA.","Hej {name},\n\n{actor} {detail} — uppgiften ”{task}” ({workspace}) på getRIDA.","","{name} {actor} {detail} {task} {workspace}"
+{actor} {detail} — task “{task}” ({workspace}) on getRIDA.","Hej {name},
+
+{actor} {detail} — uppgiften ”{task}” ({workspace}) på getRIDA.","","{name} {actor} {detail} {task} {workspace}"
 "email.notifyFooter","—
 Gérer vos préférences de notification : {manage}
 
 — L'équipe getRIDA","—
 Manage your notification preferences: {manage}
 
-— The getRIDA team","—\nHantera dina aviseringsinställningar: {manage}\n\n— getRIDA-teamet","","{manage}"
+— The getRIDA team","—
+Hantera dina aviseringsinställningar: {manage}
+
+— getRIDA-teamet","","{manage}"
 "email.notifyCtaTask","Voir la tâche","View the task","Visa uppgiften","",""
 "email.notifyManageLabel","Gérer vos préférences de notification","Manage your notification preferences","Hantera dina aviseringsinställningar","",""
 "email.digestSubject","Votre récapitulatif d'activité getRIDA","Your getRIDA activity digest","Din aktivitetssammanfattning från getRIDA","",""
@@ -1014,7 +1071,9 @@ Manage your notification preferences: {manage}
 
 Voici les nouveautés sur les tâches que vous suivez depuis votre dernier récapitulatif :","Hello {name},
 
-Here is what's new on the tasks you follow since your last digest:","Hej {name},\n\nHär är det nya i de uppgifter du följer sedan din senaste sammanfattning:","","{name}"
+Here is what's new on the tasks you follow since your last digest:","Hej {name},
+
+Här är det nya i de uppgifter du följer sedan din senaste sammanfattning:","","{name}"
 "email.digestTaskHeader","{task} — {workspace}","{task} — {workspace}","{task} — {workspace}","yes","{task} {workspace}"
 "email.digestLine","  · {actor} {detail}","  · {actor} {detail}","  · {actor} {detail}","yes","{actor} {detail}"
 "email.digestFooter","—
@@ -1025,7 +1084,11 @@ Gérer vos préférences de notification : {manage}
 You receive this digest because you follow these tasks.
 Manage your notification preferences: {manage}
 
-— The getRIDA team","—\nDu får den här sammanfattningen eftersom du följer de här uppgifterna.\nHantera dina aviseringsinställningar: {manage}\n\n— getRIDA-teamet","","{manage}"
+— The getRIDA team","—
+Du får den här sammanfattningen eftersom du följer de här uppgifterna.
+Hantera dina aviseringsinställningar: {manage}
+
+— getRIDA-teamet","","{manage}"
 "notifications.intro","Choisissez comment getRIDA vous prévient par email. La lecture dans l'application annule les emails en attente : un membre actif ne reçoit presque rien.","Choose how getRIDA emails you. Reading in the app cancels pending emails: an active member gets almost nothing.","Välj hur getRIDA aviserar dig via e-post. Att läsa i appen avbryter väntande mejl: en aktiv medlem får nästan ingenting.","",""
 "notifications.emailEnabled","Recevoir des notifications par email","Receive email notifications","Ta emot aviseringar via e-post","",""
 "notifications.channelInstant","Immédiat","Immediate","Direkt","",""
@@ -1069,7 +1132,7 @@ Manage your notification preferences: {manage}
 "landing.nav.comparatif","Comparatif","Comparison","Jämförelse","",""
 "landing.nav.pricing","Tarifs","Pricing","Priser","",""
 "landing.nav.faq","FAQ","FAQ","FAQ","yes",""
-"landing.heroTitle","Votre outil collaboratif de gestion de projet","Your collaborative project management tool","Ditt verktyg för projekthantering i samarbete","",""
+"landing.heroTitle","Votre outil collaboratif de gestion de projet","Your collaborative project management tool","Ditt samarbetsverktyg för projekthantering","",""
 "landing.heroSubtitle","Projets, tâches, discussions et décisions au même endroit — pour toute l'équipe, sans payer le prix fort.","Projects, tasks, discussions and decisions in one place — for the whole team, without paying a premium.","Projekt, uppgifter, diskussioner och beslut på samma ställe — för hela teamet, utan att betala fullt pris.","",""
 "landing.heroPrimary","Commencer gratuitement","Start for free","Kom igång gratis","",""
 "landing.heroNoCard","Sans carte bancaire","No credit card required","Inget bankkort","",""

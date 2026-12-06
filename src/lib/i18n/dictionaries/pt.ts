@@ -174,7 +174,7 @@ const pt: Dictionary = {
         faq: [
           {
             q: "Posso migrar os meus projetos do Asana?",
-            a: "Sim. Recria os seus projetos e importa as suas tarefas e, depois, convida a sua equipa. Os seus dados permanecem exportáveis a qualquer momento, sem restrições."
+            a: "Sim. Recrie os seus projetos, importe as suas tarefas e, depois, convide a sua equipa. Os seus dados permanecem exportáveis a qualquer momento, sem restrições."
           },
           {
             q: "O getRIDA é mesmo mais barato?",
@@ -214,7 +214,7 @@ const pt: Dictionary = {
         pickRivalTitle: "Escolha o monday.com",
         pickRival: [
           "Quer uma plataforma muito visual e altamente personalizável.",
-          "Equipa várias áreas (projeto, CRM, marketing) no mesmo local.",
+          "Quer gerir várias áreas (projeto, CRM, marketing) no mesmo local.",
           "Cronogramas, painéis de controlo e vistas de carga avançadas são fundamentais.",
           "Aposta num vasto marketplace de aplicações e integrações."
         ],
@@ -236,7 +236,7 @@ const pt: Dictionary = {
       },
       trello: {
         name: "Trello",
-        heroSub: "O Trello destaca-se pela simplicidade em kanban. Mas assim que quiser subtarefas, discussões estruturadas e dados na Europa, o getRIDA toma o seu lugar sem o fazer mudar de escala de preços.",
+        heroSub: "O Trello destaca-se pela simplicidade em kanban. Mas assim que quiser subtarefas, discussões estruturadas e dados na Europa, o getRIDA dá continuidade sem o obrigar a mudar de escalão de preços.",
         intro: "O Trello (grupo Atlassian) é a ferramenta kanban mais conhecida: cartões, listas e pouco mais — e é essa a sua força. O getRIDA destina-se a equipas que precisam de um nível adicional (subtarefas, decisões, soberania) sem passar para uma suite complexa. Eis onde cada um leva vantagem.",
         cells: {
           prix: "Gratuito até 10 quadros/10 colaboradores; depois Standard 5 $, Premium 10 $ e Enterprise 17,50 $ por utilizador/mês (anual)",
@@ -697,7 +697,7 @@ const pt: Dictionary = {
     perUser: "por utilizador",
     pendingInvites: "Convites pendentes",
     unlimited: "ilimitado",
-    nearLimit: "Está a aproximar-se do limite do seu plano para: {items}. Considere fazer evoluir a subscrição.",
+    nearLimit: "Está a aproximar-se do limite do seu plano para: {items}. Considere atualizar a subscrição.",
     pendingPlanNotice: "Alteração para {plan} registada: será tida em conta no próximo processamento noturno."
   },
   billingInfo: {
@@ -708,7 +708,7 @@ const pt: Dictionary = {
     points: [
       {
         title: "Uma fatura por mês",
-        body: "Somamos o seu consumo do mês e uma única fatura liquida-o, depois de concluído. Nada é debitado no momento em que adiciona um membro."
+        body: "Somamos o seu consumo do mês e uma única fatura liquida-o posteriormente. Nada é debitado no momento em que adiciona um membro."
       },
       {
         title: "A unidade: o utilizador-mês",
@@ -727,7 +727,7 @@ const pt: Dictionary = {
         body: "Até 5 membros, sem qualquer fatura. Acima disso, mude para um plano pago."
       },
       {
-        title: "Renovar a sua equipa",
+        title: "Rodar a sua equipa",
         body: "Desativar um membro liberta imediatamente uma licença: pode adicionar outro sem exceder o seu limite."
       },
       {
@@ -901,8 +901,8 @@ const pt: Dictionary = {
     reparentedTo: "moveu esta tarefa para debaixo de {to}",
     promotedToProject: "transformou esta tarefa em projeto: {from} → {to}",
     promotedToProjectTo: "transformou esta tarefa no projeto {to}",
-    attachedToProject: "anexou este projeto a outro: {from} → {to}",
-    attachedToProjectTo: "anexou este projeto a {to}"
+    attachedToProject: "subordinou este projeto a outro: {from} → {to}",
+    attachedToProjectTo: "subordinou este projeto a {to}"
   },
   hierarchy: {
     editToggle: "Editar a hierarquia",
@@ -912,11 +912,11 @@ const pt: Dictionary = {
     promoteShort: "Subir",
     promoteToProjectTitle: "Transformar em projeto (cria um novo projeto autónomo)",
     promoteToProjectAdminOnly: "Apenas um administrador do projeto pode transformar esta tarefa em projeto",
-    attach: "Anexar a outra tarefa",
-    attachShort: "Anexar",
+    attach: "Subordinar a outra tarefa",
+    attachShort: "Subordinar",
     attachToProjectShort: "Descer",
     attachNoSibling: "Nenhuma tarefa do mesmo nível disponível",
-    attachPickSibling: "Anexar a…",
+    attachPickSibling: "Subordinar a…",
     confirmTitle: "Mover na hierarquia",
     subtreeFollows: "As eventuais subtarefas acompanham a mudança.",
     confirmMove: "Mover",
@@ -1230,7 +1230,7 @@ const pt: Dictionary = {
     trustStorage: "Armazenamento incluído",
     advantagesTitle: "Porquê o getRIDA",
     advFloorTitle: "Preço mínimo",
-    advFloorDesc: "Um utilizador económico e armazenamento oferecido e limitado: um preço o mais próximo possível do custo real.",
+    advFloorDesc: "Utilizadores a baixo custo e armazenamento incluído, dentro de limites: um preço o mais próximo possível do custo real.",
     advSovTitle: "Soberania",
     advSovDesc: "Os seus dados são alojados na Europa, sob o seu controlo e exportáveis a qualquer momento.",
     advSimpleTitle: "Simplicidade",
@@ -1337,10 +1337,10 @@ const pt: Dictionary = {
     emailNowUsed: "Este endereço de email está agora a ser utilizado por outra conta.",
     titleRequired: "O título é obrigatório.",
     cannotMoveProject: "Um projeto não pode ser movido na hierarquia.",
-    moveNoop: "A tarefa já está anexada a este local.",
+    moveNoop: "A tarefa já se encontra neste local.",
     moveInvalid: "Mudança impossível.",
     moveCrossProject: "Mudança impossível: sairia do projeto.",
-    moveIntoDescendant: "Não é possível anexar uma tarefa a uma das suas próprias subtarefas.",
+    moveIntoDescendant: "Não é possível subordinar uma tarefa a uma das suas próprias subtarefas.",
     alreadyProject: "Esta tarefa já é um projeto.",
     notFirstLevelTask: "Apenas uma tarefa de primeiro nível pode ser transformada em projeto.",
     notProjectAdmin: "Apenas um administrador do projeto pode transformar uma das suas tarefas em projeto.",

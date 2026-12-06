@@ -66,7 +66,7 @@ const nl: Dictionary = {
       tableTitle: "getRIDA vs {rival}, criterium per criterium",
       colCriterion: "Criterium",
       colAdvantage: "Voordeel",
-      advEqual: "Gelijkspel",
+      advEqual: "Gelijk",
       rows: [
         {
           key: "prix",
@@ -86,7 +86,7 @@ const nl: Dictionary = {
         {
           key: "sousTaches",
           label: "Geneste subtaken",
-          getrida: "Ja, diepe nesting"
+          getrida: "Ja, diep genest"
         },
         {
           key: "discussions",
@@ -366,7 +366,7 @@ const nl: Dictionary = {
           },
           {
             q: "Is het goedkoper met getRIDA?",
-            a: "Voor een klein team wel: uw eerste gebruikers zijn gratis en het tarief blijft de laagste prijs, zonder opgestapelde functiepakketten."
+            a: "Voor een klein team wel: uw eerste gebruikers zijn gratis en u betaalt de laagste prijs, zonder opgestapelde functiepakketten."
           },
           {
             q: "Waar worden mijn gegevens gehost?",
@@ -530,7 +530,7 @@ const nl: Dictionary = {
     close: "Zoeken sluiten",
     placeholder: "Zoeken op trefwoord…",
     scope: "Zoeken in {task} en de onderliggende niveaus",
-    scopeWorkspace: "Zoeken in omgeving {name} en alle inhoud",
+    scopeWorkspace: "Zoeken in omgeving {name} en alle inhoud ervan",
     history: "Recente zoekopdrachten",
     historyEmpty: "Geen recente zoekopdrachten",
     results: "{n} resultaat/resultaten",
@@ -590,7 +590,7 @@ const nl: Dictionary = {
     listAdminNote: "Alleen beheerders van de omgeving kunnen leden toevoegen",
     seatUsage: "{used} / {max} seats gereserveerd",
     perMemberCost: "Elk actief lid: {price} / maand",
-    billedUserMonthWarning: "De eerste {free} gebruikers zijn gratis. Daarboven telt elk toegevoegd lid als een gebruikersmaand tegen de volle prijs gefactureerd, ook als het maar even actief was en direct daarna wordt gedeactiveerd.",
+    billedUserMonthWarning: "De eerste {free} gebruikers zijn gratis. Daarboven telt elk toegevoegd lid als een gefactureerde gebruikersmaand tegen de volle prijs, ook als het lid maar even actief was en direct daarna wordt gedeactiveerd.",
     invite: "Een lid uitnodigen",
     you: "(u)",
     deactivated: "gedeactiveerd",
@@ -688,7 +688,7 @@ const nl: Dictionary = {
     capChosenEditSuffix: "€ per maand",
     capMonthlyLabel: "Maandelijks betalingsplafond",
     perMonth: "per maand",
-    usersMax: "maximaal {n} gebruikers",
+    usersMax: "Maximaal {n} gebruikers",
     usersMaxUnlimited: "Onbeperkt aantal gebruikers",
     includes: "Inbegrepen in dit abonnement",
     members: "Leden",
@@ -795,7 +795,7 @@ const nl: Dictionary = {
     invoicesTitle: "Vervallen facturen",
     overdueSince: "vervaldatum overschreden op {date}",
     pay: "Betalen",
-    adminsTitle: "Beheerders om te contacteren"
+    adminsTitle: "Beheerders om contact mee op te nemen"
   },
   documents: {
     projectDocuments: "Projectdocumenten",
@@ -873,7 +873,7 @@ const nl: Dictionary = {
     dueChanged: "heeft de deadline gewijzigd: {from} → {to}",
     unassigned: "heeft de toewijzing verwijderd",
     reassigned: "heeft de toewijzing gewijzigd van {from} naar {to}",
-    assigned: "heeft toegewezen aan {name}",
+    assigned: "heeft de taak toegewezen aan {name}",
     renamed: "heeft hernoemd: \"{from}\" → \"{to}\"",
     descriptionChanged: "heeft de beschrijving gewijzigd",
     subtaskAdded: "heeft de subtaak \"{name}\" toegevoegd",
@@ -907,7 +907,7 @@ const nl: Dictionary = {
   hierarchy: {
     editToggle: "Hiërarchie bewerken",
     editDone: "Klaar",
-    editingBanner: "Hiërarchiebewerkingsmodus",
+    editingBanner: "Hiërarchie wordt bewerkt",
     promote: "Een niveau omhoog",
     promoteShort: "Omhoog",
     promoteToProjectTitle: "Omzetten in project (maakt een nieuw zelfstandig project aan)",
@@ -918,7 +918,7 @@ const nl: Dictionary = {
     attachNoSibling: "Geen zustertaak beschikbaar",
     attachPickSibling: "Plaatsen onder…",
     confirmTitle: "Verplaatsen in de hiërarchie",
-    subtreeFollows: "Eventuele subtaken verhuizen mee.",
+    subtreeFollows: "Eventuele subtaken worden meeverplaatst.",
     confirmMove: "Verplaatsen",
     moving: "Verplaatsen…"
   },
@@ -951,10 +951,10 @@ const nl: Dictionary = {
     blockersTitle: "Verplaatsing geblokkeerd: personen zouden hun toegang verliezen",
     blockersBody: "De onderstaande personen hebben toegang tot \"{source}\" (verantwoordelijken, leden of maker) maar niet tot \"{target}\". Deze verplaatsing zou hun toegang intrekken. Voeg hen eerst toe aan \"{target}\" of verwijder hen uit \"{source}\" en probeer het opnieuw.",
     blockerReason: "geen toegang tot \"{target}\"",
-    exposureTitle: "Het team van het hoofdproject gaat dit project ontdekken",
+    exposureTitle: "Het team van het hoofdproject krijgt zicht op dit project",
     exposureBody: "Door \"{source}\" onder \"{target}\" te plaatsen, zien de onderstaande personen — die wel toegang hebben tot \"{target}\" maar nog niet tot \"{source}\" — voortaan alle inhoud.",
     exposureEmpty: "Niemand krijgt nieuwe toegang: het team van het hoofdproject heeft al toegang tot dit project.",
-    confirmButton: "Dit project onderbrengen",
+    confirmButton: "Dit project plaatsen",
     confirming: "Verplaatsen…",
     blockedHint: "Knop uitgeschakeld zolang er personen zijn die hun toegang zouden verliezen.",
     errNotAProject: "Alleen een project (hoofdtaak) kan onder een ander project worden geplaatst.",
@@ -1042,7 +1042,7 @@ const nl: Dictionary = {
     uploadedBy: "Geüpload door",
     uploadedOn: "Uploaddatum",
     size: "Grootte",
-    linkedTasks: "Gekoppelde acties",
+    linkedTasks: "Gekoppelde taken",
     noLinks: "Dit document is aan geen enkele taak gekoppeld.",
     cancel: "Annuleren",
     newTitle: "Een document toevoegen",
@@ -1127,31 +1127,31 @@ const nl: Dictionary = {
   },
   email: {
     changeSubject: "Bevestig uw nieuwe getRIDA-e-mailadres",
-    changeBody: "Beste {name},\\n\\nEr is voor uw getRIDA-account een verzoek ingediend om uw e-mailadres te wijzigen naar \"{newEmail}\". Klik op onderstaande link om dit te bevestigen:\\n\\n{url}\\n\\nDeze link verloopt op {expires}.\\n\\nAls u dit verzoek niet hebt gedaan, kunt u deze e-mail negeren: uw huidige adres blijft ongewijzigd.\\n\\n— Het getRIDA-team",
+    changeBody: "Beste {name},\n\nEr is voor uw getRIDA-account een verzoek ingediend om uw e-mailadres te wijzigen naar \"{newEmail}\". Klik op onderstaande link om dit te bevestigen:\n\n{url}\n\nDeze link verloopt op {expires}.\n\nAls u dit verzoek niet hebt gedaan, kunt u deze e-mail negeren: uw huidige adres blijft ongewijzigd.\n\n— Het getRIDA-team",
     inviteSubject: "{inviter} nodigt u uit voor \"{workspace}\" op getRIDA",
-    inviteBody: "Hallo,\\n\\n{inviter} nodigt u uit om samen te werken in de werkomgeving \"{workspace}\" op getRIDA. Klik op onderstaande link om uw account aan te maken en deel te nemen:\\n\\n{url}\\n\\nDeze link verloopt op {expires}.\\n\\nAls dit niet voor u bedoeld is, kunt u deze e-mail gewoon negeren.\\n\\n— Het getRIDA-team",
+    inviteBody: "Hallo,\n\n{inviter} nodigt u uit om samen te werken in de werkomgeving \"{workspace}\" op getRIDA. Klik op onderstaande link om uw account aan te maken en deel te nemen:\n\n{url}\n\nDeze link verloopt op {expires}.\n\nAls dit niet voor u bedoeld is, kunt u deze e-mail gewoon negeren.\n\n— Het getRIDA-team",
     inviteAcceptedSubject: "{member} is lid geworden van \"{workspace}\" op getRIDA",
-    inviteAcceptedBody: "Beste {inviter},\\n\\n{member} ({email}) heeft uw uitnodiging geaccepteerd en is lid geworden van de werkomgeving \"{workspace}\" op getRIDA.\\n\\nU vindt deze persoon terug bij de leden van de omgeving:\\n\\n{url}\\n\\n— Het getRIDA-team",
+    inviteAcceptedBody: "Beste {inviter},\n\n{member} ({email}) heeft uw uitnodiging geaccepteerd en is lid geworden van de werkomgeving \"{workspace}\" op getRIDA.\n\nU vindt deze persoon terug bij de leden van de omgeving:\n\n{url}\n\n— Het getRIDA-team",
     addedSubject: "{inviter} heeft u toegevoegd aan \"{workspace}\" op getRIDA",
-    addedBody: "Hallo,\\n\\n{inviter} heeft u toegevoegd aan de werkomgeving \"{workspace}\" op getRIDA. U hebt er nu toegang toe:\\n\\n{url}\\n\\nAls dit niet voor u bedoeld is, kunt u deze e-mail gewoon negeren.\\n\\n— Het getRIDA-team",
+    addedBody: "Hallo,\n\n{inviter} heeft u toegevoegd aan de werkomgeving \"{workspace}\" op getRIDA. U hebt er nu toegang toe:\n\n{url}\n\nAls dit niet voor u bedoeld is, kunt u deze e-mail gewoon negeren.\n\n— Het getRIDA-team",
     resetSubject: "Uw getRIDA-wachtwoord opnieuw instellen",
-    resetBody: "Beste {name},\\n\\nEr is een verzoek ingediend om het wachtwoord van uw getRIDA-account opnieuw in te stellen. Klik op onderstaande link om een nieuw wachtwoord te kiezen:\\n\\n{url}\\n\\nDeze link verloopt op {expires}.\\n\\nAls u dit verzoek niet hebt gedaan, kunt u deze e-mail negeren: uw huidige wachtwoord blijft ongewijzigd.\\n\\n— Het getRIDA-team",
+    resetBody: "Beste {name},\n\nEr is een verzoek ingediend om het wachtwoord van uw getRIDA-account opnieuw in te stellen. Klik op onderstaande link om een nieuw wachtwoord te kiezen:\n\n{url}\n\nDeze link verloopt op {expires}.\n\nAls u dit verzoek niet hebt gedaan, kunt u deze e-mail negeren: uw huidige wachtwoord blijft ongewijzigd.\n\n— Het getRIDA-team",
     notifyMentionSubject: "{actor} heeft u vermeld in \"{task}\"",
-    notifyMentionBody: "Beste {name},\\n\\n{actor} heeft u vermeld in de discussie van de taak \"{task}\" ({workspace}) op getRIDA.",
+    notifyMentionBody: "Beste {name},\n\n{actor} heeft u vermeld in de discussie van de taak \"{task}\" ({workspace}) op getRIDA.",
     notifyAssignedSubject: "Er is een taak aan u toegewezen: \"{task}\"",
-    notifyAssignedBody: "Beste {name},\\n\\n{actor} heeft u de taak \"{task}\" ({workspace}) toegewezen op getRIDA.",
+    notifyAssignedBody: "Beste {name},\n\n{actor} heeft u de taak \"{task}\" ({workspace}) toegewezen op getRIDA.",
     notifyFollowerSubject: "U volgt nu \"{task}\"",
-    notifyFollowerBody: "Beste {name},\\n\\n{actor} heeft u toegevoegd als volger van de taak \"{task}\" ({workspace}) op getRIDA. U ontvangt voortaan de updates.",
+    notifyFollowerBody: "Beste {name},\n\n{actor} heeft u toegevoegd als volger van de taak \"{task}\" ({workspace}) op getRIDA. U ontvangt voortaan de updates.",
     notifyUpdateSubject: "Activiteit op \"{task}\"",
-    notifyUpdateBody: "Beste {name},\\n\\n{actor} {detail} — taak \"{task}\" ({workspace}) op getRIDA.",
-    notifyFooter: "—\\nUw meldingsvoorkeuren beheren: {manage}\\n\\n— Het getRIDA-team",
+    notifyUpdateBody: "Beste {name},\n\n{actor} {detail} — taak \"{task}\" ({workspace}) op getRIDA.",
+    notifyFooter: "—\nUw meldingsvoorkeuren beheren: {manage}\n\n— Het getRIDA-team",
     notifyCtaTask: "Taak bekijken",
     notifyManageLabel: "Uw meldingsvoorkeuren beheren",
     digestSubject: "Uw getRIDA-activiteitsoverzicht",
-    digestIntro: "Beste {name},\\n\\nHier zijn de nieuwtjes over de taken die u volgt sinds uw laatste overzicht:",
+    digestIntro: "Beste {name},\n\nHier ziet u wat er nieuw is bij de taken die u volgt sinds uw laatste overzicht:",
     digestTaskHeader: "{task} — {workspace}",
     digestLine: "· {actor} {detail}",
-    digestFooter: "—\\nU ontvangt dit overzicht omdat u deze taken volgt.\\nUw meldingsvoorkeuren beheren: {manage}\\n\\n— Het getRIDA-team"
+    digestFooter: "—\nU ontvangt dit overzicht omdat u deze taken volgt.\nUw meldingsvoorkeuren beheren: {manage}\n\n— Het getRIDA-team"
   },
   notifications: {
     intro: "Kies hoe getRIDA u per e-mail op de hoogte houdt. Lezen in de applicatie annuleert wachtende e-mails: een actief lid ontvangt vrijwel niets.",
@@ -1437,7 +1437,7 @@ const nl: Dictionary = {
     deleteResponse: "Verwijderen",
     deleteResponseConfirm: "Deze reactie verwijderen?",
     tabRecovery: "Incasso",
-    recoveryEmpty: "Geen omgeving om te incasseren.",
+    recoveryEmpty: "Geen omgevingen om te incasseren.",
     recoveryActive: "Actief (factuur vervallen)",
     suspendedSince: "Opgeschort op {date}",
     unpaidInvoices: "Onbetaalde facturen",
@@ -1475,7 +1475,7 @@ const nl: Dictionary = {
     menuToggle: "Ontdekkingsmodus",
     menuOpenSettings: "Instellingen van de ontdekkingsmodus",
     settingsTitle: "Ontdekkingsmodus",
-    settingsIntro: "Hulp bij het op weg komen: een welkomstrondleiding en daarna \"?\"-bellen bij de belangrijkste functies. Op elk moment uit te schakelen.",
+    settingsIntro: "Hulp bij de eerste stappen: een welkomstrondleiding en daarna \"?\"-bolletjes bij de belangrijkste functies. Op elk moment uit te schakelen.",
     settingsToggle: "Ontdekkingsmodus activeren",
     replayTour: "De welkomstrondleiding opnieuw bekijken",
     badgeLabel: "Hulp",
@@ -1488,7 +1488,7 @@ const nl: Dictionary = {
       back: "Vorige",
       done: "Voltooien",
       step: "Stap {current} van {total}",
-      endNote: "De ontdekkingsmodus blijft actief — let op de ?-tekens voor meer uitleg.",
+      endNote: "De ontdekkingsmodus blijft actief — let op de ?-bolletjes voor meer uitleg.",
       steps: {
         welcome: {
           title: "Welkom",

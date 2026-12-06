@@ -33,7 +33,7 @@
 "comparatif.shared.tableTitle","getRIDA vs {rival}, critère par critère","getRIDA vs {rival}, criterion by criterion","getRIDA vs {rival}, criterium per criterium","","{rival}"
 "comparatif.shared.colCriterion","Critère","Criterion","Criterium","",""
 "comparatif.shared.colAdvantage","Avantage","Advantage","Voordeel","",""
-"comparatif.shared.advEqual","Égalité","Tie","Gelijkspel","",""
+"comparatif.shared.advEqual","Égalité","Tie","Gelijk","",""
 "comparatif.shared.rows.0.key","prix","prix","prix","yes",""
 "comparatif.shared.rows.0.label","Prix par utilisateur","Price per user","Prijs per gebruiker","",""
 "comparatif.shared.rows.0.getrida","Tarif plancher, vos premiers utilisateurs gratuits","Floor pricing, your first users free","Laagste prijs, uw eerste gebruikers gratis","",""
@@ -45,7 +45,7 @@
 "comparatif.shared.rows.2.getrida","Données maîtrisées, exportables à tout moment","Data you control, exportable anytime","Gegevens onder uw controle, op elk moment te exporteren","",""
 "comparatif.shared.rows.3.key","sousTaches","sousTaches","sousTaches","yes",""
 "comparatif.shared.rows.3.label","Sous-tâches imbriquées","Nested subtasks","Geneste subtaken","",""
-"comparatif.shared.rows.3.getrida","Oui, imbrication profonde","Yes, deep nesting","Ja, diepe nesting","",""
+"comparatif.shared.rows.3.getrida","Oui, imbrication profonde","Yes, deep nesting","Ja, diep genest","",""
 "comparatif.shared.rows.4.key","discussions","discussions","discussions","yes",""
 "comparatif.shared.rows.4.label","Discussions et décisions","Discussions and decisions","Discussies en beslissingen","",""
 "comparatif.shared.rows.4.getrida","Réunies nativement au projet","Built into the project natively","Standaard samengebracht in het project","",""
@@ -232,7 +232,7 @@
 "comparatif.apps.clickup.faq.0.q","ClickUp n’offre-t-il pas plus de fonctions ?","Doesn’t ClickUp offer more features?","Biedt ClickUp niet meer functies?","",""
 "comparatif.apps.clickup.faq.0.a","Si, nettement. getRIDA assume de faire moins, mais sans la complexité : vos équipes sont opérationnelles immédiatement.","Yes, by far. getRIDA embraces doing less, but without the complexity: your teams are up and running immediately.","Jazeker, duidelijk. getRIDA doet bewust minder, maar zonder de complexiteit: uw teams zijn meteen operationeel.","",""
 "comparatif.apps.clickup.faq.1.q","Est-ce moins cher avec getRIDA ?","Is it cheaper with getRIDA?","Is het goedkoper met getRIDA?","",""
-"comparatif.apps.clickup.faq.1.a","Pour une petite équipe, oui : vos premiers utilisateurs sont gratuits et le tarif reste plancher, sans empiler les paliers de fonctionnalités.","For a small team, yes: your first users are free and pricing stays at the floor, without stacking up feature tiers.","Voor een klein team wel: uw eerste gebruikers zijn gratis en het tarief blijft de laagste prijs, zonder opgestapelde functiepakketten.","",""
+"comparatif.apps.clickup.faq.1.a","Pour une petite équipe, oui : vos premiers utilisateurs sont gratuits et le tarif reste plancher, sans empiler les paliers de fonctionnalités.","For a small team, yes: your first users are free and pricing stays at the floor, without stacking up feature tiers.","Voor een klein team wel: uw eerste gebruikers zijn gratis en u betaalt de laagste prijs, zonder opgestapelde functiepakketten.","",""
 "comparatif.apps.clickup.faq.2.q","Où sont hébergées mes données ?","Where is my data hosted?","Waar worden mijn gegevens gehost?","",""
 "comparatif.apps.clickup.faq.2.a","Avec getRIDA, en Europe par défaut. Chez ClickUp, la résidence UE (Irlande) est réservée au plan Enterprise.","With getRIDA, in Europe by default. With ClickUp, EU residency (Ireland) is reserved for the Enterprise plan.","Bij getRIDA standaard in Europa. Bij ClickUp is EU-residentie (Ierland) voorbehouden aan het Enterprise-abonnement.","",""
 "comparatif.apps.clickup.footnote","Comparatif indicatif ; tarifs ClickUp relevés le 24 nov. 2026, facturation annuelle, susceptibles de promotions (source clickup.com). ClickUp est une marque de sa société respective.","Comparison for information only; ClickUp prices checked on Nov 24, 2026, billed annually, subject to promotions (source clickup.com). ClickUp is a trademark of its respective company.","Vergelijking ter indicatie; ClickUp-prijzen opgenomen op 24 nov. 2026, jaarlijkse facturering, onder voorbehoud van aanbiedingen (bron clickup.com). ClickUp is een merk van het betreffende bedrijf.","",""
@@ -368,7 +368,7 @@
 "search.close","Fermer la recherche","Close search","Zoeken sluiten","",""
 "search.placeholder","Rechercher par mot-clé…","Search by keyword…","Zoeken op trefwoord…","",""
 "search.scope","Recherche dans {task} et ses sous-niveaux","Search in {task} and its sub-levels","Zoeken in {task} en de onderliggende niveaus","","{task}"
-"search.scopeWorkspace","Recherche dans l'espace {name} et tout son contenu","Search in the {name} workspace and all its content","Zoeken in omgeving {name} en alle inhoud","","{name}"
+"search.scopeWorkspace","Recherche dans l'espace {name} et tout son contenu","Search in the {name} workspace and all its content","Zoeken in omgeving {name} en alle inhoud ervan","","{name}"
 "search.history","Recherches récentes","Recent searches","Recente zoekopdrachten","",""
 "search.historyEmpty","Aucune recherche récente","No recent searches","Geen recente zoekopdrachten","",""
 "search.results","{n} résultat(s)","{n} result(s)","{n} resultaat/resultaten","","{n}"
@@ -422,7 +422,7 @@
 "members.listAdminNote","Seuls les administrateurs de l'espace peuvent ajouter des membres","Only workspace administrators can add members","Alleen beheerders van de omgeving kunnen leden toevoegen","",""
 "members.seatUsage","{used} / {max} sièges réservés","{used} / {max} seats reserved","{used} / {max} seats gereserveerd","","{used} {max}"
 "members.perMemberCost","Chaque membre actif : {price} / mois","Each active member: {price} / month","Elk actief lid: {price} / maand","","{price}"
-"members.billedUserMonthWarning","Les {free} premiers utilisateurs sont gratuits. Au-delà, tout membre ajouté compte pour un utilisateur-mois facturé au prix plein, même actif un court instant et même désactivé juste après.","The first {free} users are free. Beyond that, any member you add counts as one full user-month billed at full price, even if active only briefly and even if deactivated right after.","De eerste {free} gebruikers zijn gratis. Daarboven telt elk toegevoegd lid als een gebruikersmaand tegen de volle prijs gefactureerd, ook als het maar even actief was en direct daarna wordt gedeactiveerd.","","{free}"
+"members.billedUserMonthWarning","Les {free} premiers utilisateurs sont gratuits. Au-delà, tout membre ajouté compte pour un utilisateur-mois facturé au prix plein, même actif un court instant et même désactivé juste après.","The first {free} users are free. Beyond that, any member you add counts as one full user-month billed at full price, even if active only briefly and even if deactivated right after.","De eerste {free} gebruikers zijn gratis. Daarboven telt elk toegevoegd lid als een gefactureerde gebruikersmaand tegen de volle prijs, ook als het lid maar even actief was en direct daarna wordt gedeactiveerd.","","{free}"
 "members.invite","Inviter un membre","Invite a member","Een lid uitnodigen","",""
 "members.you","(vous)","(you)","(u)","",""
 "members.deactivated","désactivé","deactivated","gedeactiveerd","",""
@@ -514,7 +514,7 @@
 "usage.capChosenEditSuffix","€ par mois","€ per month","€ per maand","",""
 "usage.capMonthlyLabel","Plafond mensuel de paiement","Monthly payment cap","Maandelijks betalingsplafond","",""
 "usage.perMonth","par mois","per month","per maand","",""
-"usage.usersMax","{n} utilisateurs maximum","{n} users maximum","maximaal {n} gebruikers","","{n}"
+"usage.usersMax","{n} utilisateurs maximum","{n} users maximum","Maximaal {n} gebruikers","","{n}"
 "usage.usersMaxUnlimited","Utilisateurs illimités","Unlimited users","Onbeperkt aantal gebruikers","",""
 "usage.includes","Compris dans cette formule","Included in this plan","Inbegrepen in dit abonnement","",""
 "usage.members","Membres","Members","Leden","",""
@@ -595,7 +595,7 @@
 "suspended.invoicesTitle","Factures échues","Overdue invoices","Vervallen facturen","",""
 "suspended.overdueSince","échéance dépassée le {date}","overdue since {date}","vervaldatum overschreden op {date}","","{date}"
 "suspended.pay","Payer","Pay","Betalen","",""
-"suspended.adminsTitle","Administrateurs à contacter","Administrators to contact","Beheerders om te contacteren","",""
+"suspended.adminsTitle","Administrateurs à contacter","Administrators to contact","Beheerders om contact mee op te nemen","",""
 "documents.projectDocuments","Documents du projet","Project documents","Projectdocumenten","",""
 "documents.taskDocuments","Documents","Documents","Documents","yes",""
 "documents.emptyProject","Aucun document dans ce projet.","No document in this project.","Geen documenten in dit project.","",""
@@ -661,7 +661,7 @@
 "activity.dueChanged","a modifié l'échéance : {from} → {to}","changed the due date: {from} → {to}","heeft de deadline gewijzigd: {from} → {to}","","{from} {to}"
 "activity.unassigned","a retiré l'assignation","removed the assignment","heeft de toewijzing verwijderd","",""
 "activity.reassigned","a réassigné de {from} à {to}","reassigned from {from} to {to}","heeft de toewijzing gewijzigd van {from} naar {to}","","{from} {to}"
-"activity.assigned","a assigné à {name}","assigned to {name}","heeft toegewezen aan {name}","","{name}"
+"activity.assigned","a assigné à {name}","assigned to {name}","heeft de taak toegewezen aan {name}","","{name}"
 "activity.renamed","a renommé : « {from} » → « {to} »","renamed: “{from}” → “{to}”","heeft hernoemd: ""{from}"" → ""{to}""","","{from} {to}"
 "activity.descriptionChanged","a modifié la description","edited the description","heeft de beschrijving gewijzigd","",""
 "activity.subtaskAdded","a ajouté la sous-tâche « {name} »","added the subtask “{name}”","heeft de subtaak ""{name}"" toegevoegd","","{name}"
@@ -693,7 +693,7 @@
 "activity.attachedToProjectTo","a rattaché ce projet sous {to}","attached this project under {to}","heeft dit project onder {to} geplaatst","","{to}"
 "hierarchy.editToggle","Modifier la hiérarchie","Edit hierarchy","Hiërarchie bewerken","",""
 "hierarchy.editDone","Terminer","Done","Klaar","",""
-"hierarchy.editingBanner","Mode édition de la hiérarchie","Hierarchy edit mode","Hiërarchiebewerkingsmodus","",""
+"hierarchy.editingBanner","Mode édition de la hiérarchie","Hierarchy edit mode","Hiërarchie wordt bewerkt","",""
 "hierarchy.promote","Monter d'un niveau","Move up one level","Een niveau omhoog","",""
 "hierarchy.promoteShort","Monter","Move up","Omhoog","",""
 "hierarchy.promoteToProjectTitle","Transformer en projet (crée un nouveau projet autonome)","Turn into a project (creates a new standalone project)","Omzetten in project (maakt een nieuw zelfstandig project aan)","",""
@@ -704,7 +704,7 @@
 "hierarchy.attachNoSibling","Aucune tâche sœur disponible","No sibling task available","Geen zustertaak beschikbaar","",""
 "hierarchy.attachPickSibling","Rattacher sous…","Attach under…","Plaatsen onder…","",""
 "hierarchy.confirmTitle","Déplacer dans la hiérarchie","Move in the hierarchy","Verplaatsen in de hiërarchie","",""
-"hierarchy.subtreeFollows","Les éventuelles sous-tâches suivent le déplacement.","Any subtasks move along with it.","Eventuele subtaken verhuizen mee.","",""
+"hierarchy.subtreeFollows","Les éventuelles sous-tâches suivent le déplacement.","Any subtasks move along with it.","Eventuele subtaken worden meeverplaatst.","",""
 "hierarchy.confirmMove","Déplacer","Move","Verplaatsen","",""
 "hierarchy.moving","Déplacement…","Moving…","Verplaatsen…","",""
 "promoteToProject.title","Transformer en projet","Turn into a project","Omzetten in project","",""
@@ -733,10 +733,10 @@
 "attachToProject.blockersTitle","Déplacement bloqué : des personnes perdraient l'accès","Move blocked: some people would lose access","Verplaatsing geblokkeerd: personen zouden hun toegang verliezen","",""
 "attachToProject.blockersBody","Les personnes ci-dessous ont accès à « {source} » (responsables, membres ou créateur) mais pas à « {target} ». Ce déplacement leur retirerait l'accès. Ajoutez-les d'abord à « {target} », ou retirez-les de « {source} », puis réessayez.","The people below have access to “{source}” (owners, members or creator) but not to “{target}”. Moving it would remove their access. Add them to “{target}” first, or remove them from “{source}”, then try again.","De onderstaande personen hebben toegang tot ""{source}"" (verantwoordelijken, leden of maker) maar niet tot ""{target}"". Deze verplaatsing zou hun toegang intrekken. Voeg hen eerst toe aan ""{target}"" of verwijder hen uit ""{source}"" en probeer het opnieuw.","","{source} {target}"
 "attachToProject.blockerReason","sans accès à « {target} »","no access to “{target}”","geen toegang tot ""{target}""","","{target}"
-"attachToProject.exposureTitle","L'équipe du projet d'accueil va découvrir ce projet","The host project’s team will discover this project","Het team van het hoofdproject gaat dit project ontdekken","",""
+"attachToProject.exposureTitle","L'équipe du projet d'accueil va découvrir ce projet","The host project’s team will discover this project","Het team van het hoofdproject krijgt zicht op dit project","",""
 "attachToProject.exposureBody","En plaçant « {source} » sous « {target} », les personnes ci-dessous — qui ont accès à « {target} » mais pas encore à « {source} » — verront désormais tout son contenu.","By moving “{source}” under “{target}”, the people below — who have access to “{target}” but not yet to “{source}” — will now see all of its content.","Door ""{source}"" onder ""{target}"" te plaatsen, zien de onderstaande personen — die wel toegang hebben tot ""{target}"" maar nog niet tot ""{source}"" — voortaan alle inhoud.","","{source} {target}"
 "attachToProject.exposureEmpty","Personne de nouveau n'y gagnera l'accès : l'équipe du projet d'accueil a déjà accès à ce projet.","No one new will gain access: the host project’s team already has access to this project.","Niemand krijgt nieuwe toegang: het team van het hoofdproject heeft al toegang tot dit project.","",""
-"attachToProject.confirmButton","Descendre ce projet","Move this project","Dit project onderbrengen","",""
+"attachToProject.confirmButton","Descendre ce projet","Move this project","Dit project plaatsen","",""
 "attachToProject.confirming","Déplacement…","Moving…","Verplaatsen…","",""
 "attachToProject.blockedHint","Bouton désactivé tant qu'il reste des personnes qui perdraient l'accès.","Button disabled while some people would still lose access.","Knop uitgeschakeld zolang er personen zijn die hun toegang zouden verliezen.","",""
 "attachToProject.errNotAProject","Seul un projet (tâche racine) peut être descendu sous un autre projet.","Only a project (root task) can be moved under another project.","Alleen een project (hoofdtaak) kan onder een ander project worden geplaatst.","",""
@@ -802,7 +802,7 @@
 "documentPage.uploadedBy","Chargé par","Uploaded by","Geüpload door","",""
 "documentPage.uploadedOn","Date de chargement","Upload date","Uploaddatum","",""
 "documentPage.size","Taille","Size","Grootte","",""
-"documentPage.linkedTasks","Actions liées","Linked tasks","Gekoppelde acties","",""
+"documentPage.linkedTasks","Actions liées","Linked tasks","Gekoppelde taken","",""
 "documentPage.noLinks","Ce document n'est lié à aucune tâche.","This document is not linked to any task.","Dit document is aan geen enkele taak gekoppeld.","",""
 "documentPage.cancel","Annuler","Cancel","Annuleren","",""
 "documentPage.newTitle","Ajouter un document","Add a document","Een document toevoegen","",""
@@ -895,7 +895,17 @@ This link expires on {expires}.
 
 If you did not make this request, ignore this email: your current address stays unchanged.
 
-— The getRIDA team","Beste {name},\n\nEr is voor uw getRIDA-account een verzoek ingediend om uw e-mailadres te wijzigen naar ""{newEmail}"". Klik op onderstaande link om dit te bevestigen:\n\n{url}\n\nDeze link verloopt op {expires}.\n\nAls u dit verzoek niet hebt gedaan, kunt u deze e-mail negeren: uw huidige adres blijft ongewijzigd.\n\n— Het getRIDA-team","","{name} {newEmail} {url} {expires}"
+— The getRIDA team","Beste {name},
+
+Er is voor uw getRIDA-account een verzoek ingediend om uw e-mailadres te wijzigen naar ""{newEmail}"". Klik op onderstaande link om dit te bevestigen:
+
+{url}
+
+Deze link verloopt op {expires}.
+
+Als u dit verzoek niet hebt gedaan, kunt u deze e-mail negeren: uw huidige adres blijft ongewijzigd.
+
+— Het getRIDA-team","","{name} {newEmail} {url} {expires}"
 "email.inviteSubject","{inviter} vous invite à rejoindre « {workspace} » sur getRIDA","{inviter} invites you to join “{workspace}” on getRIDA","{inviter} nodigt u uit voor ""{workspace}"" op getRIDA","","{inviter} {workspace}"
 "email.inviteBody","Bonjour,
 
@@ -917,7 +927,17 @@ This link expires on {expires}.
 
 If this does not concern you, simply ignore this email.
 
-— The getRIDA team","Hallo,\n\n{inviter} nodigt u uit om samen te werken in de werkomgeving ""{workspace}"" op getRIDA. Klik op onderstaande link om uw account aan te maken en deel te nemen:\n\n{url}\n\nDeze link verloopt op {expires}.\n\nAls dit niet voor u bedoeld is, kunt u deze e-mail gewoon negeren.\n\n— Het getRIDA-team","","{inviter} {workspace} {url} {expires}"
+— The getRIDA team","Hallo,
+
+{inviter} nodigt u uit om samen te werken in de werkomgeving ""{workspace}"" op getRIDA. Klik op onderstaande link om uw account aan te maken en deel te nemen:
+
+{url}
+
+Deze link verloopt op {expires}.
+
+Als dit niet voor u bedoeld is, kunt u deze e-mail gewoon negeren.
+
+— Het getRIDA-team","","{inviter} {workspace} {url} {expires}"
 "email.inviteAcceptedSubject","{member} a rejoint « {workspace} » sur getRIDA","{member} joined “{workspace}” on getRIDA","{member} is lid geworden van ""{workspace}"" op getRIDA","","{member} {workspace}"
 "email.inviteAcceptedBody","Bonjour {inviter},
 
@@ -935,7 +955,15 @@ You can find them among the workspace members:
 
 {url}
 
-— The getRIDA team","Beste {inviter},\n\n{member} ({email}) heeft uw uitnodiging geaccepteerd en is lid geworden van de werkomgeving ""{workspace}"" op getRIDA.\n\nU vindt deze persoon terug bij de leden van de omgeving:\n\n{url}\n\n— Het getRIDA-team","","{inviter} {member} {email} {workspace} {url}"
+— The getRIDA team","Beste {inviter},
+
+{member} ({email}) heeft uw uitnodiging geaccepteerd en is lid geworden van de werkomgeving ""{workspace}"" op getRIDA.
+
+U vindt deze persoon terug bij de leden van de omgeving:
+
+{url}
+
+— Het getRIDA-team","","{inviter} {member} {email} {workspace} {url}"
 "email.addedSubject","{inviter} vous a ajouté à « {workspace} » sur getRIDA","{inviter} added you to “{workspace}” on getRIDA","{inviter} heeft u toegevoegd aan ""{workspace}"" op getRIDA","","{inviter} {workspace}"
 "email.addedBody","Bonjour,
 
@@ -953,7 +981,15 @@ Si vous n'êtes pas concerné, ignorez simplement cet email.
 
 If this does not concern you, simply ignore this email.
 
-— The getRIDA team","Hallo,\n\n{inviter} heeft u toegevoegd aan de werkomgeving ""{workspace}"" op getRIDA. U hebt er nu toegang toe:\n\n{url}\n\nAls dit niet voor u bedoeld is, kunt u deze e-mail gewoon negeren.\n\n— Het getRIDA-team","","{inviter} {workspace} {url}"
+— The getRIDA team","Hallo,
+
+{inviter} heeft u toegevoegd aan de werkomgeving ""{workspace}"" op getRIDA. U hebt er nu toegang toe:
+
+{url}
+
+Als dit niet voor u bedoeld is, kunt u deze e-mail gewoon negeren.
+
+— Het getRIDA-team","","{inviter} {workspace} {url}"
 "email.resetSubject","Réinitialisation de votre mot de passe getRIDA","Reset your getRIDA password","Uw getRIDA-wachtwoord opnieuw instellen","",""
 "email.resetBody","Bonjour {name},
 
@@ -975,38 +1011,59 @@ This link expires on {expires}.
 
 If you did not make this request, ignore this email: your current password stays unchanged.
 
-— The getRIDA team","Beste {name},\n\nEr is een verzoek ingediend om het wachtwoord van uw getRIDA-account opnieuw in te stellen. Klik op onderstaande link om een nieuw wachtwoord te kiezen:\n\n{url}\n\nDeze link verloopt op {expires}.\n\nAls u dit verzoek niet hebt gedaan, kunt u deze e-mail negeren: uw huidige wachtwoord blijft ongewijzigd.\n\n— Het getRIDA-team","","{name} {url} {expires}"
+— The getRIDA team","Beste {name},
+
+Er is een verzoek ingediend om het wachtwoord van uw getRIDA-account opnieuw in te stellen. Klik op onderstaande link om een nieuw wachtwoord te kiezen:
+
+{url}
+
+Deze link verloopt op {expires}.
+
+Als u dit verzoek niet hebt gedaan, kunt u deze e-mail negeren: uw huidige wachtwoord blijft ongewijzigd.
+
+— Het getRIDA-team","","{name} {url} {expires}"
 "email.notifyMentionSubject","{actor} vous a mentionné dans « {task} »","{actor} mentioned you in “{task}”","{actor} heeft u vermeld in ""{task}""","","{actor} {task}"
 "email.notifyMentionBody","Bonjour {name},
 
 {actor} vous a mentionné dans la discussion de la tâche « {task} » ({workspace}) sur getRIDA.","Hello {name},
 
-{actor} mentioned you in the discussion of the task “{task}” ({workspace}) on getRIDA.","Beste {name},\n\n{actor} heeft u vermeld in de discussie van de taak ""{task}"" ({workspace}) op getRIDA.","","{name} {actor} {task} {workspace}"
+{actor} mentioned you in the discussion of the task “{task}” ({workspace}) on getRIDA.","Beste {name},
+
+{actor} heeft u vermeld in de discussie van de taak ""{task}"" ({workspace}) op getRIDA.","","{name} {actor} {task} {workspace}"
 "email.notifyAssignedSubject","Une tâche vous a été assignée : « {task} »","A task was assigned to you: “{task}”","Er is een taak aan u toegewezen: ""{task}""","","{task}"
 "email.notifyAssignedBody","Bonjour {name},
 
 {actor} vous a assigné la tâche « {task} » ({workspace}) sur getRIDA.","Hello {name},
 
-{actor} assigned you the task “{task}” ({workspace}) on getRIDA.","Beste {name},\n\n{actor} heeft u de taak ""{task}"" ({workspace}) toegewezen op getRIDA.","","{name} {actor} {task} {workspace}"
+{actor} assigned you the task “{task}” ({workspace}) on getRIDA.","Beste {name},
+
+{actor} heeft u de taak ""{task}"" ({workspace}) toegewezen op getRIDA.","","{name} {actor} {task} {workspace}"
 "email.notifyFollowerSubject","Vous suivez désormais « {task} »","You are now following “{task}”","U volgt nu ""{task}""","","{task}"
 "email.notifyFollowerBody","Bonjour {name},
 
 {actor} vous a ajouté comme suiveur de la tâche « {task} » ({workspace}) sur getRIDA. Vous recevrez désormais ses mises à jour.","Hello {name},
 
-{actor} added you as a follower of the task “{task}” ({workspace}) on getRIDA. You will now receive its updates.","Beste {name},\n\n{actor} heeft u toegevoegd als volger van de taak ""{task}"" ({workspace}) op getRIDA. U ontvangt voortaan de updates.","","{name} {actor} {task} {workspace}"
+{actor} added you as a follower of the task “{task}” ({workspace}) on getRIDA. You will now receive its updates.","Beste {name},
+
+{actor} heeft u toegevoegd als volger van de taak ""{task}"" ({workspace}) op getRIDA. U ontvangt voortaan de updates.","","{name} {actor} {task} {workspace}"
 "email.notifyUpdateSubject","Activité sur « {task} »","Activity on “{task}”","Activiteit op ""{task}""","","{task}"
 "email.notifyUpdateBody","Bonjour {name},
 
 {actor} {detail} — tâche « {task} » ({workspace}) sur getRIDA.","Hello {name},
 
-{actor} {detail} — task “{task}” ({workspace}) on getRIDA.","Beste {name},\n\n{actor} {detail} — taak ""{task}"" ({workspace}) op getRIDA.","","{name} {actor} {detail} {task} {workspace}"
+{actor} {detail} — task “{task}” ({workspace}) on getRIDA.","Beste {name},
+
+{actor} {detail} — taak ""{task}"" ({workspace}) op getRIDA.","","{name} {actor} {detail} {task} {workspace}"
 "email.notifyFooter","—
 Gérer vos préférences de notification : {manage}
 
 — L'équipe getRIDA","—
 Manage your notification preferences: {manage}
 
-— The getRIDA team","—\nUw meldingsvoorkeuren beheren: {manage}\n\n— Het getRIDA-team","","{manage}"
+— The getRIDA team","—
+Uw meldingsvoorkeuren beheren: {manage}
+
+— Het getRIDA-team","","{manage}"
 "email.notifyCtaTask","Voir la tâche","View the task","Taak bekijken","",""
 "email.notifyManageLabel","Gérer vos préférences de notification","Manage your notification preferences","Uw meldingsvoorkeuren beheren","",""
 "email.digestSubject","Votre récapitulatif d'activité getRIDA","Your getRIDA activity digest","Uw getRIDA-activiteitsoverzicht","",""
@@ -1014,7 +1071,9 @@ Manage your notification preferences: {manage}
 
 Voici les nouveautés sur les tâches que vous suivez depuis votre dernier récapitulatif :","Hello {name},
 
-Here is what's new on the tasks you follow since your last digest:","Beste {name},\n\nHier zijn de nieuwtjes over de taken die u volgt sinds uw laatste overzicht:","","{name}"
+Here is what's new on the tasks you follow since your last digest:","Beste {name},
+
+Hier ziet u wat er nieuw is bij de taken die u volgt sinds uw laatste overzicht:","","{name}"
 "email.digestTaskHeader","{task} — {workspace}","{task} — {workspace}","{task} — {workspace}","yes","{task} {workspace}"
 "email.digestLine","  · {actor} {detail}","  · {actor} {detail}","  · {actor} {detail}","yes","{actor} {detail}"
 "email.digestFooter","—
@@ -1025,7 +1084,11 @@ Gérer vos préférences de notification : {manage}
 You receive this digest because you follow these tasks.
 Manage your notification preferences: {manage}
 
-— The getRIDA team","—\nU ontvangt dit overzicht omdat u deze taken volgt.\nUw meldingsvoorkeuren beheren: {manage}\n\n— Het getRIDA-team","","{manage}"
+— The getRIDA team","—
+U ontvangt dit overzicht omdat u deze taken volgt.
+Uw meldingsvoorkeuren beheren: {manage}
+
+— Het getRIDA-team","","{manage}"
 "notifications.intro","Choisissez comment getRIDA vous prévient par email. La lecture dans l'application annule les emails en attente : un membre actif ne reçoit presque rien.","Choose how getRIDA emails you. Reading in the app cancels pending emails: an active member gets almost nothing.","Kies hoe getRIDA u per e-mail op de hoogte houdt. Lezen in de applicatie annuleert wachtende e-mails: een actief lid ontvangt vrijwel niets.","",""
 "notifications.emailEnabled","Recevoir des notifications par email","Receive email notifications","E-mailmeldingen ontvangen","",""
 "notifications.channelInstant","Immédiat","Immediate","Direct","",""
@@ -1275,7 +1338,7 @@ Manage your notification preferences: {manage}
 "superadmin.deleteResponse","Supprimer","Delete","Verwijderen","",""
 "superadmin.deleteResponseConfirm","Supprimer cette réponse ?","Delete this response?","Deze reactie verwijderen?","",""
 "superadmin.tabRecovery","Recouvrement","Collections","Incasso","",""
-"superadmin.recoveryEmpty","Aucun espace à recouvrer.","No workspace to collect.","Geen omgeving om te incasseren.","",""
+"superadmin.recoveryEmpty","Aucun espace à recouvrer.","No workspace to collect.","Geen omgevingen om te incasseren.","",""
 "superadmin.recoveryActive","Actif (facture échue)","Active (overdue invoice)","Actief (factuur vervallen)","",""
 "superadmin.suspendedSince","Suspendu le {date}","Suspended on {date}","Opgeschort op {date}","","{date}"
 "superadmin.unpaidInvoices","Factures impayées","Unpaid invoices","Onbetaalde facturen","",""
@@ -1311,7 +1374,7 @@ Manage your notification preferences: {manage}
 "discovery.menuToggle","Mode découverte","Discovery mode","Ontdekkingsmodus","",""
 "discovery.menuOpenSettings","Réglages du mode découverte","Discovery mode settings","Instellingen van de ontdekkingsmodus","",""
 "discovery.settingsTitle","Mode découverte","Discovery mode","Ontdekkingsmodus","",""
-"discovery.settingsIntro","L'aide à la prise en main : un tour de bienvenue, puis des bulles « ? » sur les fonctions clés. Désactivable à tout moment.","Onboarding help: a welcome tour, then “?” bubbles on the key features. Can be turned off at any time.","Hulp bij het op weg komen: een welkomstrondleiding en daarna ""?""-bellen bij de belangrijkste functies. Op elk moment uit te schakelen.","",""
+"discovery.settingsIntro","L'aide à la prise en main : un tour de bienvenue, puis des bulles « ? » sur les fonctions clés. Désactivable à tout moment.","Onboarding help: a welcome tour, then “?” bubbles on the key features. Can be turned off at any time.","Hulp bij de eerste stappen: een welkomstrondleiding en daarna ""?""-bolletjes bij de belangrijkste functies. Op elk moment uit te schakelen.","",""
 "discovery.settingsToggle","Activer le mode découverte","Enable discovery mode","Ontdekkingsmodus activeren","",""
 "discovery.replayTour","Revoir le tour de bienvenue","Replay the welcome tour","De welkomstrondleiding opnieuw bekijken","",""
 "discovery.badgeLabel","Aide","Help","Hulp","",""
@@ -1323,7 +1386,7 @@ Manage your notification preferences: {manage}
 "discovery.tour.back","Précédent","Back","Vorige","",""
 "discovery.tour.done","Terminer","Finish","Voltooien","",""
 "discovery.tour.step","Étape {current} sur {total}","Step {current} of {total}","Stap {current} van {total}","","{current} {total}"
-"discovery.tour.endNote","Le mode découverte reste actif — repérez les ? pour en savoir plus.","Discovery mode stays on — look for the ? to learn more.","De ontdekkingsmodus blijft actief — let op de ?-tekens voor meer uitleg.","",""
+"discovery.tour.endNote","Le mode découverte reste actif — repérez les ? pour en savoir plus.","Discovery mode stays on — look for the ? to learn more.","De ontdekkingsmodus blijft actief — let op de ?-bolletjes voor meer uitleg.","",""
 "discovery.tour.steps.welcome.title","Bienvenue","Welcome","Welkom","",""
 "discovery.tour.steps.welcome.body","Voici votre espace getRIDA. En 4 étapes, découvrez l'essentiel.","This is your getRIDA workspace. In 4 steps, discover the essentials.","Dit is uw getRIDA-omgeving. Ontdek de essentie in 4 stappen.","",""
 "discovery.tour.steps.create.title","Créer","Create","Aanmaken","",""

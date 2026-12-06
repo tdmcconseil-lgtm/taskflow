@@ -145,7 +145,7 @@ const ja: Dictionary = {
         heroSub: "Asana は確かな定番です。ただ、割高な料金を払わずに要点だけを使いたい、データはヨーロッパに、インターフェースは5言語で、というチームには getRIDA が向いています。",
         intro: "getRIDA と Asana は同じ目的を目指します。チームのプロジェクト、タスク、やり取りを一つにまとめることです。Asana は大規模な組織と高度なワークフローを狙い、getRIDA はシンプルで主権的、料金を抑えたツールを求めるチームを狙います。どちらがどこで優れるか、正直にお伝えします。",
         cells: {
-          prix: "2ユーザーまで無料。以降は Starter が月額 10,99 $、Advanced が月額 24,99 $（ユーザーあたり、年払い）",
+          prix: "2ユーザーまで無料。以降は Starter が月額 10.99 $、Advanced が月額 24.99 $（ユーザーあたり、年払い）",
           hebergement: "既定は米国。EU 内（フランクフルト）でのデータ保存は Enterprise+ のオプション",
           souverainete: "エクスポートは可能、既定ではデータは EU 外",
           sousTaches: "対応",
@@ -239,7 +239,7 @@ const ja: Dictionary = {
         heroSub: "Trello はカンバンのシンプルさで際立ちます。ただ、サブタスクや構造化されたディスカッション、ヨーロッパでのデータを求めた途端、getRIDA が価格帯を上げることなく引き継ぎます。",
         intro: "Trello（Atlassian グループ）は最も有名なカンバンツールです。カード、リスト、それだけ — それが強みです。getRIDA は、複雑なスイートに移らずにもう一段上（サブタスク、意思決定、主権）が必要なチームを狙います。どちらがどこで優れるか示します。",
         cells: {
-          prix: "ボード10個/コラボレーター10人まで無料。以降は Standard が 5 $、Premium が 10 $、Enterprise が 17,50 $（ユーザーあたり月額、年払い）",
+          prix: "ボード10個/コラボレーター10人まで無料。以降は Standard が 5 $、Premium が 10 $、Enterprise が 17.50 $（ユーザーあたり月額、年払い）",
           hebergement: "米国。EU 内でのデータ保存オプションなし",
           souverainete: "エクスポートは可能。データは米国でホスティング",
           sousTaches: "フラットなチェックリストのみ。ネイティブな入れ子のサブタスクはなし",
@@ -286,7 +286,7 @@ const ja: Dictionary = {
         heroSub: "Notion はまれにみる柔軟性を持つワークスペースです。ただ、プロジェクト管理となると、すべてを自分で組み立てる必要があります。getRIDA は開いた瞬間から仕事をこなし、データはヨーロッパに、インターフェースは5言語です。",
         intro: "Notion はドキュメント作成とカスタムデータベースで輝きます。その代償として、プロジェクト管理は自作になります（サブタスク、ビュー、進捗管理を自分で組む）。getRIDA はタスクとチームのためにすぐ使える状態です。正直に比較します。",
         cells: {
-          prix: "無料（メンバー無制限）。以降は Plus が 9,50 €、Business が 19,50 €（メンバーあたり月額）",
+          prix: "無料（メンバー無制限）。以降は Plus が 9.50 €、Business が 19.50 €（メンバーあたり月額）",
           hebergement: "既定は米国。EU 内保存（フランクフルト）は Enterprise 限定",
           souverainete: "エクスポートは可能。EU 内保存は Enterprise のみ",
           sousTaches: "設定が必要なデータベース経由（サブアイテム）",
@@ -407,7 +407,7 @@ const ja: Dictionary = {
     ideas: "アイデア",
     superadmin: "プラットフォーム管理",
     logout: "ログアウト",
-    spaces: "スペース",
+    spaces: "ワークスペース",
     newWorkspace: "新しいワークスペース",
     noProject: "プロジェクトなし"
   },
@@ -617,7 +617,7 @@ const ja: Dictionary = {
     deactivate: "無効化"
   },
   workspace: {
-    prefix: "スペース：",
+    prefix: "ワークスペース：",
     archive: "アーカイブ",
     administration: "Administration",
     administrationDesc: "このワークスペースを管理します。",
@@ -1081,7 +1081,7 @@ const ja: Dictionary = {
     expired: "この招待リンクは期限切れです。相手に新しい招待を再送してもらってください。",
     invalid: "この招待リンクは無効か、すでに使用されています。",
     goToLogin: "ログインへ進む",
-    invitesYou: "さんがワークスペースへの参加に招待しています",
+    invitesYou: "さんがあなたをワークスペースに招待しています",
     createToAccept: "アカウントを作成して承諾してください。",
     alreadyAccount: "すでに getRIDA アカウントをお持ちです — ワークスペースに参加してからログインしてください。",
     join: "ワークスペースに参加",

@@ -146,7 +146,7 @@ const zh: Dictionary = {
         intro: "getRIDA 与 Asana 目标一致：把团队的项目、任务和交流汇聚一处。Asana 面向大型组织和高级工作流；getRIDA 面向想要一款简洁、自主、价格可控工具的团队。下面坦诚地说说各自的胜处。",
         cells: {
           prix: "最多 2 位用户免费；之后 Starter 每用户每月 10.99 美元、Advanced 24.99 美元（按年计费）",
-          hebergement: "默认在美国；EU 数据驻留（法兰克福）为 Enterprise+ 的可选项",
+          hebergement: "默认在美国；欧盟数据驻留（法兰克福）为 Enterprise+ 的可选项",
           souverainete: "可导出，数据默认在欧盟之外",
           sousTaches: "支持",
           discussions: "任务上的评论",
@@ -193,10 +193,10 @@ const zh: Dictionary = {
         intro: "monday.com 是一款多面手式的「Work OS」，可通过其市场无限定制。getRIDA 走的是相反路线：一款简洁、自主、价格亲民的工具，面向想要高效推进、不愿搭建复杂系统的团队。下面直接上对比。",
         cells: {
           prix: "最多 2 个席位免费；之后（Work Management 套餐）Basic 每席位每月 9 欧元、Standard 12 欧元、Pro 19 欧元（按年计费，3 席位起）",
-          hebergement: "默认在美国；提供 EU 数据区域（法兰克福）",
-          souverainete: "可导出；严格的 EU 驻留仅限托管于欧盟的 Enterprise（Standard/Pro：数据可能离开欧盟）",
+          hebergement: "默认在美国；提供欧盟数据区域（法兰克福）",
+          souverainete: "可导出；严格的欧盟数据驻留仅限托管于欧盟的 Enterprise（Standard/Pro：数据可能离开欧盟）",
           sousTaches: "支持，最多 4 级子项",
-          discussions: "更新动态与每个项目的评论",
+          discussions: "更新动态与每个条目的评论",
           vues: "看板与表格；Standard 起提供时间线/甘特图和日历",
           automatisations: "自动化与集成按每月操作次数计量；850+ 应用",
           langues: "约十五种"
@@ -229,7 +229,7 @@ const zh: Dictionary = {
           },
           {
             q: "那我的数据呢？",
-            a: "使用 getRIDA，数据默认在欧洲且可随时导出。在 monday.com，EU 区域虽存在，但完整驻留取决于套餐。"
+            a: "使用 getRIDA，数据默认在欧洲且可随时导出。在 monday.com，欧盟区域虽存在，但完整驻留取决于套餐。"
           }
         ],
         footnote: "本对比仅供参考；monday.com 价格于 2026 年 11 月 24 日核实，按年计费，显示因地区而异（来源 monday.com）。monday.com 为其所属公司的商标。"
@@ -240,7 +240,7 @@ const zh: Dictionary = {
         intro: "Trello（Atlassian 旗下）是最知名的看板工具：卡片、列表，仅此而已——这正是它的优势。getRIDA 面向需要再进一步（子任务、决策、数据主权）、又不想切换到复杂套件的团队。下面说说各自的胜处。",
         cells: {
           prix: "最多 10 个看板/10 位协作者免费；之后 Standard 每用户每月 5 美元、Premium 10 美元、Enterprise 17.50 美元（按年计费）",
-          hebergement: "美国；无 EU 数据驻留选项",
+          hebergement: "美国；无欧盟数据驻留选项",
           souverainete: "可导出；数据托管于美国",
           sousTaches: "扁平清单，无原生嵌套子任务",
           discussions: "卡片上的评论",
@@ -272,7 +272,7 @@ const zh: Dictionary = {
           },
           {
             q: "我的数据会在欧洲吗？",
-            a: "使用 getRIDA，是的，默认如此。Trello 将数据托管在美国，且不提供 EU 驻留。"
+            a: "使用 getRIDA，是的，默认如此。Trello 将数据托管在美国，且不提供欧盟数据驻留。"
           },
           {
             q: "我还能保留我的高级视图吗？",
@@ -287,8 +287,8 @@ const zh: Dictionary = {
         intro: "Notion 在文档和自定义数据库方面出色。代价是：项目管理得自己拼凑（子任务、视图、跟踪都要自建）。getRIDA 则在任务和团队方面开箱即用。下面是坦诚的对比。",
         cells: {
           prix: "免费（成员不限）；之后 Plus 每成员每月 9.50 欧元、Business 19.50 欧元",
-          hebergement: "默认在美国；EU 驻留（法兰克福）仅限 Enterprise",
-          souverainete: "可导出；EU 驻留仅限 Enterprise",
+          hebergement: "默认在美国；欧盟数据驻留（法兰克福）仅限 Enterprise",
+          souverainete: "可导出；欧盟数据驻留仅限 Enterprise",
           sousTaches: "需自行配置数据库（子项）",
           discussions: "页面上的评论",
           vues: "表格、列表、看板、日历、画廊、时间线",
@@ -323,19 +323,19 @@ const zh: Dictionary = {
           },
           {
             q: "我的数据在欧洲吗？",
-            a: "使用 getRIDA，默认如此。在 Notion，EU 驻留（法兰克福）仅限 Enterprise 套餐。"
+            a: "使用 getRIDA，默认如此。在 Notion，欧盟数据驻留（法兰克福）仅限 Enterprise 套餐。"
           }
         ],
         footnote: "本对比仅供参考；Notion 价格于 2026 年 11 月 24 日核实，以欧元显示（来源 notion.com）。Notion 为其所属公司的商标。"
       },
       clickup: {
         name: "ClickUp",
-        heroSub: "ClickUp 堆叠功能。getRIDA 则反向下注：核心功能，立即可用，没有学习曲线，数据在欧洲，价格亲民。",
+        heroSub: "ClickUp 堆砌功能。getRIDA 则反其道而行：核心功能，立即可用，没有学习曲线，数据在欧洲，价格亲民。",
         intro: "ClickUp 是一款非常完整的一体化工具（任务、文档、白板、目标、聊天）。其丰富也有代价：上手常被认为偏陡。getRIDA 追求自主的简洁。下面说说各自的胜处。",
         cells: {
           prix: "免费（成员不限）；之后 Core 每用户每月 12 美元、Business 25 美元、Max 120 美元（按年计费，美元），另有 Enterprise 按需报价",
-          hebergement: "托管于 AWS；EU 驻留（爱尔兰）仅限 Enterprise，不额外收费",
-          souverainete: "可导出；EU 驻留仅限 Enterprise",
+          hebergement: "托管于 AWS；欧盟数据驻留（爱尔兰）仅限 Enterprise，不额外收费",
+          souverainete: "可导出；欧盟数据驻留仅限 Enterprise",
           sousTaches: "支持，最多 7 级",
           discussions: "评论与内置聊天",
           vues: "非常丰富：列表、看板、日历、甘特图、工作量……",
@@ -370,7 +370,7 @@ const zh: Dictionary = {
           },
           {
             q: "我的数据托管在哪里？",
-            a: "使用 getRIDA，默认在欧洲。在 ClickUp，EU 驻留（爱尔兰）仅限 Enterprise 套餐。"
+            a: "使用 getRIDA，默认在欧洲。在 ClickUp，欧盟数据驻留（爱尔兰）仅限 Enterprise 套餐。"
           }
         ],
         footnote: "本对比仅供参考；ClickUp 价格于 2026 年 11 月 24 日核实，按年计费，可能有促销（来源 clickup.com）。ClickUp 为其所属公司的商标。"

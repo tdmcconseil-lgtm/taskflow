@@ -75,7 +75,7 @@
 "comparatif.overview.intro","Un tableau unique pour situer getRIDA face aux principaux outils du marché. Nous jouons franc jeu : là où un concurrent fait mieux, c’est indiqué. Pour le détail d’une application, chaque colonne renvoie à sa page dédiée.","A single table to place getRIDA against the market's leading tools. We play fair: wherever a competitor does better, we say so. For the detail on any app, each column links to its dedicated page.","Yksi taulukko, josta näet getRIDAn aseman markkinoiden tärkeimpiin työkaluihin nähden. Pelaamme avoimin kortein: missä kilpailija on parempi, se kerrotaan. Kunkin sovelluksen yksityiskohdat löytyvät sen omalta sivulta, johon sarake linkittää.","",""
 "comparatif.overview.tableTitle","getRIDA vs les principaux outils","getRIDA vs the leading tools","getRIDA vs tärkeimmät työkalut","",""
 "comparatif.overview.advLegend","Pastille ambre : le concurrent l’emporte sur ce critère.","Amber dot: the competitor wins on that criterion.","Meripihkanvärinen merkki: kilpailija on tässä kriteerissä parempi.","",""
-"comparatif.overview.selector.label","Comparer getRIDA avec","Compare getRIDA with","Vertaa getRIDAa kanssa","",""
+"comparatif.overview.selector.label","Comparer getRIDA avec","Compare getRIDA with","Vertaa getRIDAa työkaluun","",""
 "comparatif.overview.selector.slot2","2ᵉ outil","2nd tool","2. työkalu","",""
 "comparatif.overview.selector.slot3","3ᵉ outil","3rd tool","3. työkalu","",""
 "comparatif.overview.winBadge","Avantage","Advantage","Etu","",""
@@ -133,7 +133,7 @@
 "comparatif.apps.monday.adv.langues","r","r","r","yes",""
 "comparatif.apps.monday.pickRivalTitle","Choisissez monday.com","Choose monday.com","Valitse monday.com","",""
 "comparatif.apps.monday.pickRival.0","Vous voulez une plateforme très visuelle et hautement personnalisable.","You want a highly visual, highly customizable platform.","Haluat hyvin visuaalisen ja erittäin muokattavan alustan.","",""
-"comparatif.apps.monday.pickRival.1","Vous outillez plusieurs métiers (projet, CRM, marketing) au même endroit.","You equip several teams (project, CRM, marketing) in one place.","Tuet useita toimintoja (projektit, CRM, markkinointi) samassa paikassa.","",""
+"comparatif.apps.monday.pickRival.1","Vous outillez plusieurs métiers (projet, CRM, marketing) au même endroit.","You equip several teams (project, CRM, marketing) in one place.","Haluat työkalut useille toiminnoille (projektit, CRM, markkinointi) samaan paikkaan.","",""
 "comparatif.apps.monday.pickRival.2","Les chronologies, tableaux de bord et vues de charge avancées sont clés.","Advanced timelines, dashboards and workload views are key.","Aikajanat, kojelaudat ja edistyneet työkuormanäkymät ovat tärkeitä.","",""
 "comparatif.apps.monday.pickRival.3","Vous misez sur une large marketplace d’applications et d’intégrations.","You rely on a large marketplace of apps and integrations.","Luotat laajaan sovellusten ja integraatioiden marketplaceen.","",""
 "comparatif.apps.monday.faq.0.q","monday.com n’est-il pas plus complet ?","Isn’t monday.com more complete?","Eikö monday.com ole kattavampi?","",""
@@ -200,7 +200,7 @@
 "comparatif.apps.notion.pickRival.3","Vous acceptez de configurer vos vues et votre suivi de projet.","You’re willing to configure your views and your project tracking.","Hyväksyt näkymien ja projektiseurannan määrittämisen itse.","",""
 "comparatif.apps.notion.faq.0.q","Notion ne fait-il pas déjà tout ça ?","Doesn’t Notion already do all of this?","Eikö Notion jo tee kaiken tämän?","",""
 "comparatif.apps.notion.faq.0.a","En le construisant, oui. getRIDA offre la gestion de tâches prête à l’emploi, sans monter de bases de données ni de relations.","By building it, yes. getRIDA offers ready-to-use task management, with no databases or relations to set up.","Kun sen rakentaa itse, kyllä. getRIDA tarjoaa käyttövalmiin tehtävienhallinnan ilman tietokantojen ja relaatioiden rakentamista.","",""
-"comparatif.apps.notion.faq.1.q","Le plan gratuit de Notion est généreux, non ?","Notion’s free plan is generous, isn’t it?","Notionin ilmainen paketti on anteliaan, eikö?","",""
+"comparatif.apps.notion.faq.1.q","Le plan gratuit de Notion est généreux, non ?","Notion’s free plan is generous, isn’t it?","Notionin ilmainen paketti on antelias, eikö?","",""
 "comparatif.apps.notion.faq.1.a","Oui, avec des membres illimités. Mais pour un vrai suivi d’équipe, les automatisations et la résidence UE arrivent vite sur les offres payantes ou Enterprise.","Yes, with unlimited members. But for real team tracking, automations and EU residency quickly move to the paid or Enterprise plans.","Kyllä, rajattomalla jäsenmäärällä. Mutta todelliseen tiimiseurantaan automaatiot ja EU-sijainti vaativat pian maksullisen paketin tai Enterprisen.","",""
 "comparatif.apps.notion.faq.2.q","Mes données sont-elles en Europe ?","Is my data in Europe?","Ovatko tietoni Euroopassa?","",""
 "comparatif.apps.notion.faq.2.a","Avec getRIDA, par défaut. Chez Notion, la résidence UE (Francfort) est réservée au plan Enterprise.","With getRIDA, by default. With Notion, EU residency (Frankfurt) is reserved for the Enterprise plan.","getRIDAssa oletuksena. Notionissa EU-sijainti (Frankfurt) on varattu Enterprise-paketille.","",""
@@ -534,14 +534,14 @@
 "billingInfo.points.1.title","L'unité : l'utilisateur-mois","The unit: the user-month","Yksikkö: käyttäjäkuukausi","",""
 "billingInfo.points.1.body","Toute personne ayant eu un siège, ne serait-ce qu'un instant dans le mois, compte pour une unité, au prix plein (pas de prorata). Un même utilisateur ne compte qu'une fois, même ajouté puis retiré plusieurs fois.","Anyone who held a seat, even briefly during the month, counts as one unit, at full price (no proration). The same user only counts once, even if added and removed several times.","Jokainen, jolla on ollut paikka edes hetken kuukauden aikana, lasketaan yhdeksi yksiköksi täyteen hintaan (ei suhteutusta). Sama käyttäjä lasketaan vain kerran, vaikka hänet lisättäisiin ja poistettaisiin useita kertoja.","",""
 "billingInfo.points.2.title","Les 5 premiers sont gratuits","The first 5 are free","5 ensimmäistä ovat ilmaisia","",""
-"billingInfo.points.2.body","Une franchise de 5 utilisateurs s'applique à toutes les offres : vous ne payez que les utilisateurs au-delà du cinquième. Une équipe de 5 personnes ou moins ne paie rien.","A 5-user allowance applies to every plan: you only pay for users beyond the fifth. A team of 5 people or fewer pays nothing.","5 käyttäjän omavastuuosuus koskee kaikkia paketteja: maksat vain viidennen käyttäjän jälkeisistä käyttäjistä. Enintään 5 hengen tiimi ei maksa mitään.","",""
+"billingInfo.points.2.body","Une franchise de 5 utilisateurs s'applique à toutes les offres : vous ne payez que les utilisateurs au-delà du cinquième. Une équipe de 5 personnes ou moins ne paie rien.","A 5-user allowance applies to every plan: you only pay for users beyond the fifth. A team of 5 people or fewer pays nothing.","5 käyttäjän ilmaiskiintiö koskee kaikkia paketteja: maksat vain viidennen käyttäjän jälkeisistä käyttäjistä. Enintään 5 hengen tiimi ei maksa mitään.","",""
 "billingInfo.points.3.title","Les prix","Prices","Hinnat","",""
 "billingInfo.points.3.body","Gratuit : 0 €. PRO : 3 € par utilisateur et par mois, au-delà de 5. BUSINESS : 6 € par utilisateur et par mois, au-delà de 5.","Free: €0. PRO: €3 per user per month, beyond 5. BUSINESS: €6 per user per month, beyond 5.","Ilmainen: 0 €. PRO: 3 € käyttäjää ja kuukautta kohden 5 käyttäjän jälkeen. BUSINESS: 6 € käyttäjää ja kuukautta kohden 5 käyttäjän jälkeen.","",""
 "billingInfo.points.4.title","Offre gratuite","Free plan","Ilmainen paketti","",""
 "billingInfo.points.4.body","Jusqu'à 5 membres, sans aucune facture. Au-delà, passez à une offre payante.","Up to 5 members, with no invoice at all. Beyond that, move to a paid plan.","Enintään 5 jäsentä, ilman laskua. Sen jälkeen siirry maksulliseen pakettiin.","",""
 "billingInfo.points.5.title","Faire tourner votre équipe","Rotate your team","Tiimin vaihtuvuus","",""
 "billingInfo.points.5.body","Désactiver un membre libère aussitôt un siège : vous pouvez en ajouter un autre sans dépasser votre plafond.","Deactivating a member immediately frees a seat: you can add another without exceeding your cap.","Jäsenen poistaminen käytöstä vapauttaa paikan heti: voit lisätä toisen ylittämättä kattoasi.","",""
-"billingInfo.points.6.title","Toujours prévenu avant de payer","Always warned before you pay","Aina tiedossa ennen maksua","",""
+"billingInfo.points.6.title","Toujours prévenu avant de payer","Always warned before you pay","Saat aina ennakkotiedon ennen maksua","",""
 "billingInfo.points.6.body","À chaque ajout, on vous indique l'impact sur la facture et le budget restant. Un récapitulatif reste consultable en continu, et un email vous prévient quelques jours avant l'échéance.","On each addition, we show the impact on the invoice and the remaining budget. A summary stays available at all times, and an email warns you a few days before the due date.","Jokaisen lisäyksen yhteydessä näytämme vaikutuksen laskuun ja jäljellä olevaan budjettiin. Yhteenvedon voi tarkistaa milloin tahansa, ja sähköposti muistuttaa muutama päivä ennen eräpäivää.","",""
 "billingInfo.points.7.title","Paiement","Payment","Maksu","",""
 "billingInfo.points.7.body","Une carte valide est requise sur les offres payantes. En cas d'échec de paiement, vous êtes relancé et disposez d'un délai pour régulariser ; vos données ne sont jamais supprimées.","A valid card is required on paid plans. If a payment fails, you are notified and given time to settle; your data is never deleted.","Maksullisissa paketeissa tarvitaan voimassa oleva kortti. Jos maksu epäonnistuu, saat muistutuksen ja aikaa korjata asia; tietojasi ei koskaan poisteta.","",""
@@ -897,7 +897,7 @@ If you did not make this request, ignore this email: your current address stays 
 
 — The getRIDA team","Hei {name},
 
-GetRIDA-tilillesi on tehty pyyntö vaihtaa sähköpostiosoite osoitteeseen ”{newEmail}”. Vahvista pyyntö napsauttamalla alla olevaa linkkiä:
+getRIDA-tilillesi on tehty pyyntö vaihtaa sähköpostiosoite osoitteeseen ”{newEmail}”. Vahvista pyyntö napsauttamalla alla olevaa linkkiä:
 
 {url}
 
@@ -1013,7 +1013,7 @@ If you did not make this request, ignore this email: your current password stays
 
 — The getRIDA team","Hei {name},
 
-GetRIDA-tilillesi on tehty salasanan palautuspyyntö. Valitse uusi salasana napsauttamalla alla olevaa linkkiä:
+getRIDA-tilillesi on tehty salasanan palautuspyyntö. Valitse uusi salasana napsauttamalla alla olevaa linkkiä:
 
 {url}
 
@@ -1089,7 +1089,7 @@ Saat tämän yhteenvedon, koska seuraat näitä tehtäviä.
 Hallitse ilmoitusasetuksiasi: {manage}
 
 — getRIDA-tiimi","","{manage}"
-"notifications.intro","Choisissez comment getRIDA vous prévient par email. La lecture dans l'application annule les emails en attente : un membre actif ne reçoit presque rien.","Choose how getRIDA emails you. Reading in the app cancels pending emails: an active member gets almost nothing.","Valitse, miten getRIDA ilmoittaa sinulle sähköpostitse. Sovelluksessa lukeminen peruuttaa odottavat sähköpostit: aktiivinen jäsen saa niitä lähes ei lainkaan.","",""
+"notifications.intro","Choisissez comment getRIDA vous prévient par email. La lecture dans l'application annule les emails en attente : un membre actif ne reçoit presque rien.","Choose how getRIDA emails you. Reading in the app cancels pending emails: an active member gets almost nothing.","Valitse, miten getRIDA ilmoittaa sinulle sähköpostitse. Sovelluksessa lukeminen peruuttaa odottavat sähköpostit: aktiivinen jäsen ei saa niitä juuri lainkaan.","",""
 "notifications.emailEnabled","Recevoir des notifications par email","Receive email notifications","Vastaanota ilmoituksia sähköpostitse","",""
 "notifications.channelInstant","Immédiat","Immediate","Heti","",""
 "notifications.channelDigest","Récapitulatif","Digest","Yhteenveto","",""
@@ -1102,7 +1102,7 @@ Hallitse ilmoitusasetuksiasi: {manage}
 "notifications.categories.mentions.hint","Quand on vous mentionne dans une discussion.","When someone mentions you in a discussion.","Kun sinut mainitaan keskustelussa.","",""
 "notifications.categories.assignments.label","Tâches qui me concernent","Tasks involving me","Minua koskevat tehtävät","",""
 "notifications.categories.assignments.hint","Assignation ou ajout comme suiveur d'une tâche.","Assignment or being added as a follower of a task.","Tehtävän osoittaminen sinulle tai lisääminen seuraajaksi.","",""
-"notifications.categories.discussions.label","Discussions des tâches suivies","Discussions on followed tasks","Seuratun tehtävän keskustelut","",""
+"notifications.categories.discussions.label","Discussions des tâches suivies","Discussions on followed tasks","Seuraamieni tehtävien keskustelut","",""
 "notifications.categories.discussions.hint","Nouveaux messages, hors mentions.","New messages, excluding mentions.","Uudet viestit, maininnat pois lukien.","",""
 "notifications.categories.taskChanges.label","Modifications des tâches suivies","Changes to followed tasks","Seuraamieni tehtävien muutokset","",""
 "notifications.categories.taskChanges.hint","Statut, échéance, priorité, titre, sous-tâches…","Status, due date, priority, title, subtasks…","Tila, määräpäivä, prioriteetti, otsikko, alatehtävät…","",""
@@ -1194,7 +1194,7 @@ Hallitse ilmoitusasetuksiasi: {manage}
 "landing.finalSubtitle","Gratuit pour commencer, sans carte bancaire.","Free to start, no credit card.","Aloita ilmaiseksi, ei luottokorttia.","",""
 "landing.finalCta","Commencer gratuitement","Start for free","Aloita ilmaiseksi","",""
 "landing.footerTagline","La gestion de projet, au prix du stockage.","Project management, at the price of storage.","Projektinhallintaa tallennustilan hintaan.","",""
-"landing.footerLegal","Mentions légales","Legal notice","Oikeudellinen huomautus","",""
+"landing.footerLegal","Mentions légales","Legal notice","Oikeudelliset tiedot","",""
 "landing.footerTerms","CGU","Terms","Käyttöehdot","",""
 "landing.footerPrivacy","Confidentialité","Privacy","Tietosuoja","",""
 "landing.footerCompare","Comparatifs","Comparisons","Vertailut","",""
@@ -1204,7 +1204,7 @@ Hallitse ilmoitusasetuksiasi: {manage}
 "emailDomains.desc","Limitez l'accès à cet espace aux personnes dont l'adresse email appartient à certains domaines (par exemple les salariés d'une même société). Laissez vide pour n'imposer aucune restriction.","Restrict access to this workspace to people whose email address belongs to certain domains (for example, employees of the same company). Leave empty for no restriction.","Rajaa pääsy tähän työtilaan henkilöihin, joiden sähköpostiosoite kuuluu tiettyihin domaineihin (esimerkiksi saman yrityksen työntekijät). Jätä tyhjäksi, jos et halua rajoituksia.","",""
 "emailDomains.label","Domaines autorisés","Allowed domains","Sallitut domainit","",""
 "emailDomains.placeholder","acme.com, acme.fr","acme.com, acme.co","acme.com, acme.fi","",""
-"emailDomains.hint","Séparez les domaines par une virgule. Seule la partie après le « @ » compte (les sous-domaines ne sont pas couverts).","Separate domains with a comma. Only the part after the “@” matters (subdomains are not covered).","Erota domainit pilkulla. Vain @-merkin jälkeinen osa huomioidaan (aliverkkotunnuksia ei kateta).","",""
+"emailDomains.hint","Séparez les domaines par une virgule. Seule la partie après le « @ » compte (les sous-domaines ne sont pas couverts).","Separate domains with a comma. Only the part after the “@” matters (subdomains are not covered).","Erota domainit pilkulla. Vain @-merkin jälkeinen osa otetaan huomioon (alidomainit eivät kuulu mukaan).","",""
 "emailDomains.nonCompliantTitle","Membres actuels non concernés","Current members not covered","Nykyiset jäsenet, joita sääntö ei koske","",""
 "emailDomains.nonCompliantDesc","Ces membres ont déjà rejoint l'espace et ne sont pas retirés. La règle s'applique aux nouvelles invitations et aux changements d'adresse email.","These members have already joined and are not removed. The rule applies to new invitations and email changes.","Nämä jäsenet ovat jo liittyneet työtilaan, eikä heitä poisteta. Sääntöä sovelletaan uusiin kutsuihin ja sähköpostiosoitteen vaihtoihin.","",""
 "emailDomains.save","Enregistrer","Save","Tallenna","",""

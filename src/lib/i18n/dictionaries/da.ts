@@ -53,7 +53,7 @@ const da: Dictionary = {
   comparatif: {
     shared: {
       eyebrow: "Sammenligning",
-      heroTitle: "Projektstyring til lagerpris — og hostet i Europa.",
+      heroTitle: "Projektstyring til prisen for lagerplads — og hostet i Europa.",
       ctaTry: "Prøv getRIDA gratis",
       ctaSee: "Se sammenligningen",
       trust: [
@@ -113,7 +113,7 @@ const da: Dictionary = {
       pickIf: "hvis …",
       pickGetrida: [
         "Du vil have det væsentlige uden at betale topprisen, fra de første brugere.",
-        "Hosting i Europa og datasuverænitet er vigtigt for dig.",
+        "Hosting i Europa og datasuverænitet er vigtige for dig.",
         "Du foretrækker et enkelt værktøj, der samler opgaver, diskussioner og beslutninger.",
         "Dit team arbejder på flere sprog (FR, EN, ES, DE, IT)."
       ],
@@ -143,7 +143,7 @@ const da: Dictionary = {
       asana: {
         name: "Asana",
         heroSub: "Asana er en solid reference. Men hvis dit team vil have det væsentlige uden at betale topprisen, med dine data i Europa og en grænseflade på 5 sprog, er getRIDA lavet til dig.",
-        intro: "getRIDA og Asana tjener samme formål: at samle et teams projekter, opgaver og udveksling. Asana henvender sig til store organisationer og avancerede workflows; getRIDA henvender sig til teams, der vil have et enkelt, suverænt værktøj til en kontrolleret pris. Her er, hvor hver især vinder, helt ærligt.",
+        intro: "getRIDA og Asana tjener samme formål: at samle et teams projekter, opgaver og kommunikation. Asana henvender sig til store organisationer og avancerede workflows; getRIDA henvender sig til teams, der vil have et enkelt, suverænt værktøj til en kontrolleret pris. Her er, hvor hver især vinder, helt ærligt.",
         cells: {
           prix: "Gratis op til 2 brugere; derefter Starter $10,99 og Advanced $24,99 pr. bruger/måned (årligt)",
           hebergement: "USA som standard; EU-datalagring (Frankfurt) som option på Enterprise+",
@@ -182,7 +182,7 @@ const da: Dictionary = {
           },
           {
             q: "Hvad mister man ved at forlade Asana?",
-            a: "De mest avancerede visninger, visse automatiseringer og det store udvalg af integrationer. Hvis disse funktioner er afgørende for dig, er Asana stadig et godt valg — det siger vi hellere."
+            a: "De mest avancerede visninger, visse automatiseringer og det store udvalg af integrationer. Hvis disse funktioner er afgørende for dig, er Asana stadig et godt valg — det siger vi hellere ligeud."
           }
         ],
         footnote: "Sammenligningen er vejledende; Asana-priser i USD, årlig fakturering (kilde asana.com). Asana er et varemærke tilhørende det respektive selskab."
@@ -214,7 +214,7 @@ const da: Dictionary = {
         pickRivalTitle: "Vælg monday.com",
         pickRival: [
           "Du vil have en meget visuel og stærkt tilpasselig platform.",
-          "Du udstyrer flere fagområder (projekt, CRM, marketing) samme sted.",
+          "Du vil understøtte flere fagområder (projekt, CRM, marketing) samme sted.",
           "Tidslinjer, dashboards og avancerede arbejdsbelastningsvisninger er afgørende.",
           "Du satser på et stort marketplace af applikationer og integrationer."
         ],
@@ -446,11 +446,11 @@ const da: Dictionary = {
     titlePlaceholder: "F.eks. Skriv forsiden",
     description: "Description",
     optional: "(valgfrit)",
-    assignee: "Tildelt til",
+    assignee: "Tildelt",
     nobody: "Ingen",
     priority: "Prioritet",
     priorityLow: "Lav",
-    priorityMedium: "Middel",
+    priorityMedium: "Mellem",
     priorityHigh: "Høj",
     status: "Status",
     dueDate: "Frist",
@@ -461,7 +461,7 @@ const da: Dictionary = {
     createSubtask: "Opret delopgaven",
     access: "Adgang til projektet",
     accessRestricted: "Begrænset",
-    accessRestrictedDesc: "skaberen, administratorerne og de medlemmer, du vælger nedenfor.",
+    accessRestrictedDesc: "opretteren, administratorerne og de medlemmer, du vælger nedenfor.",
     accessWorkspace: "Hele området",
     accessWorkspaceDesc: "alle områdets medlemmer.",
     allowedMembers: "Tilladte medlemmer (hvis begrænset):",
@@ -513,7 +513,7 @@ const da: Dictionary = {
   },
   priority: {
     LOW: "Lav",
-    MEDIUM: "Middel",
+    MEDIUM: "Mellem",
     HIGH: "Høj"
   },
   export: {
@@ -542,7 +542,7 @@ const da: Dictionary = {
     typeDocument: "Document"
   },
   dashboard: {
-    greeting: "Goddag",
+    greeting: "Hej",
     overview: "Her er et overblik over dit arbejde.",
     myTasks: "Mine opgaver, der skal gøres",
     noMyTasks: "Ingen opgaver er tildelt dig i øjeblikket.",
@@ -594,7 +594,7 @@ const da: Dictionary = {
     invite: "Invitér et medlem",
     you: "(dig)",
     deactivated: "deaktiveret",
-    creator: "(skaber)",
+    creator: "(opretter)",
     modify: "Rediger",
     doneEditing: "Færdig",
     back: "Tilbage",
@@ -811,8 +811,8 @@ const da: Dictionary = {
   projectMembers: {
     title: "Projektmedlemmer",
     backToProject: "Tilbage til projektet",
-    creator: "Skaber",
-    creatorAccessNote: "Fuld adgang (projektets skaber).",
+    creator: "Opretter",
+    creatorAccessNote: "Fuld adgang (projektets opretter).",
     membersTitle: "Medlemmer",
     roleAdmin: "Administrator",
     roleMember: "Medlem",
@@ -873,7 +873,7 @@ const da: Dictionary = {
     dueChanged: "ændrede fristen: {from} → {to}",
     unassigned: "fjernede tildelingen",
     reassigned: "omtildelte fra {from} til {to}",
-    assigned: "tildelte til {name}",
+    assigned: "tildelte opgaven til {name}",
     renamed: "omdøbte: \"{from}\" → \"{to}\"",
     descriptionChanged: "ændrede beskrivelsen",
     subtaskAdded: "tilføjede delopgaven \"{name}\"",
@@ -949,7 +949,7 @@ const da: Dictionary = {
     workspaceNoticeTitle: "Til din opmærksomhed",
     workspaceNoticeBody: "\"{source}\" var åbent for hele området. Når det placeres under \"{target}\", er det ikke længere det: det følger nu adgangen til \"{target}\".",
     blockersTitle: "Flytning blokeret: personer ville miste adgang",
-    blockersBody: "Personerne nedenfor har adgang til \"{source}\" (ansvarlige, medlemmer eller skaber), men ikke til \"{target}\". Denne flytning ville fjerne deres adgang. Tilføj dem først til \"{target}\", eller fjern dem fra \"{source}\", og prøv igen.",
+    blockersBody: "Personerne nedenfor har adgang til \"{source}\" (ansvarlige, medlemmer eller opretter), men ikke til \"{target}\". Denne flytning ville fjerne deres adgang. Tilføj dem først til \"{target}\", eller fjern dem fra \"{source}\", og prøv igen.",
     blockerReason: "uden adgang til \"{target}\"",
     exposureTitle: "Værtsprojektets team vil opdage dette projekt",
     exposureBody: "Når \"{source}\" placeres under \"{target}\", vil personerne nedenfor — som har adgang til \"{target}\", men endnu ikke til \"{source}\" — fremover se hele indholdet.",
@@ -987,7 +987,7 @@ const da: Dictionary = {
       titre: "Titel",
       creation: "Oprettelsesdato",
       statut: "Status",
-      assigne: "Tildelt til"
+      assigne: "Tildelt"
     },
     discussion: {
       activite: "Seneste aktivitet",
@@ -1282,7 +1282,7 @@ const da: Dictionary = {
     finalTitle: "Opret dit område på få minutter",
     finalSubtitle: "Gratis at starte med, uden betalingskort.",
     finalCta: "Kom i gang gratis",
-    footerTagline: "Projektstyring til lagerpris.",
+    footerTagline: "Projektstyring til prisen for lagerplads.",
     footerLegal: "Juridiske oplysninger",
     footerTerms: "Vilkår",
     footerPrivacy: "Privatliv",
@@ -1312,7 +1312,7 @@ const da: Dictionary = {
     accountExists: "Der findes allerede en konto med denne e-mailadresse.",
     passwordRequired: "Adgangskode påkrævet.",
     invalidCredentials: "Ugyldige loginoplysninger.",
-    taskNotFoundOrDenied: "Opgaven blev ikke fundet, eller adgang nægtet.",
+    taskNotFoundOrDenied: "Opgaven blev ikke fundet, eller adgang er nægtet.",
     chooseFile: "Vælg en fil.",
     fileTooLarge: "Filen er for stor (maks. 10 MB).",
     nameRequired: "Navn er påkrævet.",
@@ -1539,7 +1539,7 @@ const da: Dictionary = {
       },
       description: {
         title: "Description",
-        body: "Den første linje vises med et blik; \"Vis mere\" folder resten ud."
+        body: "Den første linje ses med et enkelt blik; \"Vis mere\" folder resten ud."
       },
       vues: {
         title: "Skift visning",

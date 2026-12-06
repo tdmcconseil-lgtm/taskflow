@@ -96,7 +96,7 @@ const pl: Dictionary = {
         {
           key: "vues",
           label: "Zaawansowane widoki (oś czasu, portfolia)",
-          getrida: "Widoki listy i tabeli"
+          getrida: "Widoki listy i tablicy"
         },
         {
           key: "automatisations",
@@ -276,7 +276,7 @@ const pl: Dictionary = {
           },
           {
             q: "Czy znajdę swoje zaawansowane widoki?",
-            a: "Widoki kalendarza, osi czasu i tabeli w Trello są płatne (Premium). getRIDA oferuje widoki listy i tabeli; najbardziej zaawansowane pozostają po stronie Trello."
+            a: "Widoki kalendarza, osi czasu i tabeli w Trello są płatne (Premium). getRIDA oferuje widoki listy i tablicy; najbardziej zaawansowane pozostają po stronie Trello."
           }
         ],
         footnote: "Porównanie orientacyjne; ceny Trello zebrano 24 list. 2026, rozliczenie roczne, w USD, wyświetlanie zależne od regionu (źródło: trello.com / atlassian.com). Trello jest znakiem towarowym swojej firmy."
@@ -315,7 +315,7 @@ const pl: Dictionary = {
         faq: [
           {
             q: "Czy Notion nie robi już tego wszystkiego?",
-            a: "Jeśli to zbudować — tak. getRIDA oferuje gotowe do użycia zarządzanie zadaniami, bez budowania baz danych i relacji."
+            a: "Tak, ale po zbudowaniu tego samodzielnie. getRIDA oferuje gotowe do użycia zarządzanie zadaniami, bez budowania baz danych i relacji."
           },
           {
             q: "Darmowy plan Notion jest hojny, prawda?",
@@ -330,7 +330,7 @@ const pl: Dictionary = {
       },
       clickup: {
         name: "ClickUp",
-        heroSub: "ClickUp piętrzy funkcje. getRIDA obstawia coś odwrotnego: to, co najważniejsze, od razu, bez krzywej uczenia się, z danymi w Europie i najniższą ceną.",
+        heroSub: "ClickUp piętrzy funkcje. getRIDA stawia na coś odwrotnego: to, co najważniejsze, od razu, bez krzywej uczenia się, z danymi w Europie i najniższą ceną.",
         intro: "ClickUp to bardzo kompletne narzędzie typu „wszystko w jednym” (zadania, dokumenty, tablice, cele, czat). Bogactwo ma swoją cenę: obsługę często uważa się za trudną do opanowania. getRIDA stawia na suwerenną prostotę. Oto, gdzie każde z nich wygrywa.",
         cells: {
           prix: "Za darmo (nielimitowani członkowie); potem Core 12 $, Business 25 $ i Max 120 $ za użytkownika/miesiąc (rozliczenie roczne, USD), do tego Enterprise na zapytanie",
@@ -621,7 +621,7 @@ const pl: Dictionary = {
     archive: "Archiwizuj",
     administration: "Administration",
     administrationDesc: "Zarządzaj tą przestrzenią roboczą.",
-    adminEnoughAdmins: "Warto mieć w tej przestrzeni kilku administratorów: dzięki temu można ją nadal zarządzać, nawet gdy jeden z nich stanie się niedostępny.",
+    adminEnoughAdmins: "Warto mieć w tej przestrzeni kilku administratorów: dzięki temu można nią nadal zarządzać, nawet gdy jeden z nich stanie się niedostępny.",
     tabPlan: "Plan",
     tabAccess: "Dostęp",
     tabIdentity: "Dane firmy",
@@ -679,7 +679,7 @@ const pl: Dictionary = {
     capRequired: "Podaj limit budżetu dla tego płatnego planu.",
     seatsOverWarning: "Przy {m} obecnie aktywnych członkach Twój minimalny limit powinien wynosić {min} dla wybranego planu. Zwiększ limit, wybierz niższy plan lub usuń aktywnych użytkowników.",
     seatsOverWarningFree: "Plan FREE jest ograniczony do {seats} użytkowników, a masz {m} aktywnych członków. Przejdź na plan płatny lub usuń aktywnych użytkowników.",
-    seatsOk: "Ustawienia prawidłowe — dozwolone miejsca: {seats} dla aktywnych członków: {m}.",
+    seatsOk: "Ustawienia prawidłowe — dozwolona liczba miejsc: {seats}, aktywni członkowie: {m}.",
     planErrorCapUnset: "Aby przejść na {plan}, najpierw ustaw poniżej limit budżetu obejmujący Twoich członków ({n}).",
     planErrorSeatLimit: "Twoi członkowie ({n}) przekroczyliby obecny limit w planie {plan}. Zwiększ limit poniżej (lub zmniejsz liczbę członków).",
     planRecapDesc: "Twój obecny plan i to, co obejmuje.",
@@ -817,7 +817,7 @@ const pl: Dictionary = {
     roleAdmin: "Administrator",
     roleMember: "Członek",
     promote: "Awansuj na administratora",
-    demote: "Zdegraduj",
+    demote: "Odbierz rolę administratora",
     remove: "Usuń",
     addTitle: "Dodaj członków",
     addButton: "Dodaj",
@@ -933,7 +933,7 @@ const pl: Dictionary = {
     roleMember: "Członek",
     warningTitle: "Uwaga",
     warningRestricted: "Osoby, które widziały te zadania wyłącznie przez obecny projekt, nie będąc za nie odpowiedzialnymi, utracą do nich dostęp po wydzieleniu projektu.",
-    warningWorkspace: "Obecny projekt jest otwarty dla całej przestrzeni: po przekształceniu te zadania zobaczą tylko osoby wymienione powyżej. Pozostali członkowie przestrzeni utracą ich widok.",
+    warningWorkspace: "Obecny projekt jest otwarty dla całej przestrzeni: po przekształceniu te zadania zobaczą tylko osoby wymienione powyżej. Pozostali członkowie przestrzeni przestaną je widzieć.",
     confirmButton: "Zmień w projekt",
     confirming: "Przekształcanie…"
   },
@@ -947,7 +947,7 @@ const pl: Dictionary = {
     targetLabel: "Projekt nadrzędny",
     changeTarget: "Zmień projekt nadrzędny",
     workspaceNoticeTitle: "Uwaga",
-    workspaceNoticeBody: "„{source}” był otwarty dla całej przestrzeni. Po umieszczeniu pod „{target}” już taki nie będzie: od teraz podąża za dostępem do „{target}”.",
+    workspaceNoticeBody: "„{source}” był otwarty dla całej przestrzeni. Po umieszczeniu pod „{target}” przestaje być otwarty: od teraz obowiązuje go dostęp projektu „{target}”.",
     blockersTitle: "Przeniesienie zablokowane: niektóre osoby utraciłyby dostęp",
     blockersBody: "Osoby poniżej mają dostęp do „{source}” (odpowiedzialni, członkowie lub twórca), ale nie do „{target}”. To przeniesienie odebrałoby im dostęp. Najpierw dodaj je do „{target}” lub usuń z „{source}”, a następnie spróbuj ponownie.",
     blockerReason: "bez dostępu do „{target}”",
@@ -1133,7 +1133,7 @@ const pl: Dictionary = {
     inviteAcceptedSubject: "{member} dołączył(a) do „{workspace}” w getRIDA",
     inviteAcceptedBody: "Dzień dobry {inviter},\n\n{member} ({email}) przyjął(-ęła) Twoje zaproszenie i dołączył(a) do przestrzeni roboczej „{workspace}” w getRIDA.\n\nZnajdziesz tę osobę wśród członków przestrzeni:\n\n{url}\n\n— Zespół getRIDA",
     addedSubject: "{inviter} dodał(a) Cię do „{workspace}” w getRIDA",
-    addedBody: "Dzień dobry,\n\n{inviter} dodał(a) Cię do przestrzeni roboczej „{workspace}” w getRIDA. Masz do niej dostęp od teraz:\n\n{url}\n\nJeśli to nie jest przeznaczone dla Ciebie, po prostu zignoruj tę wiadomość.\n\n— Zespół getRIDA",
+    addedBody: "Dzień dobry,\n\n{inviter} dodał(a) Cię do przestrzeni roboczej „{workspace}” w getRIDA. Masz do niej dostęp od teraz:\n\n{url}\n\nJeśli to nie dotyczy Ciebie, po prostu zignoruj tę wiadomość.\n\n— Zespół getRIDA",
     resetSubject: "Resetowanie hasła do getRIDA",
     resetBody: "Dzień dobry {name},\n\nDla Twojego konta getRIDA złożono prośbę o zresetowanie hasła. Aby wybrać nowe hasło, kliknij poniższy link:\n\n{url}\n\nLink wygasa {expires}.\n\nJeśli to nie Ty złożyłeś(-aś) tę prośbę, zignoruj tę wiadomość: Twoje obecne hasło pozostanie bez zmian.\n\n— Zespół getRIDA",
     notifyMentionSubject: "{actor} wspomniał(a) o Tobie w „{task}”",
@@ -1230,11 +1230,11 @@ const pl: Dictionary = {
     trustStorage: "Miejsce na dane w cenie",
     advantagesTitle: "Dlaczego getRIDA",
     advFloorTitle: "Najniższa cena",
-    advFloorDesc: "Tani użytkownik i oferowane, ograniczone miejsce na dane: cena jak najbliższa realnym kosztom.",
+    advFloorDesc: "Niska cena za użytkownika i wliczone miejsce na dane z limitem: cena jak najbliższa realnym kosztom.",
     advSovTitle: "Suwerenność",
     advSovDesc: "Twoje dane są hostowane w Europie, pod Twoją kontrolą i dostępne do eksportu w każdej chwili.",
     advSimpleTitle: "Prostota",
-    advSimpleDesc: "Zagnieżdżone podzadania, widoki listy i tabeli, dyskusje i decyzje w jednym miejscu.",
+    advSimpleDesc: "Zagnieżdżone podzadania, widoki listy i tablicy, dyskusje i decyzje w jednym miejscu.",
     advMultiTitle: "Wielojęzyczność",
     advMultiDesc: "Interfejs po francusku, angielsku, hiszpańsku, niemiecku i włosku, z preferencją ustawianą dla każdego użytkownika.",
     offersTitle: "Proste plany",
@@ -1325,7 +1325,7 @@ const pl: Dictionary = {
     noPhotoToCrop: "Brak zdjęcia do przycięcia. Najpierw wybierz obraz.",
     currentPasswordRequired: "Obecne hasło jest wymagane.",
     newPasswordMin8: "Nowe hasło musi mieć co najmniej 8 znaków.",
-    passwordsMismatch: "Oba hasła nie są zgodne.",
+    passwordsMismatch: "Hasła nie są takie same.",
     userNotFound: "Nie znaleziono użytkownika.",
     currentPasswordIncorrect: "Obecne hasło jest nieprawidłowe.",
     sameEmail: "To już Twój obecny adres.",
@@ -1337,7 +1337,7 @@ const pl: Dictionary = {
     emailNowUsed: "Ten adres e-mail jest teraz używany przez inne konto.",
     titleRequired: "Tytuł jest wymagany.",
     cannotMoveProject: "Projektu nie można przenosić w hierarchii.",
-    moveNoop: "Zadanie jest już przypisane w tym miejscu.",
+    moveNoop: "Zadanie już znajduje się w tym miejscu.",
     moveInvalid: "Przeniesienie niemożliwe.",
     moveCrossProject: "Przeniesienie niemożliwe: wykraczałoby poza projekt.",
     moveIntoDescendant: "Nie można przenieść zadania pod jedno z jego własnych podzadań.",
@@ -1465,7 +1465,7 @@ const pl: Dictionary = {
     detailEmpty: "Brak wyników.",
     usersListTitle: "Użytkownicy",
     usersListMonthTitle: "Zarejestrowani w {month}",
-    colName: "Nazwa",
+    colName: "Imię i nazwisko",
     colEmail: "E-mail",
     colRegistered: "Data rejestracji",
     colMembers: "Aktywni członkowie",

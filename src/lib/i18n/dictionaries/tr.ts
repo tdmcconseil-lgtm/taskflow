@@ -86,7 +86,7 @@ const tr: Dictionary = {
         {
           key: "sousTaches",
           label: "İç içe alt görevler",
-          getrida: "Evet, derin iç içe geçme"
+          getrida: "Evet, çok düzeyli iç içe yapı"
         },
         {
           key: "discussions",
@@ -137,7 +137,7 @@ const tr: Dictionary = {
       },
       winBadge: "Avantaj",
       winLegend: "Yeşil: bu ölçütte en iyi konumdaki araç.",
-      footnote: "Karşılaştırma bilgilendirme amaçlıdır; olgular ve fiyatlar 24 Kas 2026 tarihinde her yayıncının resmî kaynaklarından alınmıştır ve değişebilir (promosyonlar, bölgeye göre para birimi). Anılan her ürün, ilgili şirketin ticari markasıdır."
+      footnote: "Karşılaştırma bilgilendirme amaçlıdır; olgular ve fiyatlar 24 Kas 2026 tarihinde her yazılım sağlayıcısının resmî kaynaklarından alınmıştır ve değişebilir (promosyonlar, bölgeye göre para birimi). Anılan her ürün, ilgili şirketin ticari markasıdır."
     },
     apps: {
       asana: {
@@ -236,10 +236,10 @@ const tr: Dictionary = {
       },
       trello: {
         name: "Trello",
-        heroSub: "Trello, kanban basitliğiyle öne çıkar. Ancak alt görevler, yapılandırılmış tartışmalar ve Avrupa'da veriler istediğiniz anda getRIDA, fiyat ölçeğinizi değiştirmeden devreye girer.",
+        heroSub: "Trello, kanban basitliğiyle öne çıkar. Ancak alt görevler, yapılandırılmış tartışmalar ve Avrupa'da barındırılan veriler istediğiniz anda getRIDA, fiyat ölçeğinizi değiştirmeden devreye girer.",
         intro: "Trello (Atlassian grubu) en bilinen kanban aracıdır: kartlar, listeler ve hepsi bu — gücü de bu. getRIDA ise bir adım fazlasına (alt görevler, kararlar, egemenlik) ihtiyaç duyan ama karmaşık bir pakete geçmek istemeyen ekipleri hedefler. İşte her birinin öne çıktığı yerler.",
         cells: {
-          prix: "10 panoya/10 ortağa kadar ücretsiz; sonrasında Standard 5 $, Premium 10 $ ve Enterprise 17,50 $, kullanıcı/ay (yıllık)",
+          prix: "10 panoya/10 iş birlikçiye kadar ücretsiz; sonrasında Standard 5 $, Premium 10 $ ve Enterprise 17,50 $, kullanıcı/ay (yıllık)",
           hebergement: "ABD; AB veri yerleşimi seçeneği yok",
           souverainete: "Dışa aktarma mümkün; veriler ABD'de barındırılır",
           sousTaches: "Düz kontrol listeleri, yerleşik iç içe alt görev yok",
@@ -284,7 +284,7 @@ const tr: Dictionary = {
       notion: {
         name: "Notion",
         heroSub: "Notion, ender rastlanan bir esnekliğe sahip bir çalışma alanıdır. Ancak proje yönetimi için her şeyi sıfırdan kurmanız gerekir. getRIDA ise açılır açılmaz işe yarar; verileriniz Avrupa'da ve arayüz 5 dilde.",
-        intro: "Notion, dokümantasyon ve özel veritabanları için parlar. Karşılığı: proje yönetimi orada elde uydurulur (alt görevler, görünümler, takip kendiniz kurulur). getRIDA ise görevler ve ekipler için kullanıma hazırdır. İşte dürüst karşılaştırma.",
+        intro: "Notion, dokümantasyon ve özel veritabanları için parlar. Karşılığı: proje yönetimi orada derme çatma kurulur (alt görevleri, görünümleri ve takibi kendiniz oluşturmanız gerekir). getRIDA ise görevler ve ekipler için kullanıma hazırdır. İşte dürüst karşılaştırma.",
         cells: {
           prix: "Ücretsiz (sınırsız üye); sonrasında Plus 9,50 € ve Business 19,50 €, üye/ay",
           hebergement: "Varsayılan olarak ABD; AB veri yerleşimi (Frankfurt) Enterprise ile sınırlı",
@@ -334,7 +334,7 @@ const tr: Dictionary = {
         intro: "ClickUp çok kapsamlı bir hepsi bir arada araçtır (görevler, dokümanlar, beyaz tahtalar, hedefler, sohbet). Bu zenginliğin bir bedeli var: öğrenmesi çoğu zaman zor bulunur. getRIDA, egemen sadeliği hedefler. İşte her birinin öne çıktığı yerler.",
         cells: {
           prix: "Ücretsiz (sınırsız üye); sonrasında Core 12 $, Business 25 $ ve Max 120 $, kullanıcı/ay (yıllık, USD), ayrıca teklif üzerine Enterprise",
-          hebergement: "AWS üzerinde barındırılır; AB veri yerleşimi (İrlanda) ek ücretsiz olarak Enterprise ile sınırlı",
+          hebergement: "AWS üzerinde barındırılır; AB veri yerleşimi (İrlanda) ek ücret olmadan yalnızca Enterprise ile sınırlı",
           souverainete: "Dışa aktarma mümkün; AB veri yerleşimi yalnızca Enterprise'ta",
           sousTaches: "Evet, 7 düzeye kadar",
           discussions: "Yorumlar ve yerleşik sohbet",
@@ -439,7 +439,7 @@ const tr: Dictionary = {
     decisions: "Kararlar",
     documents: "Documents",
     subscribers: "Aboneler",
-    activity: "Etkinlik"
+    activity: "Aktivite"
   },
   task: {
     title: "Başlık",
@@ -678,7 +678,7 @@ const tr: Dictionary = {
     currentMembersLive: "Etkin üyeler: {n}",
     capRequired: "Bu ücretli plan için bir bütçe üst sınırı belirtin.",
     seatsOverWarning: "Şu anda etkin {m} üyenizle, seçilen plan için en düşük üst sınırınız {min} olmalıdır. Lütfen üst sınırı artırın, planı düşürün veya etkin kullanıcıları kaldırın.",
-    seatsOverWarningFree: "FREE plan {seats} kullanıcıyla sınırlıdır, ancak {m} etkin üyeniz var. Ücretli bir plana geçin veya etkin kullanıcıları kaldırın.",
+    seatsOverWarningFree: "FREE planı {seats} kullanıcıyla sınırlıdır, ancak {m} etkin üyeniz var. Ücretli bir plana geçin veya etkin kullanıcıları kaldırın.",
     seatsOk: "Geçerli ayarlar — {m} etkin üye için {seats} koltuk izinli.",
     planErrorCapUnset: "{plan} planına geçmek için önce aşağıda {n} üyenizi karşılayan bir bütçe üst sınırı belirleyin.",
     planErrorSeatLimit: "{n} üyeniz, {plan} planındaki mevcut üst sınırı aşacaktır. Aşağıdaki üst sınırı artırın (veya üye sayısını azaltın).",
@@ -727,7 +727,7 @@ const tr: Dictionary = {
         body: "5 üyeye kadar, fatura olmadan. Bunun ötesinde ücretli bir plana geçin."
       },
       {
-        title: "Ekibinizi yönetin",
+        title: "Ekibinizde rotasyon yapın",
         body: "Bir üyeyi devre dışı bırakmak bir koltuğu hemen serbest bırakır: üst sınırınızı aşmadan başka birini ekleyebilirsiniz."
       },
       {
@@ -776,7 +776,7 @@ const tr: Dictionary = {
     due: "Son ödeme tarihi: {date}",
     pay: "Bu faturayı öde",
     payPageTitle: "Fatura ödemesi",
-    paySimulation: "Gösterim: ödeme simüle edilir. Hiçbir tutar tahsil edilmez — kartla ödeme daha sonra Stripe'a bağlanacaktır.",
+    paySimulation: "Demo: ödeme simüle edilir. Hiçbir tutar tahsil edilmez — kartla ödeme daha sonra Stripe'a bağlanacaktır.",
     payIntro: "Bu faturanın ödemesini onaylayın.",
     payConfirm: "{amount} öde",
     payCancel: "İptal",
@@ -864,7 +864,7 @@ const tr: Dictionary = {
     you: "siz"
   },
   activity: {
-    none: "Şu anda etkinlik yok.",
+    none: "Henüz aktivite yok.",
     created: "bu görevi oluşturdu",
     statusChanged: "durumu değiştirdi:",
     priorityChanged: "önceliği değiştirdi:",
@@ -915,7 +915,7 @@ const tr: Dictionary = {
     attach: "Başka bir görevin altına bağla",
     attachShort: "Bağla",
     attachToProjectShort: "Aşağı al",
-    attachNoSibling: "Kardeş görev yok",
+    attachNoSibling: "Aynı düzeyde uygun görev yok",
     attachPickSibling: "Altına bağla…",
     confirmTitle: "Hiyerarşide taşı",
     subtreeFollows: "Varsa alt görevler de taşınır.",
@@ -952,7 +952,7 @@ const tr: Dictionary = {
     blockersBody: "Aşağıdaki kişilerin '{source}' projesine erişimi var (sorumlu, üye veya oluşturan) ancak '{target}' projesine yok. Bu taşıma erişimlerini kaldırır. Önce onları '{target}' projesine ekleyin veya '{source}' projesinden çıkarın, ardından yeniden deneyin.",
     blockerReason: "'{target}' erişimi yok",
     exposureTitle: "Ana projenin ekibi bu projeyi keşfedecek",
-    exposureBody: "'{source}' projesini '{target}' altına yerleştirerek, aşağıdaki kişiler — '{target}' projesine erişimi olan ama henüz '{source}' projesine olmayan — artık tüm içeriğini görecek.",
+    exposureBody: "'{source}' projesini '{target}' altına yerleştirdiğinizde, '{target}' projesine erişimi olan ama henüz '{source}' projesine erişimi olmayan aşağıdaki kişiler artık tüm içeriğini görebilecek.",
     exposureEmpty: "Yeni hiç kimse erişim kazanmayacak: ana projenin ekibi bu projeye zaten erişebiliyor.",
     confirmButton: "Bu projeyi altına al",
     confirming: "Taşınıyor…",
@@ -1221,7 +1221,7 @@ const tr: Dictionary = {
       pricing: "Fiyatlar",
       faq: "FAQ"
     },
-    heroTitle: "İş birliğine dayalı proje yönetim aracınız",
+    heroTitle: "İş birliğine dayalı proje yönetimi aracınız",
     heroSubtitle: "Projeler, görevler, tartışmalar ve kararlar tek yerde — tüm ekip için, yüksek bedel ödemeden.",
     heroPrimary: "Ücretsiz başlayın",
     heroNoCard: "Kredi kartı gerekmez",
@@ -1296,7 +1296,7 @@ const tr: Dictionary = {
     label: "İzin verilen alan adları",
     placeholder: "acme.com, acme.com.tr",
     hint: "Alan adlarını virgülle ayırın. Yalnızca '@' işaretinden sonraki kısım dikkate alınır (alt alan adları kapsanmaz).",
-    nonCompliantTitle: "İlgilenmeyen mevcut üyeler",
+    nonCompliantTitle: "Etkilenmeyen mevcut üyeler",
     nonCompliantDesc: "Bu üyeler çalışma alanına zaten katıldı ve çıkarılmaz. Kural, yeni davetlere ve e-posta adresi değişikliklerine uygulanır.",
     save: "Kaydet",
     saved: "Kısıtlama kaydedildi."
@@ -1337,7 +1337,7 @@ const tr: Dictionary = {
     emailNowUsed: "Bu e-posta adresi artık başka bir hesap tarafından kullanılıyor.",
     titleRequired: "Başlık gerekli.",
     cannotMoveProject: "Bir proje hiyerarşide taşınamaz.",
-    moveNoop: "Görev zaten burada bağlı.",
+    moveNoop: "Görev zaten bu konuma bağlı.",
     moveInvalid: "Taşıma yapılamıyor.",
     moveCrossProject: "Taşıma yapılamıyor: görev projenin dışına çıkacak.",
     moveIntoDescendant: "Bir görev, kendi alt görevlerinden birinin altına bağlanamaz.",

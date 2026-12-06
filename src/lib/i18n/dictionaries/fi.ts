@@ -131,7 +131,7 @@ const fi: Dictionary = {
       tableTitle: "getRIDA vs tärkeimmät työkalut",
       advLegend: "Meripihkanvärinen merkki: kilpailija on tässä kriteerissä parempi.",
       selector: {
-        label: "Vertaa getRIDAa kanssa",
+        label: "Vertaa getRIDAa työkaluun",
         slot2: "2. työkalu",
         slot3: "3. työkalu"
       },
@@ -214,7 +214,7 @@ const fi: Dictionary = {
         pickRivalTitle: "Valitse monday.com",
         pickRival: [
           "Haluat hyvin visuaalisen ja erittäin muokattavan alustan.",
-          "Tuet useita toimintoja (projektit, CRM, markkinointi) samassa paikassa.",
+          "Haluat työkalut useille toiminnoille (projektit, CRM, markkinointi) samaan paikkaan.",
           "Aikajanat, kojelaudat ja edistyneet työkuormanäkymät ovat tärkeitä.",
           "Luotat laajaan sovellusten ja integraatioiden marketplaceen."
         ],
@@ -318,7 +318,7 @@ const fi: Dictionary = {
             a: "Kun sen rakentaa itse, kyllä. getRIDA tarjoaa käyttövalmiin tehtävienhallinnan ilman tietokantojen ja relaatioiden rakentamista."
           },
           {
-            q: "Notionin ilmainen paketti on anteliaan, eikö?",
+            q: "Notionin ilmainen paketti on antelias, eikö?",
             a: "Kyllä, rajattomalla jäsenmäärällä. Mutta todelliseen tiimiseurantaan automaatiot ja EU-sijainti vaativat pian maksullisen paketin tai Enterprisen."
           },
           {
@@ -716,7 +716,7 @@ const fi: Dictionary = {
       },
       {
         title: "5 ensimmäistä ovat ilmaisia",
-        body: "5 käyttäjän omavastuuosuus koskee kaikkia paketteja: maksat vain viidennen käyttäjän jälkeisistä käyttäjistä. Enintään 5 hengen tiimi ei maksa mitään."
+        body: "5 käyttäjän ilmaiskiintiö koskee kaikkia paketteja: maksat vain viidennen käyttäjän jälkeisistä käyttäjistä. Enintään 5 hengen tiimi ei maksa mitään."
       },
       {
         title: "Hinnat",
@@ -731,7 +731,7 @@ const fi: Dictionary = {
         body: "Jäsenen poistaminen käytöstä vapauttaa paikan heti: voit lisätä toisen ylittämättä kattoasi."
       },
       {
-        title: "Aina tiedossa ennen maksua",
+        title: "Saat aina ennakkotiedon ennen maksua",
         body: "Jokaisen lisäyksen yhteydessä näytämme vaikutuksen laskuun ja jäljellä olevaan budjettiin. Yhteenvedon voi tarkistaa milloin tahansa, ja sähköposti muistuttaa muutama päivä ennen eräpäivää."
       },
       {
@@ -1127,7 +1127,7 @@ const fi: Dictionary = {
   },
   email: {
     changeSubject: "Vahvista uusi getRIDA-sähköpostiosoitteesi",
-    changeBody: "Hei {name},\n\nGetRIDA-tilillesi on tehty pyyntö vaihtaa sähköpostiosoite osoitteeseen ”{newEmail}”. Vahvista pyyntö napsauttamalla alla olevaa linkkiä:\n\n{url}\n\nLinkki vanhenee {expires}.\n\nJos et tehnyt tätä pyyntöä, voit jättää tämän viestin huomiotta: nykyinen osoitteesi pysyy ennallaan.\n\n— getRIDA-tiimi",
+    changeBody: "Hei {name},\n\ngetRIDA-tilillesi on tehty pyyntö vaihtaa sähköpostiosoite osoitteeseen ”{newEmail}”. Vahvista pyyntö napsauttamalla alla olevaa linkkiä:\n\n{url}\n\nLinkki vanhenee {expires}.\n\nJos et tehnyt tätä pyyntöä, voit jättää tämän viestin huomiotta: nykyinen osoitteesi pysyy ennallaan.\n\n— getRIDA-tiimi",
     inviteSubject: "{inviter} kutsuu sinut liittymään työtilaan ”{workspace}” getRIDAssa",
     inviteBody: "Hei,\n\n{inviter} kutsuu sinut yhteistyöhön getRIDAn työtilaan ”{workspace}”. Luo tilisi ja liity napsauttamalla alla olevaa linkkiä:\n\n{url}\n\nLinkki vanhenee {expires}.\n\nJos viesti ei koske sinua, voit jättää sen huomiotta.\n\n— getRIDA-tiimi",
     inviteAcceptedSubject: "{member} liittyi työtilaan ”{workspace}” getRIDAssa",
@@ -1135,7 +1135,7 @@ const fi: Dictionary = {
     addedSubject: "{inviter} lisäsi sinut työtilaan ”{workspace}” getRIDAssa",
     addedBody: "Hei,\n\n{inviter} lisäsi sinut getRIDAn työtilaan ”{workspace}”. Sinulla on pääsy siihen heti:\n\n{url}\n\nJos viesti ei koske sinua, voit jättää sen huomiotta.\n\n— getRIDA-tiimi",
     resetSubject: "getRIDA-salasanasi palautus",
-    resetBody: "Hei {name},\n\nGetRIDA-tilillesi on tehty salasanan palautuspyyntö. Valitse uusi salasana napsauttamalla alla olevaa linkkiä:\n\n{url}\n\nLinkki vanhenee {expires}.\n\nJos et tehnyt tätä pyyntöä, voit jättää tämän viestin huomiotta: nykyinen salasanasi pysyy ennallaan.\n\n— getRIDA-tiimi",
+    resetBody: "Hei {name},\n\ngetRIDA-tilillesi on tehty salasanan palautuspyyntö. Valitse uusi salasana napsauttamalla alla olevaa linkkiä:\n\n{url}\n\nLinkki vanhenee {expires}.\n\nJos et tehnyt tätä pyyntöä, voit jättää tämän viestin huomiotta: nykyinen salasanasi pysyy ennallaan.\n\n— getRIDA-tiimi",
     notifyMentionSubject: "{actor} mainitsi sinut tehtävässä ”{task}”",
     notifyMentionBody: "Hei {name},\n\n{actor} mainitsi sinut tehtävän ”{task}” ({workspace}) keskustelussa getRIDAssa.",
     notifyAssignedSubject: "Sinulle on osoitettu tehtävä: ”{task}”",
@@ -1154,7 +1154,7 @@ const fi: Dictionary = {
     digestFooter: "—\nSaat tämän yhteenvedon, koska seuraat näitä tehtäviä.\nHallitse ilmoitusasetuksiasi: {manage}\n\n— getRIDA-tiimi"
   },
   notifications: {
-    intro: "Valitse, miten getRIDA ilmoittaa sinulle sähköpostitse. Sovelluksessa lukeminen peruuttaa odottavat sähköpostit: aktiivinen jäsen saa niitä lähes ei lainkaan.",
+    intro: "Valitse, miten getRIDA ilmoittaa sinulle sähköpostitse. Sovelluksessa lukeminen peruuttaa odottavat sähköpostit: aktiivinen jäsen ei saa niitä juuri lainkaan.",
     emailEnabled: "Vastaanota ilmoituksia sähköpostitse",
     channelInstant: "Heti",
     channelDigest: "Yhteenveto",
@@ -1173,7 +1173,7 @@ const fi: Dictionary = {
         hint: "Tehtävän osoittaminen sinulle tai lisääminen seuraajaksi."
       },
       discussions: {
-        label: "Seuratun tehtävän keskustelut",
+        label: "Seuraamieni tehtävien keskustelut",
         hint: "Uudet viestit, maininnat pois lukien."
       },
       taskChanges: {
@@ -1283,7 +1283,7 @@ const fi: Dictionary = {
     finalSubtitle: "Aloita ilmaiseksi, ei luottokorttia.",
     finalCta: "Aloita ilmaiseksi",
     footerTagline: "Projektinhallintaa tallennustilan hintaan.",
-    footerLegal: "Oikeudellinen huomautus",
+    footerLegal: "Oikeudelliset tiedot",
     footerTerms: "Käyttöehdot",
     footerPrivacy: "Tietosuoja",
     footerCompare: "Vertailut",
@@ -1295,7 +1295,7 @@ const fi: Dictionary = {
     desc: "Rajaa pääsy tähän työtilaan henkilöihin, joiden sähköpostiosoite kuuluu tiettyihin domaineihin (esimerkiksi saman yrityksen työntekijät). Jätä tyhjäksi, jos et halua rajoituksia.",
     label: "Sallitut domainit",
     placeholder: "acme.com, acme.fi",
-    hint: "Erota domainit pilkulla. Vain @-merkin jälkeinen osa huomioidaan (aliverkkotunnuksia ei kateta).",
+    hint: "Erota domainit pilkulla. Vain @-merkin jälkeinen osa otetaan huomioon (alidomainit eivät kuulu mukaan).",
     nonCompliantTitle: "Nykyiset jäsenet, joita sääntö ei koske",
     nonCompliantDesc: "Nämä jäsenet ovat jo liittyneet työtilaan, eikä heitä poisteta. Sääntöä sovelletaan uusiin kutsuihin ja sähköpostiosoitteen vaihtoihin.",
     save: "Tallenna",
