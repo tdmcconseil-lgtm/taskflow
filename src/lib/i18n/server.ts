@@ -11,6 +11,16 @@ const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
   es: () => import("./dictionaries/es").then((m) => m.default),
   de: () => import("./dictionaries/de").then((m) => m.default),
   it: () => import("./dictionaries/it").then((m) => m.default),
+  pt: () => import("./dictionaries/pt").then((m) => m.default),
+  nl: () => import("./dictionaries/nl").then((m) => m.default),
+  pl: () => import("./dictionaries/pl").then((m) => m.default),
+  tr: () => import("./dictionaries/tr").then((m) => m.default),
+  sv: () => import("./dictionaries/sv").then((m) => m.default),
+  da: () => import("./dictionaries/da").then((m) => m.default),
+  fi: () => import("./dictionaries/fi").then((m) => m.default),
+  cs: () => import("./dictionaries/cs").then((m) => m.default),
+  zh: () => import("./dictionaries/zh").then((m) => m.default),
+  ja: () => import("./dictionaries/ja").then((m) => m.default),
 };
 
 function isLocale(value: string | undefined | null): value is Locale {

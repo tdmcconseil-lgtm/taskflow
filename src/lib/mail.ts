@@ -13,7 +13,11 @@ import nodemailer, { type Transporter } from "nodemailer";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
 import type { Locale } from "@/lib/i18n/config";
 
-const INTL_LOCALE: Record<Locale, string> = { fr: "fr-FR", en: "en-US", es: "es-ES", de: "de-DE", it: "it-IT" };
+const INTL_LOCALE: Record<Locale, string> = {
+  fr: "fr-FR", en: "en-US", es: "es-ES", de: "de-DE", it: "it-IT",
+  pt: "pt-PT", nl: "nl-NL", pl: "pl-PL", tr: "tr-TR", sv: "sv-SE",
+  da: "da-DK", fi: "fi-FI", cs: "cs-CZ", zh: "zh-CN", ja: "ja-JP",
+};
 
 type Mail = {
   to: string;
