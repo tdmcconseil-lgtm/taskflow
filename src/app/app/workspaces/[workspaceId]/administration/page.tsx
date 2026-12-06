@@ -48,9 +48,12 @@ export default async function WorkspaceAdminPage({
   const addedTo = typeof sp.added === "string" ? sp.added : null;
   // Confirmation affichée après l'archivage (on reste dans l'espace).
   const justArchived = sp.archived === "1";
-  // Changement de formule bloqué faute de plafond couvrant les membres actuels.
+  // Changement de formule bloqué : plafond non couvrant, trop de membres, ou
+  // activation FREE → payant refusée faute de carte enregistrée (noCard).
   const planError =
-    sp.planError === "budgetCapUnset" || sp.planError === "seatLimitReached"
+    sp.planError === "budgetCapUnset" ||
+    sp.planError === "seatLimitReached" ||
+    sp.planError === "noCard"
       ? sp.planError
       : null;
   const triedPlan =
@@ -58,6 +61,9 @@ export default async function WorkspaceAdminPage({
   // Montant saisi lors d'un changement de formule refusé, pour rouvrir le
   // formulaire sur cette valeur (l'alerte porte alors sur ce qui a été tenté).
   const triedBudgetEuros = typeof sp.triedBudget === "string" ? sp.triedBudget : null;
+  // Retour du Checkout d'enregistrement de carte (Option A) : avec une offre visée,
+  // on rouvre le formulaire d'activation pré-rempli (carte au vert si enregistrée).
+  const cardReturn = (sp.card === "ok" || sp.card === "cancel") && triedPlan != null;
 
   const membership = await getMembership(user.id, workspaceId);
   if (!membership) notFound();
@@ -119,6 +125,11 @@ export default async function WorkspaceAdminPage({
   // Sièges FACTURÉS du mois en cours : franchise FREE_SEATS retranchée des
   // utilisateurs actifs. C'est ce nombre qui porte le coût estimé.
   const billableUsers = billableSeats(activeUsers);
+
+  // Partagé entre le volet Formule (activation gatée) et le volet Facturation :
+  // Stripe actif (exigence de carte) et présence d'une carte enregistrée.
+  const stripeEnabled = isStripeConfigured();
+  const cardOnFile = workspace.stripeDefaultPaymentMethodId !== null;
 
   // Factures présentées dans l'onglet Facturation : le mois en cours (montant
   // estimé, recalculé) en tête s'il y en a un, puis les factures mensuelles
@@ -437,6 +448,9 @@ export default async function WorkspaceAdminPage({
             planError={planError}
             triedPlan={triedPlan}
             triedBudgetEuros={triedBudgetEuros}
+            stripeEnabled={stripeEnabled}
+            cardOnFile={cardOnFile}
+            cardReturn={cardReturn}
             t={t}
           />
         }
@@ -469,8 +483,8 @@ export default async function WorkspaceAdminPage({
               workspaceId={workspace.id}
               invoices={invoices}
               locale={locale}
-              stripeEnabled={isStripeConfigured()}
-              cardOnFile={workspace.stripeDefaultPaymentMethodId !== null}
+              stripeEnabled={stripeEnabled}
+              cardOnFile={cardOnFile}
             />
           </div>
         }

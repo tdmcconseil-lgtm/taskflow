@@ -627,6 +627,11 @@ const fr = {
       "Vous approchez de la limite de votre formule pour : {items}. Pensez à faire évoluer l'abonnement.",
     pendingPlanNotice:
       "Changement vers {plan} enregistré : il sera pris en compte au prochain traitement de nuit.",
+    activatePlan: "Activer l'offre",
+    activateImmediateNote:
+      "L'offre prend effet immédiatement, dès que le plafond est défini et la carte enregistrée.",
+    planErrorNoCard:
+      "Pour activer {plan}, enregistrez d'abord une carte de paiement ci-dessous.",
   },
   billingInfo: {
     title: "Comment fonctionne la facturation",
@@ -686,6 +691,9 @@ const fr = {
     paymentUpdate: "Changer de carte",
     paymentHint:
       "Vous êtes redirigé vers la page sécurisée de Stripe ; aucune donnée de carte ne transite par getRIDA.",
+    paymentRemove: "Retirer la carte",
+    paymentRemoveWarning:
+      "Si vous retirez la carte, l'espace risque d'être bloqué en cas de facture impayée (une facture non réglée suspend l'espace).",
   },
   billing: {
     planChangePending: "Votre changement d'offre sera pris en compte cette nuit.",

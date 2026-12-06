@@ -608,6 +608,11 @@ const en: Dictionary = {
       "You are nearing your plan limit for: {items}. Consider upgrading your subscription.",
     pendingPlanNotice:
       "Change to {plan} saved: it will take effect at the next nightly run.",
+    activatePlan: "Activate the plan",
+    activateImmediateNote:
+      "The plan takes effect immediately, as soon as the cap is set and a card is saved.",
+    planErrorNoCard:
+      "To activate {plan}, first save a payment card below.",
   },
   billingInfo: {
     title: "How billing works",
@@ -666,6 +671,9 @@ const en: Dictionary = {
     paymentUpdate: "Change card",
     paymentHint:
       "You'll be redirected to Stripe's secure page; no card details pass through getRIDA.",
+    paymentRemove: "Remove card",
+    paymentRemoveWarning:
+      "If you remove the card, the workspace may be blocked if an invoice goes unpaid (an unpaid invoice suspends the workspace).",
   },
   billing: {
     planChangePending: "Your plan change will take effect tonight.",

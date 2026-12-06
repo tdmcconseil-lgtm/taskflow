@@ -8,6 +8,7 @@ import { requireUser } from "@/lib/auth/dal";
 import { ensureAdmin } from "@/lib/auth/guards";
 import { seatCheck, isPaidPlan } from "@/lib/billing/budget";
 import { currentBillingDay } from "@/lib/billing/cycle";
+import { isStripeConfigured } from "@/lib/billing/stripe";
 import { type WorkspacePlan } from "@/lib/plans";
 import { getDictionary, zodError } from "@/lib/i18n/server";
 import { normalizeDomains, isEmailDomainAllowed } from "@/lib/email-domains";
@@ -172,7 +173,10 @@ export async function setPlanAndBudget(formData: FormData): Promise<void> {
   const budgetCapCents = capFor(plan, budgetEuros);
   const [activeMembers, workspace] = await Promise.all([
     prisma.membership.count({ where: { workspaceId, deactivatedAt: null } }),
-    prisma.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true } }),
+    prisma.workspace.findUnique({
+      where: { id: workspaceId },
+      select: { plan: true, stripeDefaultPaymentMethodId: true },
+    }),
   ]);
 
   const currentPlan = workspace?.plan ?? "FREE";
@@ -199,10 +203,46 @@ export async function setPlanAndBudget(formData: FormData): Promise<void> {
     redirect(base);
   }
 
-  // Changement d'offre : mis en attente, effectif au prochain traitement de nuit.
-  // On estampille lastBilledOn au jour courant pour garantir que le changement
-  // n'est JAMAIS appliqué le jour même (le traitement de nuit ignore un espace
-  // déjà estampillé aujourd'hui) — d'où « pris en compte cette nuit ».
+  // Activation FREE → payant : GATÉE (carte + plafond) et IMMÉDIATE (décisions
+  // figées). Le plafond est déjà exigé par seatCheck (budgetCapUnset) plus haut.
+  // Côté carte : si Stripe est configuré, une carte enregistrée est obligatoire
+  // (garde serveur, défense en profondeur vs grisage UI) ; en local/dev sans
+  // Stripe (!isStripeConfigured), l'activation se fait SANS carte. Cette gate ne
+  // vise QUE les activations FREE → payant : les espaces déjà payants (PRO↔BUSINESS
+  // ou ajustement de plafond) ne sont pas concernés et restent gérés en dessous /
+  // dans la branche « même offre ».
+  if (currentPlan === "FREE" && isPaidPlan(plan)) {
+    if (isStripeConfigured() && !workspace?.stripeDefaultPaymentMethodId) {
+      redirect(`${base}?planError=noCard&tried=${plan}${triedBudget}`);
+    }
+    // Effet IMMÉDIAT : on applique l'offre + le plafond tout de suite (au lieu de
+    // poser pending*). Le segment payant démarre AUJOURD'HUI (billingCycleStart =
+    // jour courant) : le mois en cours est facturé au prorata base 30 du jour
+    // d'activation à la fin du mois — même point de départ que ce qu'aurait posé le
+    // traitement de nuit. On estampille lastBilledOn = aujourd'hui pour que le run
+    // de nuit N'INTERVIENNE PAS ce soir sur cet espace (il ne re-facture donc pas le
+    // segment déjà ouvert) ; il reprendra au passage de mois.
+    const today = currentBillingDay();
+    await prisma.workspace.update({
+      where: { id: workspaceId },
+      data: {
+        plan,
+        budgetCapCents,
+        billingCycleStart: today,
+        lastBilledOn: today,
+        pendingPlan: null,
+        pendingBudgetCapCents: null,
+      },
+    });
+    revalidatePath(base);
+    redirect(base);
+  }
+
+  // Autre changement d'offre (payant↔payant, ou passage en FREE) : mis en attente,
+  // effectif au prochain traitement de nuit. On estampille lastBilledOn au jour
+  // courant pour garantir que le changement n'est JAMAIS appliqué le jour même (le
+  // traitement de nuit ignore un espace déjà estampillé aujourd'hui) — d'où « pris
+  // en compte cette nuit ».
   await prisma.workspace.update({
     where: { id: workspaceId },
     data: {
