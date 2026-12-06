@@ -698,7 +698,10 @@ const cs: Dictionary = {
     pendingInvites: "Čekající pozvánky",
     unlimited: "neomezeně",
     nearLimit: "Blížíte se limitu svého tarifu u položek: {items}. Zvažte změnu předplatného.",
-    pendingPlanNotice: "Změna na {plan} byla zaznamenána: projeví se při příštím nočním zpracování."
+    pendingPlanNotice: "Změna na {plan} byla zaznamenána: projeví se při příštím nočním zpracování.",
+    activatePlan: "Aktivovat tarif",
+    activateImmediateNote: "Tarif se aktivuje okamžitě, jakmile nastavíte limit a uložíte kartu.",
+    planErrorNoCard: "Chcete-li aktivovat {plan}, nejprve níže uložte platební kartu."
   },
   billingInfo: {
     title: "Jak funguje fakturace",
@@ -750,7 +753,9 @@ const cs: Dictionary = {
     paymentCardOnFile: "Karta je uložena; měsíční faktury se z ní automaticky strhávají.",
     paymentAdd: "Uložit kartu",
     paymentUpdate: "Změnit kartu",
-    paymentHint: "Budete přesměrováni na zabezpečenou stránku Stripe; přes getRIDA neprocházejí žádné údaje o kartě."
+    paymentHint: "Budete přesměrováni na zabezpečenou stránku Stripe; přes getRIDA neprocházejí žádné údaje o kartě.",
+    paymentRemove: "Odebrat kartu",
+    paymentRemoveWarning: "Pokud kartu odeberete, prostor může být zablokován v případě neuhrazené faktury (neuhrazená faktura pozastaví prostor)."
   },
   billing: {
     planChangePending: "Změna vašeho tarifu se projeví dnes v noci."

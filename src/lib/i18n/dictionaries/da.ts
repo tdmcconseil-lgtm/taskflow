@@ -698,7 +698,10 @@ const da: Dictionary = {
     pendingInvites: "Afventende invitationer",
     unlimited: "ubegrænset",
     nearLimit: "Du nærmer dig grænsen for dit abonnement for: {items}. Overvej at opgradere dit abonnement.",
-    pendingPlanNotice: "Skift til {plan} er registreret: det tages i betragtning ved næste natlige behandling."
+    pendingPlanNotice: "Skift til {plan} er registreret: det tages i betragtning ved næste natlige behandling.",
+    activatePlan: "Aktivér abonnementet",
+    activateImmediateNote: "Abonnementet træder i kraft med det samme, så snart loftet er fastsat og et kort er registreret.",
+    planErrorNoCard: "Registrer først et betalingskort nedenfor for at aktivere {plan}."
   },
   billingInfo: {
     title: "Sådan fungerer faktureringen",
@@ -750,7 +753,9 @@ const da: Dictionary = {
     paymentCardOnFile: "Et kort er registreret; de månedlige fakturaer trækkes automatisk på det.",
     paymentAdd: "Registrer et kort",
     paymentUpdate: "Skift kort",
-    paymentHint: "Du omdirigeres til Stripes sikre side; ingen kortdata passerer gennem getRIDA."
+    paymentHint: "Du omdirigeres til Stripes sikre side; ingen kortdata passerer gennem getRIDA.",
+    paymentRemove: "Fjern kort",
+    paymentRemoveWarning: "Hvis du fjerner kortet, kan området blive blokeret ved en ubetalt faktura (en ubetalt faktura suspenderer området)."
   },
   billing: {
     planChangePending: "Dit skift af abonnement tages i betragtning i nat."

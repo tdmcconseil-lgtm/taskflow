@@ -698,7 +698,10 @@ const pl: Dictionary = {
     pendingInvites: "Oczekujące zaproszenia",
     unlimited: "bez limitu",
     nearLimit: "Zbliżasz się do limitu swojego planu w zakresie: {items}. Warto rozważyć zmianę subskrypcji.",
-    pendingPlanNotice: "Zapisano zmianę na {plan}: zostanie uwzględniona podczas najbliższego przetwarzania nocnego."
+    pendingPlanNotice: "Zapisano zmianę na {plan}: zostanie uwzględniona podczas najbliższego przetwarzania nocnego.",
+    activatePlan: "Aktywuj plan",
+    activateImmediateNote: "Plan zaczyna obowiązywać natychmiast, gdy tylko ustawisz limit i zapiszesz kartę.",
+    planErrorNoCard: "Aby aktywować {plan}, najpierw zapisz poniżej kartę płatniczą."
   },
   billingInfo: {
     title: "Jak działają rozliczenia",
@@ -750,7 +753,9 @@ const pl: Dictionary = {
     paymentCardOnFile: "Karta jest zapisana; miesięczne faktury są z niej pobierane automatycznie.",
     paymentAdd: "Zapisz kartę",
     paymentUpdate: "Zmień kartę",
-    paymentHint: "Zostaniesz przekierowany na bezpieczną stronę Stripe; żadne dane karty nie przechodzą przez getRIDA."
+    paymentHint: "Zostaniesz przekierowany na bezpieczną stronę Stripe; żadne dane karty nie przechodzą przez getRIDA.",
+    paymentRemove: "Usuń kartę",
+    paymentRemoveWarning: "Jeśli usuniesz kartę, przestrzeń może zostać zablokowana w razie nieopłaconej faktury (nieopłacona faktura zawiesza przestrzeń)."
   },
   billing: {
     planChangePending: "Zmiana planu zostanie uwzględniona tej nocy."

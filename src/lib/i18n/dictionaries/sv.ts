@@ -698,7 +698,10 @@ const sv: Dictionary = {
     pendingInvites: "Väntande inbjudningar",
     unlimited: "obegränsat",
     nearLimit: "Du närmar dig gränsen för din plan för: {items}. Överväg att uppgradera ditt abonnemang.",
-    pendingPlanNotice: "Ändringen till {plan} har registrerats: den träder i kraft vid nästa nattliga körning."
+    pendingPlanNotice: "Ändringen till {plan} har registrerats: den träder i kraft vid nästa nattliga körning.",
+    activatePlan: "Aktivera planen",
+    activateImmediateNote: "Planen träder i kraft direkt, så snart taket är angivet och ett kort är registrerat.",
+    planErrorNoCard: "Registrera först ett betalkort nedan för att aktivera {plan}."
   },
   billingInfo: {
     title: "Så fungerar faktureringen",
@@ -750,7 +753,9 @@ const sv: Dictionary = {
     paymentCardOnFile: "Ett kort är registrerat; månadsfakturorna debiteras automatiskt på det.",
     paymentAdd: "Registrera ett kort",
     paymentUpdate: "Byt kort",
-    paymentHint: "Du skickas till Stripes säkra sida; inga kortuppgifter passerar genom getRIDA."
+    paymentHint: "Du skickas till Stripes säkra sida; inga kortuppgifter passerar genom getRIDA.",
+    paymentRemove: "Ta bort kort",
+    paymentRemoveWarning: "Om du tar bort kortet kan utrymmet blockeras vid en obetald faktura (en obetald faktura pausar utrymmet)."
   },
   billing: {
     planChangePending: "Din abonnemangsändring registreras i natt."

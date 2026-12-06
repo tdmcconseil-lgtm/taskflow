@@ -1423,3 +1423,8 @@ Manage your notification preferences: {manage}
 "discovery.hints.idees.body","Proposez et votez des idées d'amélioration, séparées des tâches du quotidien.","Suggest and vote on improvement ideas, kept separate from everyday tasks.","提出并投票改进想法，与日常任务分开。","",""
 "discovery.hints.facturation.title","Formule & facturation","Plan & billing","套餐与计费","",""
 "discovery.hints.facturation.body","Suivez votre offre, les utilisateurs facturés et vos factures.","Track your plan, billed users and your invoices.","跟踪你的套餐、已计费用户和你的发票。","",""
+"usage.activatePlan","Activer l'offre","Activate the plan","启用套餐","",""
+"usage.activateImmediateNote","L'offre prend effet immédiatement, dès que le plafond est défini et la carte enregistrée.","The plan takes effect immediately, as soon as the cap is set and a card is saved.","设定预算上限并绑定银行卡后，套餐立即生效。","",""
+"usage.planErrorNoCard","Pour activer {plan}, enregistrez d'abord une carte de paiement ci-dessous.","To activate {plan}, first save a payment card below.","如需启用 {plan}，请先在下方绑定一张银行卡。","","{plan}"
+"billingInfo.paymentRemove","Retirer la carte","Remove card","解绑银行卡","",""
+"billingInfo.paymentRemoveWarning","Si vous retirez la carte, l'espace risque d'être bloqué en cas de facture impayée (une facture non réglée suspend l'espace).","If you remove the card, the workspace may be blocked if an invoice goes unpaid (an unpaid invoice suspends the workspace).","如果解绑银行卡，工作区在账单逾期未付时可能被冻结（未付账单会暂停工作区）。","",""

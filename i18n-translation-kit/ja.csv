@@ -1423,3 +1423,8 @@ Manage your notification preferences: {manage}
 "discovery.hints.idees.body","Proposez et votez des idées d'amélioration, séparées des tâches du quotidien.","Suggest and vote on improvement ideas, kept separate from everyday tasks.","日々のタスクとは別に、改善のアイデアを提案・投票できます。","",""
 "discovery.hints.facturation.title","Formule & facturation","Plan & billing","プランと請求","",""
 "discovery.hints.facturation.body","Suivez votre offre, les utilisateurs facturés et vos factures.","Track your plan, billed users and your invoices.","プラン、課金対象ユーザー、請求書を確認できます。","",""
+"usage.activatePlan","Activer l'offre","Activate the plan","プランを有効化","",""
+"usage.activateImmediateNote","L'offre prend effet immédiatement, dès que le plafond est défini et la carte enregistrée.","The plan takes effect immediately, as soon as the cap is set and a card is saved.","予算上限を設定しカードを登録すると、プランはただちに有効になります。","",""
+"usage.planErrorNoCard","Pour activer {plan}, enregistrez d'abord une carte de paiement ci-dessous.","To activate {plan}, first save a payment card below.","{plan} を有効化するには、まず下記で支払い用カードを登録してください。","","{plan}"
+"billingInfo.paymentRemove","Retirer la carte","Remove card","カードを削除","",""
+"billingInfo.paymentRemoveWarning","Si vous retirez la carte, l'espace risque d'être bloqué en cas de facture impayée (une facture non réglée suspend l'espace).","If you remove the card, the workspace may be blocked if an invoice goes unpaid (an unpaid invoice suspends the workspace).","カードを削除すると、請求が未払いの場合にワークスペースがブロックされることがあります（未払いの請求書はワークスペースを一時停止します）。","",""

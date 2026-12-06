@@ -698,7 +698,10 @@ const nl: Dictionary = {
     pendingInvites: "Openstaande uitnodigingen",
     unlimited: "onbeperkt",
     nearLimit: "U nadert de limiet van uw abonnement voor: {items}. Overweeg een upgrade van uw abonnement.",
-    pendingPlanNotice: "Wijziging naar {plan} geregistreerd: deze wordt bij de volgende nachtelijke verwerking doorgevoerd."
+    pendingPlanNotice: "Wijziging naar {plan} geregistreerd: deze wordt bij de volgende nachtelijke verwerking doorgevoerd.",
+    activatePlan: "Abonnement activeren",
+    activateImmediateNote: "Het abonnement gaat meteen in, zodra het plafond is ingesteld en de kaart is geregistreerd.",
+    planErrorNoCard: "Registreer eerst hieronder een betaalkaart om {plan} te activeren."
   },
   billingInfo: {
     title: "Hoe de facturering werkt",
@@ -750,7 +753,9 @@ const nl: Dictionary = {
     paymentCardOnFile: "Er is een kaart geregistreerd; de maandelijkse facturen worden hier automatisch van afgeschreven.",
     paymentAdd: "Een kaart registreren",
     paymentUpdate: "Kaart wijzigen",
-    paymentHint: "U wordt doorgestuurd naar de beveiligde pagina van Stripe; er gaan geen kaartgegevens via getRIDA."
+    paymentHint: "U wordt doorgestuurd naar de beveiligde pagina van Stripe; er gaan geen kaartgegevens via getRIDA.",
+    paymentRemove: "Kaart verwijderen",
+    paymentRemoveWarning: "Als u de kaart verwijdert, kan de omgeving worden geblokkeerd bij een onbetaalde factuur (een onbetaalde factuur schort de omgeving op)."
   },
   billing: {
     planChangePending: "Uw abonnementswijziging wordt vannacht doorgevoerd."

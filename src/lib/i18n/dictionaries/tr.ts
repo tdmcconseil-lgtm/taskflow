@@ -698,7 +698,10 @@ const tr: Dictionary = {
     pendingInvites: "Bekleyen davetler",
     unlimited: "sınırsız",
     nearLimit: "Planınızın şu sınırlarına yaklaşıyorsunuz: {items}. Aboneliğinizi yükseltmeyi düşünün.",
-    pendingPlanNotice: "{plan} planına geçiş kaydedildi: bir sonraki gece işleminde uygulanacak."
+    pendingPlanNotice: "{plan} planına geçiş kaydedildi: bir sonraki gece işleminde uygulanacak.",
+    activatePlan: "Planı etkinleştir",
+    activateImmediateNote: "Plan, üst sınır belirlenip kart kaydedilir kaydedilmez hemen yürürlüğe girer.",
+    planErrorNoCard: "{plan} planını etkinleştirmek için önce aşağıya bir ödeme kartı kaydedin."
   },
   billingInfo: {
     title: "Faturalandırma nasıl işler",
@@ -750,7 +753,9 @@ const tr: Dictionary = {
     paymentCardOnFile: "Bir kart kayıtlı; aylık faturalar otomatik olarak buradan tahsil edilir.",
     paymentAdd: "Kart kaydet",
     paymentUpdate: "Kartı değiştir",
-    paymentHint: "Stripe'ın güvenli sayfasına yönlendirilirsiniz; getRIDA üzerinden hiçbir kart verisi geçmez."
+    paymentHint: "Stripe'ın güvenli sayfasına yönlendirilirsiniz; getRIDA üzerinden hiçbir kart verisi geçmez.",
+    paymentRemove: "Kartı kaldır",
+    paymentRemoveWarning: "Kartı kaldırırsanız, ödenmemiş fatura durumunda çalışma alanı engellenebilir (ödenmemiş bir fatura çalışma alanını askıya alır)."
   },
   billing: {
     planChangePending: "Plan değişikliğiniz bu gece uygulanacak."

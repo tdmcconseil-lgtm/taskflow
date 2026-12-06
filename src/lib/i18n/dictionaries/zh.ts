@@ -698,7 +698,10 @@ const zh: Dictionary = {
     pendingInvites: "待处理的邀请",
     unlimited: "不限",
     nearLimit: "你的套餐在以下方面即将达到限额：{items}。请考虑升级订阅。",
-    pendingPlanNotice: "切换到 {plan} 已保存：将在下次夜间处理时生效。"
+    pendingPlanNotice: "切换到 {plan} 已保存：将在下次夜间处理时生效。",
+    activatePlan: "启用套餐",
+    activateImmediateNote: "设定预算上限并绑定银行卡后，套餐立即生效。",
+    planErrorNoCard: "如需启用 {plan}，请先在下方绑定一张银行卡。"
   },
   billingInfo: {
     title: "计费如何运作",
@@ -750,7 +753,9 @@ const zh: Dictionary = {
     paymentCardOnFile: "已绑定银行卡；每月发票将自动扣款。",
     paymentAdd: "绑定银行卡",
     paymentUpdate: "更换银行卡",
-    paymentHint: "你将被跳转至 Stripe 的安全页面；任何银行卡信息都不会经过 getRIDA。"
+    paymentHint: "你将被跳转至 Stripe 的安全页面；任何银行卡信息都不会经过 getRIDA。",
+    paymentRemove: "解绑银行卡",
+    paymentRemoveWarning: "如果解绑银行卡，工作区在账单逾期未付时可能被冻结（未付账单会暂停工作区）。"
   },
   billing: {
     planChangePending: "你的套餐变更将在今晚生效。"

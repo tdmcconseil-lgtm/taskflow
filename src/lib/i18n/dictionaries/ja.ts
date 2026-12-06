@@ -698,7 +698,10 @@ const ja: Dictionary = {
     pendingInvites: "保留中の招待",
     unlimited: "無制限",
     nearLimit: "次の項目でプランの上限に近づいています：{items}。プランのアップグレードをご検討ください。",
-    pendingPlanNotice: "{plan} への変更を保存しました。次回の夜間処理で反映されます。"
+    pendingPlanNotice: "{plan} への変更を保存しました。次回の夜間処理で反映されます。",
+    activatePlan: "プランを有効化",
+    activateImmediateNote: "予算上限を設定しカードを登録すると、プランはただちに有効になります。",
+    planErrorNoCard: "{plan} を有効化するには、まず下記で支払い用カードを登録してください。"
   },
   billingInfo: {
     title: "請求の仕組み",
@@ -750,7 +753,9 @@ const ja: Dictionary = {
     paymentCardOnFile: "カードが登録されており、毎月の請求が自動的に引き落とされます。",
     paymentAdd: "カードを登録",
     paymentUpdate: "カードを変更",
-    paymentHint: "Stripe の安全なページにリダイレクトされます。カード情報が getRIDA を経由することはありません。"
+    paymentHint: "Stripe の安全なページにリダイレクトされます。カード情報が getRIDA を経由することはありません。",
+    paymentRemove: "カードを削除",
+    paymentRemoveWarning: "カードを削除すると、請求が未払いの場合にワークスペースがブロックされることがあります（未払いの請求書はワークスペースを一時停止します）。"
   },
   billing: {
     planChangePending: "プランの変更は今夜反映されます。"

@@ -698,7 +698,10 @@ const pt: Dictionary = {
     pendingInvites: "Convites pendentes",
     unlimited: "ilimitado",
     nearLimit: "Está a aproximar-se do limite do seu plano para: {items}. Considere atualizar a subscrição.",
-    pendingPlanNotice: "Alteração para {plan} registada: será tida em conta no próximo processamento noturno."
+    pendingPlanNotice: "Alteração para {plan} registada: será tida em conta no próximo processamento noturno.",
+    activatePlan: "Ativar o plano",
+    activateImmediateNote: "O plano entra em vigor imediatamente, assim que o limite estiver definido e o cartão registado.",
+    planErrorNoCard: "Para ativar {plan}, registe primeiro um cartão de pagamento abaixo."
   },
   billingInfo: {
     title: "Como funciona a faturação",
@@ -750,7 +753,9 @@ const pt: Dictionary = {
     paymentCardOnFile: "Há um cartão registado; as faturas mensais são debitadas automaticamente nesse cartão.",
     paymentAdd: "Registar um cartão",
     paymentUpdate: "Alterar o cartão",
-    paymentHint: "É redirecionado para a página segura do Stripe; nenhum dado do cartão passa pelo getRIDA."
+    paymentHint: "É redirecionado para a página segura do Stripe; nenhum dado do cartão passa pelo getRIDA.",
+    paymentRemove: "Remover o cartão",
+    paymentRemoveWarning: "Se remover o cartão, o espaço poderá ser bloqueado em caso de fatura por pagar (uma fatura não paga suspende o espaço)."
   },
   billing: {
     planChangePending: "A alteração do seu plano será tida em conta esta noite."

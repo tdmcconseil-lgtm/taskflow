@@ -698,7 +698,10 @@ const fi: Dictionary = {
     pendingInvites: "Odottavat kutsut",
     unlimited: "rajaton",
     nearLimit: "Lähestyt pakettisi rajaa kohteissa: {items}. Harkitse tilauksen päivittämistä.",
-    pendingPlanNotice: "Muutos pakettiin {plan} tallennettu: se otetaan huomioon seuraavassa yöajossa."
+    pendingPlanNotice: "Muutos pakettiin {plan} tallennettu: se otetaan huomioon seuraavassa yöajossa.",
+    activatePlan: "Aktivoi paketti",
+    activateImmediateNote: "Paketti tulee voimaan heti, kun katto on asetettu ja kortti tallennettu.",
+    planErrorNoCard: "Aktivoidaksesi paketin {plan} tallenna ensin maksukortti alle."
   },
   billingInfo: {
     title: "Näin laskutus toimii",
@@ -750,7 +753,9 @@ const fi: Dictionary = {
     paymentCardOnFile: "Kortti on tallennettu; kuukausilaskut veloitetaan siltä automaattisesti.",
     paymentAdd: "Tallenna kortti",
     paymentUpdate: "Vaihda kortti",
-    paymentHint: "Sinut ohjataan Stripen suojatulle sivulle; korttitietoja ei kulje getRIDAn kautta."
+    paymentHint: "Sinut ohjataan Stripen suojatulle sivulle; korttitietoja ei kulje getRIDAn kautta.",
+    paymentRemove: "Poista kortti",
+    paymentRemoveWarning: "Jos poistat kortin, työtila voidaan estää maksamattoman laskun vuoksi (maksamaton lasku keskeyttää työtilan)."
   },
   billing: {
     planChangePending: "Pakettimuutoksesi otetaan huomioon tänä yönä."

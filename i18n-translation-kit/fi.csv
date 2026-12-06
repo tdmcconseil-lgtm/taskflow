@@ -1423,3 +1423,8 @@ Hallitse ilmoitusasetuksiasi: {manage}
 "discovery.hints.idees.body","Proposez et votez des idées d'amélioration, séparées des tâches du quotidien.","Suggest and vote on improvement ideas, kept separate from everyday tasks.","Ehdota ja äänestä parannusideoita, erillään päivittäisistä tehtävistä.","",""
 "discovery.hints.facturation.title","Formule & facturation","Plan & billing","Paketti ja laskutus","",""
 "discovery.hints.facturation.body","Suivez votre offre, les utilisateurs facturés et vos factures.","Track your plan, billed users and your invoices.","Seuraa pakettiasi, laskutettuja käyttäjiä ja laskujasi.","",""
+"usage.activatePlan","Activer l'offre","Activate the plan","Aktivoi paketti","",""
+"usage.activateImmediateNote","L'offre prend effet immédiatement, dès que le plafond est défini et la carte enregistrée.","The plan takes effect immediately, as soon as the cap is set and a card is saved.","Paketti tulee voimaan heti, kun katto on asetettu ja kortti tallennettu.","",""
+"usage.planErrorNoCard","Pour activer {plan}, enregistrez d'abord une carte de paiement ci-dessous.","To activate {plan}, first save a payment card below.","Aktivoidaksesi paketin {plan} tallenna ensin maksukortti alle.","","{plan}"
+"billingInfo.paymentRemove","Retirer la carte","Remove card","Poista kortti","",""
+"billingInfo.paymentRemoveWarning","Si vous retirez la carte, l'espace risque d'être bloqué en cas de facture impayée (une facture non réglée suspend l'espace).","If you remove the card, the workspace may be blocked if an invoice goes unpaid (an unpaid invoice suspends the workspace).","Jos poistat kortin, työtila voidaan estää maksamattoman laskun vuoksi (maksamaton lasku keskeyttää työtilan).","",""
