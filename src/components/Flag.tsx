@@ -57,6 +57,125 @@ export function Flag({
     );
   }
 
+  if (locale === "pt") {
+    // Portugal : vert (hampe) / rouge, sphère armillaire sur la jonction.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#DA291C" />
+        <rect width="12" height="20" fill="#046A38" />
+        <circle cx="12" cy="10" r="3.2" fill="#FFE000" stroke="#fff" strokeWidth="0.5" />
+        <circle cx="12" cy="10" r="1.4" fill="#DA291C" />
+      </svg>
+    );
+  }
+
+  if (locale === "nl") {
+    // Pays-Bas : trois bandes horizontales rouge / blanc / bleu.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#fff" />
+        <rect width="30" height="6.67" fill="#AE1C28" />
+        <rect y="13.33" width="30" height="6.67" fill="#21468B" />
+      </svg>
+    );
+  }
+
+  if (locale === "pl") {
+    // Pologne : blanc en haut, rouge en bas.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#fff" />
+        <rect y="10" width="30" height="10" fill="#DC143C" />
+      </svg>
+    );
+  }
+
+  if (locale === "tr") {
+    // Turquie : fond rouge, croissant + étoile blancs.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#E30A17" />
+        <circle cx="11" cy="10" r="5" fill="#fff" />
+        <circle cx="12.5" cy="10" r="4" fill="#E30A17" />
+        <path
+          d="M17.5,7.7 L18.041,9.256 L19.687,9.289 L18.375,10.284 L18.852,11.861 L17.5,10.92 L16.148,11.861 L16.625,10.284 L15.313,9.289 L16.959,9.256 Z"
+          fill="#fff"
+        />
+      </svg>
+    );
+  }
+
+  if (locale === "sv") {
+    // Suède : fond bleu, croix scandinave jaune.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#006AA7" />
+        <rect x="8" width="4" height="20" fill="#FECC00" />
+        <rect y="8" width="30" height="4" fill="#FECC00" />
+      </svg>
+    );
+  }
+
+  if (locale === "da") {
+    // Danemark : fond rouge, croix scandinave blanche.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#C8102E" />
+        <rect x="8" width="4" height="20" fill="#fff" />
+        <rect y="8" width="30" height="4" fill="#fff" />
+      </svg>
+    );
+  }
+
+  if (locale === "fi") {
+    // Finlande : fond blanc, croix scandinave bleue.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#fff" />
+        <rect x="8" width="4" height="20" fill="#003580" />
+        <rect y="8" width="30" height="4" fill="#003580" />
+      </svg>
+    );
+  }
+
+  if (locale === "cs") {
+    // Tchéquie : blanc / rouge + triangle bleu à la hampe.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#fff" />
+        <rect y="10" width="30" height="10" fill="#D7141A" />
+        <path d="M0,0 L15,10 L0,20 Z" fill="#11457E" />
+      </svg>
+    );
+  }
+
+  if (locale === "zh") {
+    // Chine : fond rouge, grande étoile + 4 petites, jaunes.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#DE2910" />
+        <path
+          d="M6,2.3 L6.752,4.465 L9.044,4.511 L7.217,5.896 L7.881,8.089 L6,6.78 L4.119,8.089 L4.783,5.896 L2.956,4.511 L5.248,4.465 Z"
+          fill="#FFDE00"
+        />
+        <circle cx="11" cy="2.2" r="0.8" fill="#FFDE00" />
+        <circle cx="13" cy="4.8" r="0.8" fill="#FFDE00" />
+        <circle cx="13" cy="8" r="0.8" fill="#FFDE00" />
+        <circle cx="11" cy="10.5" r="0.8" fill="#FFDE00" />
+      </svg>
+    );
+  }
+
+  if (locale === "ja") {
+    // Japon : fond blanc, disque rouge centré.
+    return (
+      <svg {...common}>
+        <rect width="30" height="20" fill="#fff" />
+        <circle cx="15" cy="10" r="6" fill="#BC002D" />
+      </svg>
+    );
+  }
+
   // en → Union Jack (version compacte sans contre-échange, lisible en petit).
   return (
     <svg {...common}>

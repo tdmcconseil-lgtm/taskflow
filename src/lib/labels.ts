@@ -2,7 +2,11 @@ import type { TaskStatus, TaskPriority } from "@/generated/prisma/client";
 import type { Locale } from "@/lib/i18n/config";
 
 // Correspondance langue de l'app → locale Intl pour le formatage des dates.
-const INTL_LOCALE: Record<Locale, string> = { fr: "fr-FR", en: "en-US", es: "es-ES", de: "de-DE", it: "it-IT" };
+const INTL_LOCALE: Record<Locale, string> = {
+  fr: "fr-FR", en: "en-US", es: "es-ES", de: "de-DE", it: "it-IT",
+  pt: "pt-PT", nl: "nl-NL", pl: "pl-PL", tr: "tr-TR", sv: "sv-SE",
+  da: "da-DK", fi: "fi-FI", cs: "cs-CZ", zh: "zh-CN", ja: "ja-JP",
+};
 
 export const STATUS_LABELS: Record<TaskStatus, string> = {
   TODO: "À faire",

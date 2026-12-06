@@ -6,12 +6,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  /* Geist rend le latin ; `--font-cjk` ajoute un repli idéographique (zh/ja).
+     `--font-cjk` reste une variable vive (non inlinée) : on peut la réordonner
+     par langue ci-dessous, et ce réordonnancement se propage à tout `font-sans`. */
+  --font-sans: var(--font-geist-sans), var(--font-cjk);
   --font-mono: var(--font-geist-mono);
 }
 
 :root {
   color-scheme: light dark;
+
+  /* Repli CJK par défaut (hors pages zh/ja) : chinois simplifié puis japonais.
+     Les variables --font-noto-sans-* sont posées sur <html> par next/font. */
+  --font-cjk: var(--font-noto-sans-sc), var(--font-noto-sans-jp), sans-serif;
+}
+
+/* Par langue : on met en tête la police du script attendu pour que les
+   idéogrammes Han partagés adoptent la forme locale correcte (japonaise en ja,
+   chinoise en zh). `lang` est posé dynamiquement sur <html> par le layout. */
+html:lang(ja) {
+  --font-cjk: var(--font-noto-sans-jp), var(--font-noto-sans-sc), sans-serif;
+}
+html:lang(zh) {
+  --font-cjk: var(--font-noto-sans-sc), var(--font-noto-sans-jp), sans-serif;
+}
+
+/* Filet de sécurité : applique explicitement la pile sur <html>/<body> pour que
+   le texte courant (sans classe `font-*`) hérite bien du repli CJK, quel que
+   soit le mode de résolution des tokens Tailwind. */
+html,
+body {
+  font-family: var(--font-geist-sans), var(--font-cjk);
 }
 
 html,

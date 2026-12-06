@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_SC, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import { getLocale, getDictionary } from "@/lib/i18n/server";
 import { I18nProvider } from "@/lib/i18n/context";
@@ -15,6 +15,32 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// Polices de secours CJK : Geist ne couvre pas les idéogrammes chinois/japonais.
+// On empile ces polices web (auto-hébergées par next/font, aucune requête Google
+// à l'exécution) DERRIÈRE Geist dans la pile `--font-sans` (voir globals.css).
+// Le latin reste rendu par Geist ; le navigateur ne télécharge les fichiers CJK
+// que lorsqu'un idéogramme apparaît réellement (unicode-range). `preload: false`
+// car il n'y a pas de sous-ensemble CJK pertinent à précharger. Pas de drapeau
+// `subsets` : on ne précharge aucun latin ici (c'est le rôle de Geist).
+// Pas de `fallback` ici : la variable ne doit contenir QUE le nom de la famille.
+// Un `sans-serif` intermédiaire casserait la pile composée (voir globals.css) —
+// un glyphe absent de SC tomberait sur la police système avant d'atteindre JP.
+// `adjustFontFallback: false` : pas de police de repli métrique auto (inutile en
+// CJK), donc la variable se réduit à « "Noto Sans SC" ».
+const notoSansSC = Noto_Sans_SC({
+  variable: "--font-noto-sans-sc",
+  preload: false,
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+const notoSansJP = Noto_Sans_JP({
+  variable: "--font-noto-sans-jp",
+  preload: false,
+  display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -46,7 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoSansSC.variable} ${notoSansJP.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
     >
       <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
         <InlineScript html={THEME_SCRIPT} />

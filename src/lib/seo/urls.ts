@@ -46,6 +46,16 @@ export function ogLocale(locale: Locale): string {
     es: "es_ES",
     de: "de_DE",
     it: "it_IT",
+    pt: "pt_PT",
+    nl: "nl_NL",
+    pl: "pl_PL",
+    tr: "tr_TR",
+    sv: "sv_SE",
+    da: "da_DK",
+    fi: "fi_FI",
+    cs: "cs_CZ",
+    zh: "zh_CN",
+    ja: "ja_JP",
   };
   return map[locale];
 }
