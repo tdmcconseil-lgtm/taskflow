@@ -14,7 +14,7 @@ const zh: Dictionary = {
     pages: {
       home: {
         title: "getRIDA — 团队项目与任务管理",
-        description: "getRIDA 将项目、任务、讨论与决策汇聚一处，服务整个团队。数据托管于欧洲，支持 5 种语言，价格亲民。免费开始使用。"
+        description: "getRIDA 将项目、任务、讨论与决策汇聚一处，服务整个团队。数据托管于欧洲，支持 15 种语言，价格亲民。免费开始使用。"
       },
       login: {
         title: "登录 — getRIDA",
@@ -58,7 +58,7 @@ const zh: Dictionary = {
       ctaSee: "查看对比",
       trust: [
         "托管于欧洲",
-        "5 种语言",
+        "15 种语言",
         "无需信用卡",
         "含存储空间"
       ],
@@ -106,7 +106,7 @@ const zh: Dictionary = {
         {
           key: "langues",
           label: "界面语言",
-          getrida: "5 (FR, EN, ES, DE, IT)"
+          getrida: "15"
         }
       ],
       pickGetridaTitle: "选择 getRIDA",
@@ -142,7 +142,7 @@ const zh: Dictionary = {
     apps: {
       asana: {
         name: "Asana",
-        heroSub: "Asana 是一个扎实的选择。但如果你的团队想要核心功能而不付高价，希望数据在欧洲，并拥有 5 种语言的界面，那么 getRIDA 正适合你。",
+        heroSub: "Asana 是一个扎实的选择。但如果你的团队想要核心功能而不付高价，希望数据在欧洲，并拥有 15 种语言的界面，那么 getRIDA 正适合你。",
         intro: "getRIDA 与 Asana 目标一致：把团队的项目、任务和交流汇聚一处。Asana 面向大型组织和高级工作流；getRIDA 面向想要一款简洁、自主、价格可控工具的团队。下面坦诚地说说各自的胜处。",
         cells: {
           prix: "最多 2 位用户免费；之后 Starter 每用户每月 10.99 美元、Advanced 24.99 美元（按年计费）",
@@ -283,7 +283,7 @@ const zh: Dictionary = {
       },
       notion: {
         name: "Notion",
-        heroSub: "Notion 是一个灵活度罕见的工作空间。但要管理项目，一切都得自己搭建。getRIDA 则一打开就能干活，数据在欧洲，界面支持 5 种语言。",
+        heroSub: "Notion 是一个灵活度罕见的工作空间。但要管理项目，一切都得自己搭建。getRIDA 则一打开就能干活，数据在欧洲，界面支持 15 种语言。",
         intro: "Notion 在文档和自定义数据库方面出色。代价是：项目管理得自己拼凑（子任务、视图、跟踪都要自建）。getRIDA 则在任务和团队方面开箱即用。下面是坦诚的对比。",
         cells: {
           prix: "免费（成员不限）；之后 Plus 每成员每月 9.50 欧元、Business 19.50 欧元",
@@ -1231,7 +1231,7 @@ const zh: Dictionary = {
     heroPrimary: "免费开始",
     heroNoCard: "无需信用卡",
     trustEu: "托管于欧洲",
-    trustLangs: "五种语言：法语 · 英语 · 西班牙语 · 德语 · 意大利语",
+    trustLangs: "15 种语言",
     trustStorage: "含存储空间",
     advantagesTitle: "为什么选择 getRIDA",
     advFloorTitle: "价格亲民",

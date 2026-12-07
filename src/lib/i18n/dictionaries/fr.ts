@@ -15,7 +15,7 @@ const fr = {
       home: {
         title: "getRIDA — Gestion de projet et de tâches en équipe",
         description:
-          "getRIDA réunit projets, tâches, discussions et décisions pour toute l’équipe. Hébergement en Europe, 5 langues, tarif plancher. Commencez gratuitement.",
+          "getRIDA réunit projets, tâches, discussions et décisions pour toute l’équipe. Hébergement en Europe, 15 langues, tarif plancher. Commencez gratuitement.",
       },
       login: {
         title: "Connexion — getRIDA",
@@ -76,7 +76,7 @@ const fr = {
       heroTitle: "La gestion de projet, au prix du stockage — et hébergée en Europe.",
       ctaTry: "Essayer getRIDA gratuitement",
       ctaSee: "Voir le comparatif",
-      trust: ["Hébergé en Europe", "5 langues", "Sans carte bancaire", "Stockage inclus"],
+      trust: ["Hébergé en Europe", "15 langues", "Sans carte bancaire", "Stockage inclus"],
       tableEyebrow: "Point par point",
       tableTitle: "getRIDA vs {rival}, critère par critère",
       colCriterion: "Critère",
@@ -92,7 +92,7 @@ const fr = {
         { key: "discussions", label: "Discussions et décisions", getrida: "Réunies nativement au projet" },
         { key: "vues", label: "Vues avancées (timeline, portefeuilles)", getrida: "Vues liste et tableau" },
         { key: "automatisations", label: "Automatisations et intégrations", getrida: "Écosystème réduit" },
-        { key: "langues", label: "Langues d’interface", getrida: "5 (FR, EN, ES, DE, IT)" },
+        { key: "langues", label: "Langues d’interface", getrida: "15" },
       ],
       pickGetridaTitle: "Choisissez getRIDA",
       pickIf: "si…",
@@ -135,7 +135,7 @@ const fr = {
       asana: {
         name: "Asana",
         heroSub:
-          "Asana est une référence solide. Mais si votre équipe veut l’essentiel sans payer le prix fort, avec vos données en Europe et une interface en 5 langues, getRIDA est fait pour vous.",
+          "Asana est une référence solide. Mais si votre équipe veut l’essentiel sans payer le prix fort, avec vos données en Europe et une interface en 15 langues, getRIDA est fait pour vous.",
         intro:
           "getRIDA et Asana servent le même but : réunir les projets, les tâches et les échanges d’une équipe. Asana vise les grandes organisations et les workflows avancés ; getRIDA vise les équipes qui veulent un outil simple, souverain et à prix maîtrisé. Voici où chacun l’emporte, honnêtement.",
         cells: {
@@ -228,7 +228,7 @@ const fr = {
       notion: {
         name: "Notion",
         heroSub:
-          "Notion est un espace de travail d’une flexibilité rare. Mais pour gérer des projets, tout est à construire. getRIDA fait le travail dès l’ouverture, avec vos données en Europe et une interface en 5 langues.",
+          "Notion est un espace de travail d’une flexibilité rare. Mais pour gérer des projets, tout est à construire. getRIDA fait le travail dès l’ouverture, avec vos données en Europe et une interface en 15 langues.",
         intro:
           "Notion brille pour la documentation et les bases de données sur mesure. La contrepartie : la gestion de projet s’y bricole (sous-tâches, vues, suivi à monter soi-même). getRIDA est prêt à l’emploi pour les tâches et les équipes. Voici la comparaison honnête.",
         cells: {
@@ -1209,7 +1209,7 @@ const fr = {
     heroPrimary: "Commencer gratuitement",
     heroNoCard: "Sans carte bancaire",
     trustEu: "Hébergé en Europe",
-    trustLangs: "Cinq langues : FR · EN · ES · DE · IT",
+    trustLangs: "15 langues",
     trustStorage: "Stockage inclus",
     advantagesTitle: "Pourquoi getRIDA",
     advFloorTitle: "Prix plancher",

@@ -14,7 +14,7 @@ const da: Dictionary = {
     pages: {
       home: {
         title: "getRIDA — Projekt- og opgavestyring for teams",
-        description: "getRIDA samler projekter, opgaver, diskussioner og beslutninger for hele teamet. Hosting i Europa, 5 sprog, lav minimumspris. Kom i gang gratis."
+        description: "getRIDA samler projekter, opgaver, diskussioner og beslutninger for hele teamet. Hosting i Europa, 15 sprog, lav minimumspris. Kom i gang gratis."
       },
       login: {
         title: "Log ind — getRIDA",
@@ -58,7 +58,7 @@ const da: Dictionary = {
       ctaSee: "Se sammenligningen",
       trust: [
         "Hostet i Europa",
-        "5 sprog",
+        "15 sprog",
         "Uden betalingskort",
         "Lagerplads inkluderet"
       ],
@@ -106,7 +106,7 @@ const da: Dictionary = {
         {
           key: "langues",
           label: "Grænsefladesprog",
-          getrida: "5 (FR, EN, ES, DE, IT)"
+          getrida: "15"
         }
       ],
       pickGetridaTitle: "Vælg getRIDA",
@@ -142,7 +142,7 @@ const da: Dictionary = {
     apps: {
       asana: {
         name: "Asana",
-        heroSub: "Asana er en solid reference. Men hvis dit team vil have det væsentlige uden at betale topprisen, med dine data i Europa og en grænseflade på 5 sprog, er getRIDA lavet til dig.",
+        heroSub: "Asana er en solid reference. Men hvis dit team vil have det væsentlige uden at betale topprisen, med dine data i Europa og en grænseflade på 15 sprog, er getRIDA lavet til dig.",
         intro: "getRIDA og Asana tjener samme formål: at samle et teams projekter, opgaver og kommunikation. Asana henvender sig til store organisationer og avancerede workflows; getRIDA henvender sig til teams, der vil have et enkelt, suverænt værktøj til en kontrolleret pris. Her er, hvor hver især vinder, helt ærligt.",
         cells: {
           prix: "Gratis op til 2 brugere; derefter Starter $10,99 og Advanced $24,99 pr. bruger/måned (årligt)",
@@ -283,7 +283,7 @@ const da: Dictionary = {
       },
       notion: {
         name: "Notion",
-        heroSub: "Notion er et arbejdsområde med sjælden fleksibilitet. Men til projektstyring skal alt bygges selv. getRIDA gør jobbet fra første åbning, med dine data i Europa og en grænseflade på 5 sprog.",
+        heroSub: "Notion er et arbejdsområde med sjælden fleksibilitet. Men til projektstyring skal alt bygges selv. getRIDA gør jobbet fra første åbning, med dine data i Europa og en grænseflade på 15 sprog.",
         intro: "Notion brillerer til dokumentation og skræddersyede databaser. Bagsiden: projektstyring bliver en lappeløsning (delopgaver, visninger og opfølgning skal sættes op selv). getRIDA er klar til brug til opgaver og teams. Her er den ærlige sammenligning.",
         cells: {
           prix: "Gratis (ubegrænsede medlemmer); derefter Plus 9,50 € og Business 19,50 € pr. medlem/måned",
@@ -1231,7 +1231,7 @@ const da: Dictionary = {
     heroPrimary: "Kom i gang gratis",
     heroNoCard: "Uden betalingskort",
     trustEu: "Hostet i Europa",
-    trustLangs: "Fem sprog: FR · EN · ES · DE · IT",
+    trustLangs: "15 sprog",
     trustStorage: "Lagerplads inkluderet",
     advantagesTitle: "Hvorfor getRIDA",
     advFloorTitle: "Lav minimumspris",

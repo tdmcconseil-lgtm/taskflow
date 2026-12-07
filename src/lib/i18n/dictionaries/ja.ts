@@ -14,7 +14,7 @@ const ja: Dictionary = {
     pages: {
       home: {
         title: "getRIDA — チームのプロジェクト・タスク管理",
-        description: "getRIDA は、チーム全体のプロジェクト、タスク、ディスカッション、意思決定を一つにまとめます。ヨーロッパでホスティング、5言語対応、最低水準の料金。無料で始めましょう。"
+        description: "getRIDA は、チーム全体のプロジェクト、タスク、ディスカッション、意思決定を一つにまとめます。ヨーロッパでホスティング、15言語対応、最低水準の料金。無料で始めましょう。"
       },
       login: {
         title: "ログイン — getRIDA",
@@ -58,7 +58,7 @@ const ja: Dictionary = {
       ctaSee: "比較を見る",
       trust: [
         "ヨーロッパでホスティング",
-        "5言語対応",
+        "15言語対応",
         "クレジットカード不要",
         "ストレージ込み"
       ],
@@ -106,7 +106,7 @@ const ja: Dictionary = {
         {
           key: "langues",
           label: "インターフェースの言語",
-          getrida: "5 (FR, EN, ES, DE, IT)"
+          getrida: "15"
         }
       ],
       pickGetridaTitle: "getRIDA を選ぶ",
@@ -142,7 +142,7 @@ const ja: Dictionary = {
     apps: {
       asana: {
         name: "Asana",
-        heroSub: "Asana は確かな定番です。ただ、割高な料金を払わずに要点だけを使いたい、データはヨーロッパに、インターフェースは5言語で、というチームには getRIDA が向いています。",
+        heroSub: "Asana は確かな定番です。ただ、割高な料金を払わずに要点だけを使いたい、データはヨーロッパに、インターフェースは15言語で、というチームには getRIDA が向いています。",
         intro: "getRIDA と Asana は同じ目的を目指します。チームのプロジェクト、タスク、やり取りを一つにまとめることです。Asana は大規模な組織と高度なワークフローを狙い、getRIDA はシンプルで主権的、料金を抑えたツールを求めるチームを狙います。どちらがどこで優れるか、正直にお伝えします。",
         cells: {
           prix: "2ユーザーまで無料。以降は Starter が月額 10.99 $、Advanced が月額 24.99 $（ユーザーあたり、年払い）",
@@ -283,7 +283,7 @@ const ja: Dictionary = {
       },
       notion: {
         name: "Notion",
-        heroSub: "Notion はまれにみる柔軟性を持つワークスペースです。ただ、プロジェクト管理となると、すべてを自分で組み立てる必要があります。getRIDA は開いた瞬間から仕事をこなし、データはヨーロッパに、インターフェースは5言語です。",
+        heroSub: "Notion はまれにみる柔軟性を持つワークスペースです。ただ、プロジェクト管理となると、すべてを自分で組み立てる必要があります。getRIDA は開いた瞬間から仕事をこなし、データはヨーロッパに、インターフェースは15言語です。",
         intro: "Notion はドキュメント作成とカスタムデータベースで輝きます。その代償として、プロジェクト管理は自作になります（サブタスク、ビュー、進捗管理を自分で組む）。getRIDA はタスクとチームのためにすぐ使える状態です。正直に比較します。",
         cells: {
           prix: "無料（メンバー無制限）。以降は Plus が 9.50 €、Business が 19.50 €（メンバーあたり月額）",
@@ -1231,7 +1231,7 @@ const ja: Dictionary = {
     heroPrimary: "無料で始める",
     heroNoCard: "クレジットカード不要",
     trustEu: "ヨーロッパでホスティング",
-    trustLangs: "5言語：FR · EN · ES · DE · IT",
+    trustLangs: "15言語対応",
     trustStorage: "ストレージ込み",
     advantagesTitle: "getRIDA を選ぶ理由",
     advFloorTitle: "最低水準の料金",

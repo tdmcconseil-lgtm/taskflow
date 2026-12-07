@@ -14,7 +14,7 @@ const nl: Dictionary = {
     pages: {
       home: {
         title: "getRIDA — Projectbeheer en taken voor teams",
-        description: "getRIDA brengt projecten, taken, discussies en beslissingen samen voor het hele team. Hosting in Europa, 5 talen, laagste prijs. Begin gratis."
+        description: "getRIDA brengt projecten, taken, discussies en beslissingen samen voor het hele team. Hosting in Europa, 15 talen, laagste prijs. Begin gratis."
       },
       login: {
         title: "Inloggen — getRIDA",
@@ -58,7 +58,7 @@ const nl: Dictionary = {
       ctaSee: "Bekijk de vergelijking",
       trust: [
         "Gehost in Europa",
-        "5 talen",
+        "15 talen",
         "Geen creditcard nodig",
         "Opslag inbegrepen"
       ],
@@ -106,7 +106,7 @@ const nl: Dictionary = {
         {
           key: "langues",
           label: "Interfacetalen",
-          getrida: "5 (FR, EN, ES, DE, IT)"
+          getrida: "15"
         }
       ],
       pickGetridaTitle: "Kies getRIDA",
@@ -142,7 +142,7 @@ const nl: Dictionary = {
     apps: {
       asana: {
         name: "Asana",
-        heroSub: "Asana is een solide referentie. Maar als uw team de essentie wil zonder een hoge prijs te betalen, met uw gegevens in Europa en een interface in 5 talen, is getRIDA iets voor u.",
+        heroSub: "Asana is een solide referentie. Maar als uw team de essentie wil zonder een hoge prijs te betalen, met uw gegevens in Europa en een interface in 15 talen, is getRIDA iets voor u.",
         intro: "getRIDA en Asana hebben hetzelfde doel: de projecten, taken en gesprekken van een team samenbrengen. Asana richt zich op grote organisaties en geavanceerde workflows; getRIDA richt zich op teams die een eenvoudige, soevereine tool tegen een beheersbare prijs willen. Hier ziet u eerlijk waar elk de beste is.",
         cells: {
           prix: "Gratis tot 2 gebruikers; daarna Starter $10,99 en Advanced $24,99 per gebruiker/maand (jaarlijks)",
@@ -283,7 +283,7 @@ const nl: Dictionary = {
       },
       notion: {
         name: "Notion",
-        heroSub: "Notion is een werkruimte met zeldzame flexibiliteit. Maar voor projectbeheer moet alles zelf worden opgebouwd. getRIDA doet het werk vanaf het openen, met uw gegevens in Europa en een interface in 5 talen.",
+        heroSub: "Notion is een werkruimte met zeldzame flexibiliteit. Maar voor projectbeheer moet alles zelf worden opgebouwd. getRIDA doet het werk vanaf het openen, met uw gegevens in Europa en een interface in 15 talen.",
         intro: "Notion blinkt uit in documentatie en databases op maat. De keerzijde: projectbeheer moet er in elkaar worden geknutseld (subtaken, weergaven, opvolging zelf opzetten). getRIDA is kant-en-klaar voor taken en teams. Hier is de eerlijke vergelijking.",
         cells: {
           prix: "Gratis (onbeperkt aantal leden); daarna Plus €9,50 en Business €19,50 per lid/maand",
@@ -1231,7 +1231,7 @@ const nl: Dictionary = {
     heroPrimary: "Gratis beginnen",
     heroNoCard: "Geen creditcard nodig",
     trustEu: "Gehost in Europa",
-    trustLangs: "Vijf talen: FR · EN · ES · DE · IT",
+    trustLangs: "15 talen",
     trustStorage: "Opslag inbegrepen",
     advantagesTitle: "Waarom getRIDA",
     advFloorTitle: "Laagste prijs",

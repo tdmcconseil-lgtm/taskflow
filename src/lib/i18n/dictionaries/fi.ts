@@ -14,7 +14,7 @@ const fi: Dictionary = {
     pages: {
       home: {
         title: "getRIDA — Projektien ja tehtävien hallinta tiimille",
-        description: "getRIDA yhdistää projektit, tehtävät, keskustelut ja päätökset koko tiimille. Palvelu sijaitsee Euroopassa, 5 kieltä, edullinen perushinta. Aloita ilmaiseksi."
+        description: "getRIDA yhdistää projektit, tehtävät, keskustelut ja päätökset koko tiimille. Palvelu sijaitsee Euroopassa, 15 kieltä, edullinen perushinta. Aloita ilmaiseksi."
       },
       login: {
         title: "Kirjaudu sisään — getRIDA",
@@ -58,7 +58,7 @@ const fi: Dictionary = {
       ctaSee: "Katso vertailu",
       trust: [
         "Isännöity Euroopassa",
-        "5 kieltä",
+        "15 kieltä",
         "Ei luottokorttia",
         "Tallennustila mukana"
       ],
@@ -106,7 +106,7 @@ const fi: Dictionary = {
         {
           key: "langues",
           label: "Käyttöliittymän kielet",
-          getrida: "5 (FR, EN, ES, DE, IT)"
+          getrida: "15"
         }
       ],
       pickGetridaTitle: "Valitse getRIDA",
@@ -142,7 +142,7 @@ const fi: Dictionary = {
     apps: {
       asana: {
         name: "Asana",
-        heroSub: "Asana on vankka vertailukohta. Mutta jos tiimisi haluaa olennaisen maksamatta kovaa hintaa, tietonsa Euroopassa ja käyttöliittymän 5 kielellä, getRIDA on tehty sinulle.",
+        heroSub: "Asana on vankka vertailukohta. Mutta jos tiimisi haluaa olennaisen maksamatta kovaa hintaa, tietonsa Euroopassa ja käyttöliittymän 15 kielellä, getRIDA on tehty sinulle.",
         intro: "getRIDA ja Asana palvelevat samaa tarkoitusta: yhdistää tiimin projektit, tehtävät ja viestinnän. Asana tähtää suuriin organisaatioihin ja edistyneisiin työnkulkuihin; getRIDA tähtää tiimeille, jotka haluavat yksinkertaisen, suvereenin ja kohtuuhintaisen työkalun. Tässä kummankin vahvuudet rehellisesti.",
         cells: {
           prix: "Ilmainen enintään 2 käyttäjälle; sen jälkeen Starter 10,99 $ ja Advanced 24,99 $ käyttäjää kohden kuukaudessa (vuosilaskutus)",
@@ -283,7 +283,7 @@ const fi: Dictionary = {
       },
       notion: {
         name: "Notion",
-        heroSub: "Notion on harvinaisen joustava työtila. Mutta projektien hallintaan kaikki on rakennettava itse. getRIDA tekee työn heti avattaessa, tiedot Euroopassa ja käyttöliittymä 5 kielellä.",
+        heroSub: "Notion on harvinaisen joustava työtila. Mutta projektien hallintaan kaikki on rakennettava itse. getRIDA tekee työn heti avattaessa, tiedot Euroopassa ja käyttöliittymä 15 kielellä.",
         intro: "Notion loistaa dokumentoinnissa ja räätälöidyissä tietokannoissa. Vastapainona projektinhallinta on siinä askartelua (alatehtävät, näkymät ja seuranta rakennetaan itse). getRIDA on käyttövalmis tehtäviin ja tiimeille. Tässä rehellinen vertailu.",
         cells: {
           prix: "Ilmainen (rajaton määrä jäseniä); sen jälkeen Plus 9,50 € ja Business 19,50 € jäsentä kohden kuukaudessa",
@@ -1231,7 +1231,7 @@ const fi: Dictionary = {
     heroPrimary: "Aloita ilmaiseksi",
     heroNoCard: "Ei luottokorttia",
     trustEu: "Isännöity Euroopassa",
-    trustLangs: "Viisi kieltä: FR · EN · ES · DE · IT",
+    trustLangs: "15 kieltä",
     trustStorage: "Tallennustila mukana",
     advantagesTitle: "Miksi getRIDA",
     advFloorTitle: "Edullinen perushinta",

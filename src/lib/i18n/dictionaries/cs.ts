@@ -14,7 +14,7 @@ const cs: Dictionary = {
     pages: {
       home: {
         title: "getRIDA — Řízení projektů a úkolů v týmu",
-        description: "getRIDA spojuje projekty, úkoly, diskuse a rozhodnutí pro celý tým. Hostování v Evropě, 5 jazyků, nízká cena. Začněte zdarma."
+        description: "getRIDA spojuje projekty, úkoly, diskuse a rozhodnutí pro celý tým. Hostování v Evropě, 15 jazyků, nízká cena. Začněte zdarma."
       },
       login: {
         title: "Přihlášení — getRIDA",
@@ -58,7 +58,7 @@ const cs: Dictionary = {
       ctaSee: "Zobrazit srovnání",
       trust: [
         "Hostováno v Evropě",
-        "5 jazyků",
+        "15 jazyků",
         "Bez platební karty",
         "Úložiště v ceně"
       ],
@@ -106,7 +106,7 @@ const cs: Dictionary = {
         {
           key: "langues",
           label: "Jazyky rozhraní",
-          getrida: "5 (FR, EN, ES, DE, IT)"
+          getrida: "15"
         }
       ],
       pickGetridaTitle: "Vyberte si getRIDA",
@@ -142,7 +142,7 @@ const cs: Dictionary = {
     apps: {
       asana: {
         name: "Asana",
-        heroSub: "Asana je solidní volba. Pokud ale váš tým chce to podstatné bez vysoké ceny, s daty v Evropě a rozhraním v 5 jazycích, getRIDA je určena právě vám.",
+        heroSub: "Asana je solidní volba. Pokud ale váš tým chce to podstatné bez vysoké ceny, s daty v Evropě a rozhraním v 15 jazycích, getRIDA je určena právě vám.",
         intro: "getRIDA a Asana slouží stejnému účelu: spojit projekty, úkoly a komunikaci týmu. Asana cílí na velké organizace a pokročilé workflow; getRIDA cílí na týmy, které chtějí jednoduchý, suverénní nástroj s kontrolovanou cenou. Zde je upřímně uvedeno, v čem je který lepší.",
         cells: {
           prix: "Zdarma až pro 2 uživatele; poté Starter 10,99 $ a Advanced 24,99 $ za uživatele/měsíc (roční platba)",
@@ -283,7 +283,7 @@ const cs: Dictionary = {
       },
       notion: {
         name: "Notion",
-        heroSub: "Notion je pracovní prostor výjimečné flexibility. Pro řízení projektů si ale musíte vše postavit sami. getRIDA funguje hned po otevření, s daty v Evropě a rozhraním v 5 jazycích.",
+        heroSub: "Notion je pracovní prostor výjimečné flexibility. Pro řízení projektů si ale musíte vše postavit sami. getRIDA funguje hned po otevření, s daty v Evropě a rozhraním v 15 jazycích.",
         intro: "Notion vyniká v dokumentaci a databázích na míru. Cenou je to, že řízení projektů se tam improvizuje (podúkoly, zobrazení a sledování si musíte sestavit sami). getRIDA je pro úkoly a týmy připravena k použití. Zde je upřímné srovnání.",
         cells: {
           prix: "Zdarma (neomezený počet členů); poté Plus 9,50 € a Business 19,50 € za člena/měsíc",
@@ -1231,7 +1231,7 @@ const cs: Dictionary = {
     heroPrimary: "Začít zdarma",
     heroNoCard: "Bez platební karty",
     trustEu: "Hostováno v Evropě",
-    trustLangs: "Pět jazyků: FR · EN · ES · DE · IT",
+    trustLangs: "15 jazyků",
     trustStorage: "Úložiště v ceně",
     advantagesTitle: "Proč getRIDA",
     advFloorTitle: "Nízká cena",
