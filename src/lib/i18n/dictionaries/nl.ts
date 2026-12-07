@@ -86,7 +86,7 @@ const nl: Dictionary = {
         {
           key: "sousTaches",
           label: "Geneste subtaken",
-          getrida: "Ja, diep genest"
+          getrida: "Ja, onbeperkt genest"
         },
         {
           key: "discussions",
@@ -106,9 +106,11 @@ const nl: Dictionary = {
         {
           key: "langues",
           label: "Interfacetalen",
-          getrida: "15"
+          getrida: "15 talen"
         }
       ],
+      whyTitle: "Waarom kiezen voor getRIDA in plaats van {rival}?",
+
       pickGetridaTitle: "Kies getRIDA",
       pickIf: "als…",
       pickGetrida: [
@@ -152,18 +154,22 @@ const nl: Dictionary = {
           discussions: "Opmerkingen bij taken",
           vues: "Tijdlijn, Gantt, portfolio's, kalender",
           automatisations: "Geavanceerde regels en uitgebreide catalogus aan integraties",
-          langues: "Meer dan tien"
+          langues: "13 talen"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "g"
         },
+        h1: "getRIDA, het in Europa gehoste alternatief voor Asana",
+
+        why: "Asana is gemaakt voor grote organisaties en geavanceerde workflows. Als je team vooral taken, discussies en beslissingen wil samenbrengen zonder de hoofdprijs te betalen, komt getRIDA meteen ter zake: je eerste gebruikers gratis, daarna een bodemprijs, subtaken met onbeperkte nesting en je gegevens gehost in Europa. Je wint aan eenvoud en soevereiniteit wat Asana aanrekent voor functies die veel teams nooit gebruiken.",
+
         pickRivalTitle: "Kies Asana",
         pickRival: [
           "U bent een grote organisatie met complexe workflows.",
@@ -199,18 +205,22 @@ const nl: Dictionary = {
           discussions: "Updatedraad en opmerkingen per item",
           vues: "Kanban en tabel; tijdlijn/Gantt en kalender vanaf Standard",
           automatisations: "Automatiseringen en integraties gemeten in acties/maand; 850+ apps",
-          langues: "Ongeveer vijftien"
+          langues: "15 talen"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, het kostenbewuste alternatief voor monday.com",
+
+        why: "monday.com overtuigt met zijn aanpasbaarheid, maar rekent per gebruiker af (minimaal drie) en de rekening loopt snel op. getRIDA geeft je je eerste gebruikers gratis, hanteert daarna een bodemprijs en brengt taken, discussies en beslissingen van nature samen, zonder een omslachtig bouwwerk. Je gegevens blijven in Europa en zijn altijd exporteerbaar, terwijl de strikte EU-opslag van monday.com afhangt van het abonnement.",
+
         pickRivalTitle: "Kies monday.com",
         pickRival: [
           "U wilt een zeer visueel en sterk aanpasbaar platform.",
@@ -246,7 +256,7 @@ const nl: Dictionary = {
           discussions: "Opmerkingen bij kaarten",
           vues: "Kanban voor iedereen; kalender, tijdlijn en tabel vanaf Premium",
           automatisations: "Butler-automatisering inbegrepen; 200+ Power-Ups en integraties",
-          langues: "Meer dan twintig"
+          langues: "21 talen"
         },
         adv: {
           prix: "g",
@@ -256,8 +266,12 @@ const nl: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, het alternatief voor Trello met subtaken en soevereiniteit",
+
+        why: "Trello is perfect voor een minimaal kanban, maar stoot op zijn grenzen zodra je geneste subtaken, gestructureerde discussies of gegevens in Europa nodig hebt. getRIDA is net zo eenvoudig in gebruik en biedt tegelijk onbeperkte nesting van subtaken, beslissingen gebundeld in het project en Europese hosting standaard, zonder naar een hogere prijsschijf te gaan.",
+
         pickRivalTitle: "Kies Trello",
         pickRival: [
           "Uw behoefte past volledig in een eenvoudig kanbanbord.",
@@ -293,7 +307,7 @@ const nl: Dictionary = {
           discussions: "Opmerkingen bij pagina's",
           vues: "Tabel, lijst, kanban, kalender, galerij, tijdlijn",
           automatisations: "Knoppen (alle abonnementen), basisautomatiseringen (betaald), openbare API",
-          langues: "Ongeveer twintig (afhankelijk van de bron)"
+          langues: "22 talen"
         },
         adv: {
           prix: "g",
@@ -303,8 +317,12 @@ const nl: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, het projectklare alternatief voor Notion",
+
+        why: "Notion is een geweldige werkruimte, maar projectbeheer moet je er met de hand opbouwen. getRIDA doet het werk meteen: geneste subtaken, teamopvolging en kant-en-klare weergaven, zonder databases te bouwen. En je gegevens staan standaard in Europa, terwijl Notion EU-opslag voorbehoudt aan zijn Enterprise-abonnement.",
+
         pickRivalTitle: "Kies Notion",
         pickRival: [
           "U wilt een documentatieruimte en databases op maat.",
@@ -340,18 +358,22 @@ const nl: Dictionary = {
           discussions: "Opmerkingen en geïntegreerde chat",
           vues: "Zeer veel: lijst, tabel, kalender, Gantt, werkbelasting…",
           automatisations: "Native automatiseringen; 1000+ integraties",
-          langues: "Zes (waaronder FR, EN, ES, DE, IT)"
+          langues: "6 talen (waaronder FR, EN, ES, DE, IT)"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "eq",
           vues: "r",
           automatisations: "r",
-          langues: "eq"
+          langues: "g"
         },
+        h1: "getRIDA, het alternatief voor ClickUp zonder de complexiteit",
+
+        why: "ClickUp stapelt functies op, ten koste van een leercurve die velen steil vinden. getRIDA kiest voor het omgekeerde: het essentiële meteen bruikbaar, subtaken met onbeperkte nesting, een interface in 15 talen en je gegevens vanaf dag één in Europa, zonder opeengestapelde niveaus of complexiteit.",
+
         pickRivalTitle: "Kies ClickUp",
         pickRival: [
           "U wilt een alles-in-één-tool die zoveel mogelijk situaties dekt.",

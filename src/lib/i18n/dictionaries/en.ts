@@ -73,12 +73,14 @@ const en: Dictionary = {
         { key: "prix", label: "Price per user", getrida: "Floor pricing, your first users free" },
         { key: "hebergement", label: "Data hosting", getrida: "Europe" },
         { key: "souverainete", label: "Sovereignty and export", getrida: "Data you control, exportable anytime" },
-        { key: "sousTaches", label: "Nested subtasks", getrida: "Yes, deep nesting" },
+        { key: "sousTaches", label: "Nested subtasks", getrida: "Yes, unlimited nesting" },
         { key: "discussions", label: "Discussions and decisions", getrida: "Built into the project natively" },
         { key: "vues", label: "Advanced views (timeline, portfolios)", getrida: "List and board views" },
         { key: "automatisations", label: "Automations and integrations", getrida: "Smaller ecosystem" },
-        { key: "langues", label: "Interface languages", getrida: "15" },
+        { key: "langues", label: "Interface languages", getrida: "15 languages" },
       ],
+      whyTitle: "Why choose getRIDA over {rival}?",
+
       pickGetridaTitle: "Choose getRIDA",
       pickIf: "if…",
       pickGetrida: [
@@ -127,9 +129,13 @@ const en: Dictionary = {
           discussions: "Comments on tasks",
           vues: "Timeline, Gantt, portfolios, calendar",
           automatisations: "Advanced rules and a large integration catalog",
-          langues: "More than a dozen",
+          langues: "13 languages",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "eq", discussions: "g", vues: "r", automatisations: "r", langues: "r" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "g" },
+        h1: "getRIDA, the Europe-hosted alternative to Asana",
+
+        why: "Asana is built for large organizations and advanced workflows. If your team mainly wants to bring tasks, discussions and decisions together without paying top dollar, getRIDA gets to the point: your first users free, a floor price after that, unlimited subtask nesting and your data hosted in Europe. You gain in simplicity and sovereignty what Asana charges for in features many teams never use.",
+
         pickRivalTitle: "Choose Asana",
         pickRival: [
           "You’re a large organization with complex workflows.",
@@ -158,9 +164,13 @@ const en: Dictionary = {
           discussions: "Updates feed and comments per item",
           vues: "Kanban and table; timeline/Gantt and calendar from Standard",
           automatisations: "Automations and integrations metered in actions/month; 850+ apps",
-          langues: "Around fifteen",
+          langues: "15 languages",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "eq", discussions: "g", vues: "r", automatisations: "r", langues: "r" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "eq" },
+        h1: "getRIDA, the cost-controlled alternative to monday.com",
+
+        why: "monday.com wins on customization, but it bills per seat (minimum three) and the invoice climbs fast. getRIDA gives you your first users free, then a floor price, and natively brings together tasks, discussions and decisions — without building a machine. Your data stays in Europe and exportable at any time, whereas monday.com's strict EU residency depends on the plan.",
+
         pickRivalTitle: "Choose monday.com",
         pickRival: [
           "You want a highly visual, highly customizable platform.",
@@ -189,9 +199,13 @@ const en: Dictionary = {
           discussions: "Comments on cards",
           vues: "Kanban for everyone; calendar, timeline and table from Premium",
           automatisations: "Butler automation included; 200+ Power-Ups and integrations",
-          langues: "More than twenty",
+          langues: "21 languages",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "r" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "eq" },
+        h1: "getRIDA, the alternative to Trello with subtasks and sovereignty",
+
+        why: "Trello is perfect for a minimal kanban, but it shows its limits as soon as you need nested subtasks, structured discussions or data in Europe. getRIDA is just as easy to pick up while offering unlimited subtask nesting, decisions gathered in the project and European hosting by default — without moving up a price tier.",
+
         pickRivalTitle: "Choose Trello",
         pickRival: [
           "Your needs fit entirely in a simple kanban board.",
@@ -220,9 +234,13 @@ const en: Dictionary = {
           discussions: "Comments on pages",
           vues: "Table, list, kanban, calendar, gallery, timeline",
           automatisations: "Buttons (all plans), basic automations (paid), public API",
-          langues: "Around twenty (depending on the source)",
+          langues: "22 languages",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "r" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "eq" },
+        h1: "getRIDA, the project-ready alternative to Notion",
+
+        why: "Notion is a remarkable workspace, but project management has to be built by hand. getRIDA does the job out of the box: nested subtasks, team tracking and ready-made views, with no databases to assemble. And your data is in Europe by default, whereas Notion reserves EU residency for its Enterprise plan.",
+
         pickRivalTitle: "Choose Notion",
         pickRival: [
           "You want a documentation space and custom databases.",
@@ -251,9 +269,13 @@ const en: Dictionary = {
           discussions: "Comments and built-in chat",
           vues: "Very many: list, board, calendar, Gantt, workload…",
           automatisations: "Native automations; 1000+ integrations",
-          langues: "Six (including FR, EN, ES, DE, IT)",
+          langues: "6 languages (including FR, EN, ES, DE, IT)",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "eq", discussions: "eq", vues: "r", automatisations: "r", langues: "eq" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "eq", vues: "r", automatisations: "r", langues: "g" },
+        h1: "getRIDA, the alternative to ClickUp without the complexity",
+
+        why: "ClickUp stacks up features at the cost of a learning curve many find steep. getRIDA takes the opposite bet: the essentials working immediately, unlimited subtask nesting, an interface in 15 languages and your data in Europe from day one — without piling on tiers or complexity.",
+
         pickRivalTitle: "Choose ClickUp",
         pickRival: [
           "You want an all-in-one tool covering as many cases as possible.",

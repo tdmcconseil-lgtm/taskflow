@@ -20,6 +20,16 @@ const COOKIE_NAME = "tf_session";
 // src/lib/seo/urls.ts (ce sont les seules routes préfixées par langue).
 const PUBLIC_PATHS = new Set(["/", "/login", "/signup"]);
 
+// Pages comparatives dédiées `/comparatif/<slug>` : publiques et préfixées par
+// langue au même titre. Chemin dynamique → testé à part de PUBLIC_PATHS (exact).
+const COMPARATIF_SLUGS = new Set(["asana", "monday", "trello", "notion", "clickup"]);
+
+function isPublicPath(innerPath: string): boolean {
+  if (PUBLIC_PATHS.has(innerPath)) return true;
+  const m = /^\/comparatif\/([^/]+)$/.exec(innerPath);
+  return m !== null && COMPARATIF_SLUGS.has(m[1]);
+}
+
 function isLocale(value: string | undefined | null): value is Locale {
   return !!value && (locales as readonly string[]).includes(value);
 }
@@ -69,7 +79,7 @@ export async function proxy(request: NextRequest) {
 
   const isApp = innerPath.startsWith("/app");
   const isAuthPage = innerPath === "/login" || innerPath === "/signup";
-  const isPublic = PUBLIC_PATHS.has(innerPath);
+  const isPublic = isPublicPath(innerPath);
 
   // --- Espace authentifié (jamais préfixé par langue) -----------------------
   if (isApp) {
@@ -145,5 +155,8 @@ export const config = {
     "/app/:path*",
     "/login",
     "/signup",
+    // Pages comparatives sans préfixe → redirigées (307) vers la version
+    // préfixée par langue (la variante préfixée passe par `/:locale/:path*`).
+    "/comparatif/:app",
   ],
 };

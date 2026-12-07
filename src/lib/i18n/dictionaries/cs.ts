@@ -86,7 +86,7 @@ const cs: Dictionary = {
         {
           key: "sousTaches",
           label: "Vnořené podúkoly",
-          getrida: "Ano, hluboké vnoření"
+          getrida: "Ano, neomezené vnoření"
         },
         {
           key: "discussions",
@@ -106,9 +106,11 @@ const cs: Dictionary = {
         {
           key: "langues",
           label: "Jazyky rozhraní",
-          getrida: "15"
+          getrida: "15 jazyků"
         }
       ],
+      whyTitle: "Proč zvolit getRIDA místo {rival}?",
+
       pickGetridaTitle: "Vyberte si getRIDA",
       pickIf: "pokud…",
       pickGetrida: [
@@ -152,18 +154,22 @@ const cs: Dictionary = {
           discussions: "Komentáře u úkolů",
           vues: "Časová osa, Gantt, portfolia, kalendář",
           automatisations: "Pokročilá pravidla a široký katalog integrací",
-          langues: "Více než deset"
+          langues: "13 jazyků"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "g"
         },
+        h1: "getRIDA, alternativa k Asaně hostovaná v Evropě",
+
+        why: "Asana je stvořená pro velké organizace a pokročilé pracovní postupy. Pokud váš tým chce především spojit úkoly, diskuze a rozhodnutí bez placení přemrštěných cen, getRIDA jde rovnou k věci: první uživatelé zdarma, poté minimální cena, podúkoly s neomezeným zanořením a vaše data hostovaná v Evropě. Na jednoduchosti a datové suverenitě získáte to, co si Asana účtuje za funkce, které mnoho týmů nikdy nevyužije.",
+
         pickRivalTitle: "Vyberte si Asanu",
         pickRival: [
           "Jste velká organizace se složitými workflow.",
@@ -199,18 +205,22 @@ const cs: Dictionary = {
           discussions: "Vlákno aktualizací a komentáře u každé položky",
           vues: "Kanban a tabule; časová osa/Gantt a kalendář od tarifu Standard",
           automatisations: "Automatizace a integrace měřené v akcích za měsíc; 850+ aplikací",
-          langues: "Zhruba patnáct"
+          langues: "15 jazyků"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, alternativa k monday.com s náklady pod kontrolou",
+
+        why: "monday.com láká na přizpůsobitelnost, ale účtuje za každé místo (minimálně tři) a účet rychle roste. getRIDA vám dá první uživatele zdarma, poté uplatní minimální cenu a nativně spojuje úkoly, diskuze a rozhodnutí, aniž byste stavěli složitý kolos. Vaše data zůstávají v Evropě a kdykoli je lze exportovat, zatímco přísné uložení dat v EU u monday.com závisí na tarifu.",
+
         pickRivalTitle: "Vyberte si monday.com",
         pickRival: [
           "Chcete velmi vizuální a vysoce přizpůsobitelnou platformu.",
@@ -246,7 +256,7 @@ const cs: Dictionary = {
           discussions: "Komentáře u karet",
           vues: "Kanban pro všechny; kalendář, časová osa a tabule od tarifu Premium",
           automatisations: "Automatizace Butler v ceně; 200+ Power-Upů a integrací",
-          langues: "Více než dvacet"
+          langues: "21 jazyků"
         },
         adv: {
           prix: "g",
@@ -256,8 +266,12 @@ const cs: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, alternativa k Trellu s podúkoly a datovou suverenitou",
+
+        why: "Trello je ideální pro minimalistický kanban, ale narazí na své meze, jakmile potřebujete zanořené podúkoly, strukturované diskuze nebo data v Evropě. getRIDA se používá stejně snadno a zároveň nabízí neomezené zanořování podúkolů, rozhodnutí soustředěná v projektu a evropské hostování ve výchozím nastavení, bez přechodu na vyšší cenovou úroveň.",
+
         pickRivalTitle: "Vyberte si Trello",
         pickRival: [
           "Vaše potřeby plně pokryje jednoduchá kanbanová tabule.",
@@ -293,7 +307,7 @@ const cs: Dictionary = {
           discussions: "Komentáře na stránkách",
           vues: "Tabulka, seznam, kanban, kalendář, galerie, časová osa",
           automatisations: "Tlačítka (všechny tarify), základní automatizace (placené), veřejné API",
-          langues: "Zhruba dvacet (podle zdrojů)"
+          langues: "22 jazyky"
         },
         adv: {
           prix: "g",
@@ -303,8 +317,12 @@ const cs: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, alternativa k Notionu připravená pro řízení projektů",
+
+        why: "Notion je skvělý pracovní prostor, ale řízení projektů si v něm musíte postavit ručně. getRIDA odvede práci hned od začátku: zanořené podúkoly, sledování týmu a hotová zobrazení, bez sestavování databází. A vaše data jsou ve výchozím nastavení v Evropě, zatímco Notion vyhrazuje uložení dat v EU svému tarifu Enterprise.",
+
         pickRivalTitle: "Vyberte si Notion",
         pickRival: [
           "Chcete dokumentační prostor a databáze na míru.",
@@ -340,18 +358,22 @@ const cs: Dictionary = {
           discussions: "Komentáře a integrovaný chat",
           vues: "Velmi početná: seznam, tabule, kalendář, Gantt, vytížení…",
           automatisations: "Nativní automatizace; 1000+ integrací",
-          langues: "Šest (včetně FR, EN, ES, DE, IT)"
+          langues: "6 jazyků (včetně FR, EN, ES, DE, IT)"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "eq",
           vues: "r",
           automatisations: "r",
-          langues: "eq"
+          langues: "g"
         },
+        h1: "getRIDA, alternativa k ClickUpu bez složitosti",
+
+        why: "ClickUp vrší funkce za cenu křivky učení, kterou mnozí považují za strmou. getRIDA sází na opak: to podstatné hned k použití, podúkoly s neomezeným zanořením, rozhraní v 15 jazycích a vaše data v Evropě od prvního dne, bez vršení úrovní a složitosti.",
+
         pickRivalTitle: "Vyberte si ClickUp",
         pickRival: [
           "Chcete nástroj vše v jednom pokrývající co nejvíce případů.",

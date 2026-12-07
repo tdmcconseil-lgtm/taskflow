@@ -86,7 +86,7 @@ const tr: Dictionary = {
         {
           key: "sousTaches",
           label: "İç içe alt görevler",
-          getrida: "Evet, çok düzeyli iç içe yapı"
+          getrida: "Evet, sınırsız iç içe yapı"
         },
         {
           key: "discussions",
@@ -106,9 +106,11 @@ const tr: Dictionary = {
         {
           key: "langues",
           label: "Arayüz dilleri",
-          getrida: "15"
+          getrida: "15 dil"
         }
       ],
+      whyTitle: "Neden {rival} yerine getRIDA’yı tercih etmelisiniz?",
+
       pickGetridaTitle: "getRIDA'yı seçin",
       pickIf: "şu durumda…",
       pickGetrida: [
@@ -152,18 +154,22 @@ const tr: Dictionary = {
           discussions: "Görevlerde yorumlar",
           vues: "Zaman çizelgesi, Gantt, portföyler, takvim",
           automatisations: "Gelişmiş kurallar ve geniş entegrasyon kataloğu",
-          langues: "On'dan fazla"
+          langues: "13 dil"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "g"
         },
+        h1: "getRIDA, Asana’nın Avrupa’da barındırılan alternatifi",
+
+        why: "Asana, büyük kuruluşlar ve gelişmiş iş akışları için tasarlanmıştır. Ekibiniz esas olarak görevleri, tartışmaları ve kararları yüksek bir bedel ödemeden bir araya getirmek istiyorsa getRIDA doğrudan işe koyulur: ilk kullanıcılarınız ücretsiz, ardından taban fiyat, sınırsız iç içe alt görevler ve Avrupa’da barındırılan verileriniz. Asana’nın pek çok ekibin hiç kullanmadığı özellikler için ücret aldığı yerde siz sadelik ve veri egemenliği kazanırsınız.",
+
         pickRivalTitle: "Asana'yı seçin",
         pickRival: [
           "Karmaşık iş akışlarına sahip büyük bir kuruluşsanız.",
@@ -199,18 +205,22 @@ const tr: Dictionary = {
           discussions: "Öğe başına güncelleme akışı ve yorumlar",
           vues: "Kanban ve tablo; zaman çizelgesi/Gantt ve takvim Standard'dan itibaren",
           automatisations: "Otomasyonlar ve entegrasyonlar işlem/ay olarak ölçülür; 850+ uygulama",
-          langues: "Yaklaşık on beş"
+          langues: "15 dil"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, monday.com’un maliyeti kontrol altında tutan alternatifi",
+
+        why: "monday.com özelleştirmesiyle cezbeder, ancak koltuk başına ücretlendirir (en az üç) ve fatura hızla kabarır. getRIDA ilk kullanıcılarınızı ücretsiz sunar, ardından taban fiyat uygular ve görevleri, tartışmaları ve kararları baştan bir araya getirir; karmaşık bir yapı kurmanıza gerek kalmadan. Verileriniz Avrupa’da kalır ve istediğiniz an dışa aktarılabilir; monday.com’un katı AB veri ikameti ise plana bağlıdır.",
+
         pickRivalTitle: "monday.com'u seçin",
         pickRival: [
           "Çok görsel ve yüksek düzeyde özelleştirilebilir bir platform istiyorsanız.",
@@ -246,7 +256,7 @@ const tr: Dictionary = {
           discussions: "Kartlarda yorumlar",
           vues: "Herkes için Kanban; takvim, zaman çizelgesi ve tablo Premium'dan itibaren",
           automatisations: "Butler otomasyonu dahil; 200+ Power-Up ve entegrasyon",
-          langues: "Yirmiden fazla"
+          langues: "21 dil"
         },
         adv: {
           prix: "g",
@@ -256,8 +266,12 @@ const tr: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, alt görevler ve veri egemenliği sunan Trello alternatifi",
+
+        why: "Trello minimal bir kanban için mükemmeldir, ancak iç içe alt görevlere, yapılandırılmış tartışmalara veya Avrupa’daki verilere ihtiyaç duyduğunuzda sınırlarını gösterir. getRIDA en az onun kadar kolay kullanılır; üstelik sınırsız iç içe alt görevler, projede toplanan kararlar ve varsayılan olarak Avrupa barındırması sunar; hem de fiyat kademesini yükseltmeden.",
+
         pickRivalTitle: "Trello'yu seçin",
         pickRival: [
           "İhtiyacınız tamamen basit bir kanban panosuna sığıyorsa.",
@@ -293,7 +307,7 @@ const tr: Dictionary = {
           discussions: "Sayfalarda yorumlar",
           vues: "Tablo, liste, kanban, takvim, galeri, zaman çizelgesi",
           automatisations: "Düğmeler (tüm planlar), temel otomasyonlar (ücretli), herkese açık API",
-          langues: "Yaklaşık yirmi (kaynaklara göre)"
+          langues: "22 dil"
         },
         adv: {
           prix: "g",
@@ -303,8 +317,12 @@ const tr: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, proje yönetimine hazır Notion alternatifi",
+
+        why: "Notion olağanüstü bir çalışma alanıdır, ancak proje yönetimini orada elle kurmanız gerekir. getRIDA işi kutudan çıkar çıkmaz yapar: iç içe alt görevler, ekip takibi ve kullanıma hazır görünümler, veritabanı kurmanıza gerek kalmadan. Üstelik verileriniz varsayılan olarak Avrupa’dadır; Notion ise AB veri ikametini Enterprise planına saklar.",
+
         pickRivalTitle: "Notion'ı seçin",
         pickRival: [
           "Belge alanı ve özel veritabanları istiyorsanız.",
@@ -340,18 +358,22 @@ const tr: Dictionary = {
           discussions: "Yorumlar ve yerleşik sohbet",
           vues: "Çok sayıda: liste, tablo, takvim, Gantt, iş yükü…",
           automatisations: "Yerleşik otomasyonlar; 1000+ entegrasyon",
-          langues: "Altı (FR, EN, ES, DE, IT dahil)"
+          langues: "6 dil (FR, EN, ES, DE, IT dahil)"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "eq",
           vues: "r",
           automatisations: "r",
-          langues: "eq"
+          langues: "g"
         },
+        h1: "getRIDA, karmaşıklık olmadan ClickUp alternatifi",
+
+        why: "ClickUp özellikleri üst üste yığar, ama bunun bedeli çoğu kişinin dik bulduğu bir öğrenme eğrisidir. getRIDA tam tersini seçer: temel işlevler anında kullanılır, sınırsız iç içe alt görevler, 15 dilde bir arayüz ve ilk günden itibaren Avrupa’daki verileriniz; kademeler ve karmaşıklık yığmadan.",
+
         pickRivalTitle: "ClickUp'ı seçin",
         pickRival: [
           "En fazla senaryoyu kapsayan hepsi bir arada bir araç istiyorsanız.",

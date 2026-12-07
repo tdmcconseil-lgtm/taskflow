@@ -86,7 +86,7 @@ const ja: Dictionary = {
         {
           key: "sousTaches",
           label: "入れ子のサブタスク",
-          getrida: "対応、深い入れ子が可能"
+          getrida: "対応、無制限の入れ子が可能"
         },
         {
           key: "discussions",
@@ -106,9 +106,11 @@ const ja: Dictionary = {
         {
           key: "langues",
           label: "インターフェースの言語",
-          getrida: "15"
+          getrida: "15言語"
         }
       ],
+      whyTitle: "{rival} ではなく getRIDA を選ぶ理由とは？",
+
       pickGetridaTitle: "getRIDA を選ぶ",
       pickIf: "のはこんなとき…",
       pickGetrida: [
@@ -152,18 +154,22 @@ const ja: Dictionary = {
           discussions: "タスクへのコメント",
           vues: "タイムライン、ガント、ポートフォリオ、カレンダー",
           automatisations: "高度なルールと豊富な連携カタログ",
-          langues: "十数言語以上"
+          langues: "13言語"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "g"
         },
+        h1: "getRIDA、ヨーロッパでホスティングされる Asana の代替",
+
+        why: "Asana は大規模な組織や高度なワークフロー向けに作られています。チームがまず求めているのが、高額な費用をかけずにタスク・ディスカッション・意思決定を一つにまとめることなら、getRIDA は要点を押さえています。最初のユーザーは無料、その後は下限価格、サブタスクは無制限に入れ子にでき、データはヨーロッパでホスティングされます。多くのチームが使わない機能に Asana が課金する分を、あなたはシンプルさとデータ主権として手に入れられます。",
+
         pickRivalTitle: "Asana を選ぶ",
         pickRival: [
           "複雑なワークフローを持つ大規模な組織である。",
@@ -199,18 +205,22 @@ const ja: Dictionary = {
           discussions: "アイテムごとの更新フィードとコメント",
           vues: "カンバンとテーブル。タイムライン/ガントとカレンダーは Standard から",
           automatisations: "自動化と連携は月あたりのアクション数で計測。850以上のアプリ",
-          langues: "十数言語程度"
+          langues: "15言語"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA、コストを抑えられる monday.com の代替",
+
+        why: "monday.com はカスタマイズ性で魅力的ですが、席単位で課金され（最低3席）、請求額はすぐに膨らみます。getRIDA は最初のユーザーを無料で提供し、その後は下限価格を適用し、タスク・ディスカッション・意思決定をはじめから一つにまとめます。複雑な仕組みを組み上げる必要はありません。データはヨーロッパに留まり、いつでもエクスポートできます。一方、monday.com の厳格な EU データ保管はプラン次第です。",
+
         pickRivalTitle: "monday.com を選ぶ",
         pickRival: [
           "非常にビジュアルで高度にカスタマイズできるプラットフォームがよい。",
@@ -246,7 +256,7 @@ const ja: Dictionary = {
           discussions: "カードへのコメント",
           vues: "カンバンは全員向け。カレンダー、タイムライン、テーブルは Premium から",
           automatisations: "Butler 自動化が標準。200以上の Power-Up と連携",
-          langues: "20言語以上"
+          langues: "21言語"
         },
         adv: {
           prix: "g",
@@ -256,8 +266,12 @@ const ja: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA、サブタスクとデータ主権を備えた Trello の代替",
+
+        why: "Trello はミニマルなカンバンには最適ですが、入れ子のサブタスクや構造化されたディスカッション、ヨーロッパでのデータ保管が必要になると途端に限界が見えてきます。getRIDA は同じくらい簡単に使い始められ、しかもサブタスクの無制限な入れ子、プロジェクトに集約された意思決定、そして標準でのヨーロッパ・ホスティングを備えています。料金帯を上げる必要もありません。",
+
         pickRivalTitle: "Trello を選ぶ",
         pickRival: [
           "必要なことがシンプルなカンバンボードに完全に収まる。",
@@ -293,7 +307,7 @@ const ja: Dictionary = {
           discussions: "ページへのコメント",
           vues: "テーブル、リスト、カンバン、カレンダー、ギャラリー、タイムライン",
           automatisations: "ボタン（全プラン）、基本的な自動化（有料）、公開 API",
-          langues: "20言語程度（出典による）"
+          langues: "22言語"
         },
         adv: {
           prix: "g",
@@ -303,8 +317,12 @@ const ja: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA、プロジェクト管理にすぐ使える Notion の代替",
+
+        why: "Notion は素晴らしいワークスペースですが、プロジェクト管理は自分で一から組み立てる必要があります。getRIDA は最初から仕事をこなします。入れ子のサブタスク、チームの進捗管理、そのまま使えるビューを、データベースを組み立てることなく提供します。しかもデータは標準でヨーロッパにあります。一方、Notion は EU データ保管を Enterprise プランに限定しています。",
+
         pickRivalTitle: "Notion を選ぶ",
         pickRival: [
           "ドキュメント用のスペースとカスタムデータベースがほしい。",
@@ -346,12 +364,16 @@ const ja: Dictionary = {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "eq",
           vues: "r",
           automatisations: "r",
-          langues: "eq"
+          langues: "g"
         },
+        h1: "getRIDA、複雑さのない ClickUp の代替",
+
+        why: "ClickUp は機能を積み重ねますが、その代償として多くの人が急だと感じる学習曲線があります。getRIDA は逆の賭けに出ます。要点はすぐに使え、サブタスクは無制限に入れ子にでき、インターフェースは 15 言語に対応し、データは初日からヨーロッパにあります。階層を積み上げることも、複雑さもありません。",
+
         pickRivalTitle: "ClickUp を選ぶ",
         pickRival: [
           "できるだけ多くのケースをカバーするオールインワンツールがよい。",

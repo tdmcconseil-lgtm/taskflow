@@ -73,12 +73,14 @@ const it: Dictionary = {
         { key: "prix", label: "Prezzo per utente", getrida: "Prezzo minimo, i tuoi primi utenti gratis" },
         { key: "hebergement", label: "Hosting dei dati", getrida: "Europa" },
         { key: "souverainete", label: "Sovranità ed esportazione", getrida: "Dati sotto il tuo controllo, esportabili in qualsiasi momento" },
-        { key: "sousTaches", label: "Sottoattività annidate", getrida: "Sì, annidamento profondo" },
+        { key: "sousTaches", label: "Sottoattività annidate", getrida: "Sì, annidamento illimitato" },
         { key: "discussions", label: "Discussioni e decisioni", getrida: "Riunite in modo nativo nel progetto" },
         { key: "vues", label: "Viste avanzate (timeline, portfoli)", getrida: "Viste elenco e bacheca" },
         { key: "automatisations", label: "Automazioni e integrazioni", getrida: "Ecosistema ridotto" },
-        { key: "langues", label: "Lingue dell’interfaccia", getrida: "15" },
+        { key: "langues", label: "Lingue dell’interfaccia", getrida: "15 lingue" },
       ],
+      whyTitle: "Perché scegliere getRIDA invece di {rival}?",
+
       pickGetridaTitle: "Scegli getRIDA",
       pickIf: "se…",
       pickGetrida: [
@@ -127,9 +129,13 @@ const it: Dictionary = {
           discussions: "Commenti sulle attività",
           vues: "Timeline, Gantt, portfoli, calendario",
           automatisations: "Regole avanzate e ampio catalogo di integrazioni",
-          langues: "Più di una dozzina",
+          langues: "13 lingue",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "eq", discussions: "g", vues: "r", automatisations: "r", langues: "r" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "g" },
+        h1: "getRIDA, l’alternativa ad Asana con hosting in Europa",
+
+        why: "Asana è pensato per le grandi organizzazioni e i flussi di lavoro avanzati. Se il tuo team vuole soprattutto riunire attività, discussioni e decisioni senza pagare cifre elevate, getRIDA va dritto al punto: i primi utenti gratis, poi un prezzo minimo, sotto-attività con annidamento illimitato e i tuoi dati ospitati in Europa. Guadagni in semplicità e sovranità ciò che Asana fa pagare in funzioni che molti team non usano mai.",
+
         pickRivalTitle: "Scegli Asana",
         pickRival: [
           "Sei una grande organizzazione con flussi di lavoro complessi.",
@@ -158,9 +164,13 @@ const it: Dictionary = {
           discussions: "Thread di aggiornamenti e commenti per elemento",
           vues: "Kanban e bacheca; cronologia/Gantt e calendario da Standard",
           automatisations: "Automazioni e integrazioni misurate in azioni/mese; 850+ app",
-          langues: "Una quindicina",
+          langues: "15 lingue",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "eq", discussions: "g", vues: "r", automatisations: "r", langues: "r" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "eq" },
+        h1: "getRIDA, l’alternativa a monday.com con i costi sotto controllo",
+
+        why: "monday.com conquista per la personalizzazione, ma fattura per postazione (minimo tre) e il conto sale in fretta. getRIDA ti offre i primi utenti gratis, poi applica un prezzo minimo e riunisce in modo nativo attività, discussioni e decisioni, senza costruire una macchina complicata. I tuoi dati restano in Europa ed esportabili in qualsiasi momento, mentre la rigorosa residenza UE di monday.com dipende dal piano.",
+
         pickRivalTitle: "Scegli monday.com",
         pickRival: [
           "Vuoi una piattaforma molto visiva e altamente personalizzabile.",
@@ -189,9 +199,13 @@ const it: Dictionary = {
           discussions: "Commenti sulle schede",
           vues: "Kanban per tutti; calendario, cronologia e tabella da Premium",
           automatisations: "Automazione Butler inclusa; 200+ Power-Up e integrazioni",
-          langues: "Più di venti",
+          langues: "21 lingue",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "r" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "eq" },
+        h1: "getRIDA, l’alternativa a Trello con sotto-attività e sovranità",
+
+        why: "Trello è perfetto per un kanban essenziale, ma mostra i suoi limiti non appena servono sotto-attività annidate, discussioni strutturate o dati in Europa. getRIDA resta altrettanto semplice da usare e offre al tempo stesso l’annidamento illimitato delle sotto-attività, le decisioni riunite nel progetto e l’hosting europeo di default, senza cambiare fascia di prezzo.",
+
         pickRivalTitle: "Scegli Trello",
         pickRival: [
           "Il tuo bisogno rientra interamente in una semplice bacheca kanban.",
@@ -220,9 +234,13 @@ const it: Dictionary = {
           discussions: "Commenti sulle pagine",
           vues: "Tabella, elenco, kanban, calendario, galleria, cronologia",
           automatisations: "Pulsanti (tutti i piani), automazioni di base (a pagamento), API pubblica",
-          langues: "Una ventina (a seconda delle fonti)",
+          langues: "22 lingue",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "r" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "g", vues: "r", automatisations: "r", langues: "eq" },
+        h1: "getRIDA, l’alternativa a Notion pronta per la gestione dei progetti",
+
+        why: "Notion è uno spazio di lavoro straordinario, ma la gestione dei progetti va costruita a mano. getRIDA fa il lavoro fin da subito: sotto-attività annidate, monitoraggio del team e viste pronte all’uso, senza montare database. E i tuoi dati sono in Europa di default, mentre Notion riserva la residenza UE al suo piano Enterprise.",
+
         pickRivalTitle: "Scegli Notion",
         pickRival: [
           "Vuoi uno spazio documentale e database su misura.",
@@ -251,9 +269,13 @@ const it: Dictionary = {
           discussions: "Commenti e chat integrata",
           vues: "Molto numerose: elenco, bacheca, calendario, Gantt, carico di lavoro…",
           automatisations: "Automazioni native; 1000+ integrazioni",
-          langues: "Sei (tra cui FR, EN, ES, DE, IT)",
+          langues: "6 lingue (tra cui FR, EN, ES, DE, IT)",
         },
-        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "eq", discussions: "eq", vues: "r", automatisations: "r", langues: "eq" },
+        adv: { prix: "g", hebergement: "g", souverainete: "g", sousTaches: "g", discussions: "eq", vues: "r", automatisations: "r", langues: "g" },
+        h1: "getRIDA, l’alternativa a ClickUp senza la complessità",
+
+        why: "ClickUp accumula funzioni al prezzo di una curva di apprendimento che molti giudicano ripida. getRIDA punta sul contrario: l’essenziale subito operativo, sotto-attività con annidamento illimitato, un’interfaccia in 15 lingue e i tuoi dati in Europa fin dal primo giorno, senza accumulare livelli né complessità.",
+
         pickRivalTitle: "Scegli ClickUp",
         pickRival: [
           "Vuoi uno strumento tutto-in-uno che copra il maggior numero di casi.",

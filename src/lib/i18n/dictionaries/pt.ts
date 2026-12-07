@@ -86,7 +86,7 @@ const pt: Dictionary = {
         {
           key: "sousTaches",
           label: "Subtarefas aninhadas",
-          getrida: "Sim, aninhamento profundo"
+          getrida: "Sim, aninhamento ilimitado"
         },
         {
           key: "discussions",
@@ -106,9 +106,11 @@ const pt: Dictionary = {
         {
           key: "langues",
           label: "Idiomas da interface",
-          getrida: "15"
+          getrida: "15 idiomas"
         }
       ],
+      whyTitle: "Porquê escolher o getRIDA em vez do {rival}?",
+
       pickGetridaTitle: "Escolha o getRIDA",
       pickIf: "se…",
       pickGetrida: [
@@ -152,18 +154,22 @@ const pt: Dictionary = {
           discussions: "Comentários nas tarefas",
           vues: "Cronograma, Gantt, portefólios, calendário",
           automatisations: "Regras avançadas e vasto catálogo de integrações",
-          langues: "Mais de uma dezena"
+          langues: "13 idiomas"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "g"
         },
+        h1: "getRIDA, a alternativa ao Asana alojada na Europa",
+
+        why: "O Asana é feito para grandes organizações e fluxos de trabalho avançados. Se a sua equipa quer sobretudo reunir tarefas, discussões e decisões sem pagar caro, o getRIDA vai ao essencial: os primeiros utilizadores grátis, depois um preço mínimo, subtarefas com aninhamento ilimitado e os seus dados alojados na Europa. Ganha em simplicidade e soberania aquilo que o Asana cobra em funcionalidades que muitas equipas nunca utilizam.",
+
         pickRivalTitle: "Escolha o Asana",
         pickRival: [
           "É uma grande organização com fluxos de trabalho complexos.",
@@ -199,18 +205,22 @@ const pt: Dictionary = {
           discussions: "Fio de atualizações e comentários por item",
           vues: "Kanban e tabela; cronograma/Gantt e calendário a partir do Standard",
           automatisations: "Automatizações e integrações medidas em ações/mês; mais de 850 apps",
-          langues: "Cerca de quinze"
+          langues: "15 idiomas"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, a alternativa ao monday.com com os custos controlados",
+
+        why: "O monday.com seduz pela personalização, mas cobra por lugar (mínimo de três) e a fatura sobe depressa. O getRIDA oferece-lhe os primeiros utilizadores grátis, aplica depois um preço mínimo e reúne de forma nativa tarefas, discussões e decisões, sem montar uma engrenagem complicada. Os seus dados ficam na Europa e exportáveis a qualquer momento, ao passo que a residência rigorosa na UE do monday.com depende do plano.",
+
         pickRivalTitle: "Escolha o monday.com",
         pickRival: [
           "Quer uma plataforma muito visual e altamente personalizável.",
@@ -246,7 +256,7 @@ const pt: Dictionary = {
           discussions: "Comentários nos cartões",
           vues: "Kanban para todos; calendário, cronograma e tabela a partir do Premium",
           automatisations: "Automatização Butler incluída; mais de 200 Power-Ups e integrações",
-          langues: "Mais de vinte"
+          langues: "21 idiomas"
         },
         adv: {
           prix: "g",
@@ -256,8 +266,12 @@ const pt: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, a alternativa ao Trello com subtarefas e soberania",
+
+        why: "O Trello é perfeito para um kanban mínimo, mas mostra os seus limites assim que precisa de subtarefas aninhadas, discussões estruturadas ou dados na Europa. O getRIDA é igualmente fácil de usar e oferece ao mesmo tempo aninhamento ilimitado de subtarefas, as decisões reunidas no projeto e alojamento europeu por predefinição, sem mudar de escalão de preço.",
+
         pickRivalTitle: "Escolha o Trello",
         pickRival: [
           "A sua necessidade cabe inteiramente num quadro kanban simples.",
@@ -293,7 +307,7 @@ const pt: Dictionary = {
           discussions: "Comentários nas páginas",
           vues: "Tabela, lista, kanban, calendário, galeria, cronograma",
           automatisations: "Botões (todos os planos), automatizações básicas (pago), API pública",
-          langues: "Cerca de vinte (consoante as fontes)"
+          langues: "22 idiomas"
         },
         adv: {
           prix: "g",
@@ -303,8 +317,12 @@ const pt: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, a alternativa ao Notion pronta para a gestão de projetos",
+
+        why: "O Notion é um espaço de trabalho notável, mas a gestão de projetos tem de ser construída à mão. O getRIDA faz o trabalho logo à partida: subtarefas aninhadas, acompanhamento da equipa e vistas prontas a usar, sem montar bases de dados. E os seus dados estão na Europa por predefinição, enquanto o Notion reserva a residência na UE para o seu plano Enterprise.",
+
         pickRivalTitle: "Escolha o Notion",
         pickRival: [
           "Quer um espaço documental e bases de dados à medida.",
@@ -340,18 +358,22 @@ const pt: Dictionary = {
           discussions: "Comentários e chat integrado",
           vues: "Muitíssimas: lista, quadro, calendário, Gantt, carga de trabalho…",
           automatisations: "Automatizações nativas; mais de 1000 integrações",
-          langues: "Seis (incluindo FR, EN, ES, DE, IT)"
+          langues: "6 idiomas (incluindo FR, EN, ES, DE, IT)"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "eq",
           vues: "r",
           automatisations: "r",
-          langues: "eq"
+          langues: "g"
         },
+        h1: "getRIDA, a alternativa ao ClickUp sem a complexidade",
+
+        why: "O ClickUp acumula funcionalidades à custa de uma curva de aprendizagem que muitos consideram acentuada. O getRIDA aposta no contrário: o essencial logo operacional, subtarefas com aninhamento ilimitado, uma interface em 15 idiomas e os seus dados na Europa desde o primeiro dia, sem acumular níveis nem complexidade.",
+
         pickRivalTitle: "Escolha o ClickUp",
         pickRival: [
           "Quer uma ferramenta tudo-em-um que cubra o máximo de casos.",

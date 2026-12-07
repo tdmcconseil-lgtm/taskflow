@@ -86,7 +86,7 @@ const fi: Dictionary = {
         {
           key: "sousTaches",
           label: "Sisäkkäiset alatehtävät",
-          getrida: "Kyllä, syvä sisäkkäisyys"
+          getrida: "Kyllä, rajaton sisäkkäisyys"
         },
         {
           key: "discussions",
@@ -106,9 +106,11 @@ const fi: Dictionary = {
         {
           key: "langues",
           label: "Käyttöliittymän kielet",
-          getrida: "15"
+          getrida: "15 kieltä"
         }
       ],
+      whyTitle: "Miksi valita getRIDA eikä {rival}?",
+
       pickGetridaTitle: "Valitse getRIDA",
       pickIf: "jos…",
       pickGetrida: [
@@ -152,18 +154,22 @@ const fi: Dictionary = {
           discussions: "Kommentit tehtävissä",
           vues: "Aikajana, Gantt, portfoliot, kalenteri",
           automatisations: "Edistyneet säännöt ja laaja integraatiovalikoima",
-          langues: "Yli kymmenen"
+          langues: "13 kieltä"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "g"
         },
+        h1: "getRIDA, Euroopassa isännöity vaihtoehto Asanalle",
+
+        why: "Asana on rakennettu suurille organisaatioille ja edistyneille työnkuluille. Jos tiimisi haluaa ennen kaikkea koota tehtävät, keskustelut ja päätökset maksamatta huippuhintaa, getRIDA menee suoraan asiaan: ensimmäiset käyttäjät ilmaiseksi, sen jälkeen vähimmäishinta, rajattomasti sisäkkäisiä osatehtäviä ja tietosi isännöitynä Euroopassa. Saat yksinkertaisuutena ja datasuvereniteettina sen, mistä Asana veloittaa ominaisuuksilla, joita monet tiimit eivät käytä koskaan.",
+
         pickRivalTitle: "Valitse Asana",
         pickRival: [
           "Olet suuri organisaatio, jolla on monimutkaisia työnkulkuja.",
@@ -199,18 +205,22 @@ const fi: Dictionary = {
           discussions: "Päivitysketju ja kommentit kohteittain",
           vues: "Kanban ja taulukko; aikajana/Gantt ja kalenteri Standardista alkaen",
           automatisations: "Automaatiot ja integraatiot mitataan toimintoina kuukaudessa; yli 850 sovellusta",
-          langues: "Noin viisitoista"
+          langues: "15 kieltä"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, kustannukset kurissa pitävä vaihtoehto monday.comille",
+
+        why: "monday.com vakuuttaa muokattavuudellaan, mutta laskuttaa käyttäjäpaikoittain (vähintään kolme), ja lasku kasvaa nopeasti. getRIDA antaa ensimmäiset käyttäjät ilmaiseksi, soveltaa sen jälkeen vähimmäishintaa ja kokoaa tehtävät, keskustelut ja päätökset valmiiksi yhteen rakentamatta monimutkaista koneistoa. Tietosi pysyvät Euroopassa ja ovat vietävissä milloin tahansa, kun taas monday.comin tiukka EU-sijainti riippuu tilauksesta.",
+
         pickRivalTitle: "Valitse monday.com",
         pickRival: [
           "Haluat hyvin visuaalisen ja erittäin muokattavan alustan.",
@@ -246,7 +256,7 @@ const fi: Dictionary = {
           discussions: "Kommentit korteissa",
           vues: "Kanban kaikille; kalenteri, aikajana ja taulukko Premiumista alkaen",
           automatisations: "Butler-automaatio mukana; yli 200 Power-Upia ja integraatiota",
-          langues: "Yli kaksikymmentä"
+          langues: "21 kieltä"
         },
         adv: {
           prix: "g",
@@ -256,8 +266,12 @@ const fi: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, vaihtoehto Trellolle osatehtävineen ja datasuvereniteetteineen",
+
+        why: "Trello on täydellinen kevyeen kanbaniin, mutta paljastaa rajansa heti, kun tarvitset sisäkkäisiä osatehtäviä, jäsenneltyjä keskusteluja tai dataa Euroopassa. getRIDA on yhtä helppo ottaa käyttöön ja tarjoaa samalla rajattoman osatehtävien sisäkkäisyyden, projektiin koottuihin päätökset ja eurooppalaisen isännöinnin oletuksena, hintaportaasta toiseen siirtymättä.",
+
         pickRivalTitle: "Valitse Trello",
         pickRival: [
           "Tarpeesi mahtuvat kokonaan yksinkertaiseen kanban-tauluun.",
@@ -293,7 +307,7 @@ const fi: Dictionary = {
           discussions: "Kommentit sivuilla",
           vues: "Taulukko, lista, kanban, kalenteri, galleria, aikajana",
           automatisations: "Painikkeet (kaikissa paketeissa), perusautomaatiot (maksullinen), julkinen API",
-          langues: "Noin kaksikymmentä (lähteestä riippuen)"
+          langues: "22 kieltä"
         },
         adv: {
           prix: "g",
@@ -303,8 +317,12 @@ const fi: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, projektivalmis vaihtoehto Notionille",
+
+        why: "Notion on mahtava työtila, mutta projektinhallinta on rakennettava siihen käsin. getRIDA tekee työn heti: sisäkkäiset osatehtävät, tiimin seuranta ja valmiit näkymät ilman tietokantojen kokoamista. Ja tietosi ovat oletuksena Euroopassa, kun taas Notion varaa EU-sijainnin Enterprise-tilaukselleen.",
+
         pickRivalTitle: "Valitse Notion",
         pickRival: [
           "Haluat dokumenttitilan ja räätälöidyt tietokannat.",
@@ -340,18 +358,22 @@ const fi: Dictionary = {
           discussions: "Kommentit ja sisäänrakennettu chat",
           vues: "Erittäin monia: lista, taulukko, kalenteri, Gantt, työkuorma…",
           automatisations: "Natiivit automaatiot; yli 1000 integraatiota",
-          langues: "Kuusi (mukana FR, EN, ES, DE, IT)"
+          langues: "6 kieltä (mukana FR, EN, ES, DE, IT)"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "eq",
           vues: "r",
           automatisations: "r",
-          langues: "eq"
+          langues: "g"
         },
+        h1: "getRIDA, vaihtoehto ClickUpille ilman monimutkaisuutta",
+
+        why: "ClickUp kasaa ominaisuuksia päällekkäin sellaisen oppimiskäyrän hinnalla, jota monet pitävät jyrkkänä. getRIDA panostaa päinvastaiseen: olennainen heti käyttövalmiina, rajattomasti sisäkkäisiä osatehtäviä, 15 kielen käyttöliittymä ja tietosi Euroopassa ensimmäisestä päivästä alkaen, tasoja ja monimutkaisuutta kasaamatta.",
+
         pickRivalTitle: "Valitse ClickUp",
         pickRival: [
           "Haluat kaikki yhdessä -työkalun, joka kattaa mahdollisimman monta käyttötapausta.",
