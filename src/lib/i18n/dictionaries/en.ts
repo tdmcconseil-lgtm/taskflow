@@ -13,7 +13,7 @@ const en: Dictionary = {
       home: {
         title: "getRIDA — Team project and task management",
         description:
-          "getRIDA brings projects, tasks, discussions and decisions together for your whole team. Hosted in Europe, 5 languages, floor pricing. Start for free.",
+          "getRIDA brings projects, tasks, discussions and decisions together for your whole team. Hosted in Europe, 15 languages, floor pricing. Start for free.",
       },
       login: {
         title: "Sign in — getRIDA",
@@ -63,7 +63,7 @@ const en: Dictionary = {
       heroTitle: "Project management at the price of storage — and hosted in Europe.",
       ctaTry: "Try getRIDA for free",
       ctaSee: "See the comparison",
-      trust: ["Hosted in Europe", "5 languages", "No credit card", "Storage included"],
+      trust: ["Hosted in Europe", "15 languages", "No credit card", "Storage included"],
       tableEyebrow: "Point by point",
       tableTitle: "getRIDA vs {rival}, criterion by criterion",
       colCriterion: "Criterion",
@@ -77,7 +77,7 @@ const en: Dictionary = {
         { key: "discussions", label: "Discussions and decisions", getrida: "Built into the project natively" },
         { key: "vues", label: "Advanced views (timeline, portfolios)", getrida: "List and board views" },
         { key: "automatisations", label: "Automations and integrations", getrida: "Smaller ecosystem" },
-        { key: "langues", label: "Interface languages", getrida: "5 (FR, EN, ES, DE, IT)" },
+        { key: "langues", label: "Interface languages", getrida: "15" },
       ],
       pickGetridaTitle: "Choose getRIDA",
       pickIf: "if…",
@@ -116,7 +116,7 @@ const en: Dictionary = {
       asana: {
         name: "Asana",
         heroSub:
-          "Asana is a solid choice. But if your team wants the essentials without paying a premium, with your data in Europe and an interface in 5 languages, getRIDA is for you.",
+          "Asana is a solid choice. But if your team wants the essentials without paying a premium, with your data in Europe and an interface in 15 languages, getRIDA is for you.",
         intro:
           "getRIDA and Asana serve the same goal: bringing a team’s projects, tasks and conversations together. Asana targets large organizations and advanced workflows; getRIDA targets teams that want a simple, sovereign, affordable tool. Here’s where each one wins, honestly.",
         cells: {
@@ -209,7 +209,7 @@ const en: Dictionary = {
       notion: {
         name: "Notion",
         heroSub:
-          "Notion is a workspace of rare flexibility. But to manage projects, everything has to be built. getRIDA does the work from the moment you open it, with your data in Europe and an interface in 5 languages.",
+          "Notion is a workspace of rare flexibility. But to manage projects, everything has to be built. getRIDA does the work from the moment you open it, with your data in Europe and an interface in 15 languages.",
         intro:
           "Notion shines for documentation and custom databases. The trade-off: project management has to be cobbled together (subtasks, views, tracking you build yourself). getRIDA is ready to use for tasks and teams. Here’s the honest comparison.",
         cells: {
@@ -1185,7 +1185,7 @@ const en: Dictionary = {
     heroPrimary: "Start for free",
     heroNoCard: "No credit card required",
     trustEu: "Hosted in Europe",
-    trustLangs: "Five languages: EN · FR · ES · DE · IT",
+    trustLangs: "15 languages",
     trustStorage: "Storage included",
     advantagesTitle: "Why getRIDA",
     advFloorTitle: "Floor pricing",

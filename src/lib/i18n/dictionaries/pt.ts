@@ -14,7 +14,7 @@ const pt: Dictionary = {
     pages: {
       home: {
         title: "getRIDA — Gestão de projetos e tarefas em equipa",
-        description: "O getRIDA reúne projetos, tarefas, discussões e decisões para toda a equipa. Alojamento na Europa, 5 idiomas, preço mínimo. Comece gratuitamente."
+        description: "O getRIDA reúne projetos, tarefas, discussões e decisões para toda a equipa. Alojamento na Europa, 15 idiomas, preço mínimo. Comece gratuitamente."
       },
       login: {
         title: "Iniciar sessão — getRIDA",
@@ -58,7 +58,7 @@ const pt: Dictionary = {
       ctaSee: "Ver a comparação",
       trust: [
         "Alojado na Europa",
-        "5 idiomas",
+        "15 idiomas",
         "Sem cartão bancário",
         "Armazenamento incluído"
       ],
@@ -106,7 +106,7 @@ const pt: Dictionary = {
         {
           key: "langues",
           label: "Idiomas da interface",
-          getrida: "5 (FR, EN, ES, DE, IT)"
+          getrida: "15"
         }
       ],
       pickGetridaTitle: "Escolha o getRIDA",
@@ -142,7 +142,7 @@ const pt: Dictionary = {
     apps: {
       asana: {
         name: "Asana",
-        heroSub: "O Asana é uma referência sólida. Mas se a sua equipa quer o essencial sem pagar o preço máximo, com os seus dados na Europa e uma interface em 5 idiomas, o getRIDA foi feito para si.",
+        heroSub: "O Asana é uma referência sólida. Mas se a sua equipa quer o essencial sem pagar o preço máximo, com os seus dados na Europa e uma interface em 15 idiomas, o getRIDA foi feito para si.",
         intro: "O getRIDA e o Asana têm o mesmo objetivo: reunir os projetos, as tarefas e as conversas de uma equipa. O Asana destina-se a grandes organizações e fluxos de trabalho avançados; o getRIDA destina-se a equipas que querem uma ferramenta simples, soberana e a preço controlado. Eis onde cada um leva vantagem, com franqueza.",
         cells: {
           prix: "Gratuito até 2 utilizadores; depois Starter 10,99 $ e Advanced 24,99 $ por utilizador/mês (anual)",
@@ -283,7 +283,7 @@ const pt: Dictionary = {
       },
       notion: {
         name: "Notion",
-        heroSub: "O Notion é um espaço de trabalho de rara flexibilidade. Mas, para gerir projetos, tudo está por construir. O getRIDA faz o trabalho logo à abertura, com os seus dados na Europa e uma interface em 5 idiomas.",
+        heroSub: "O Notion é um espaço de trabalho de rara flexibilidade. Mas, para gerir projetos, tudo está por construir. O getRIDA faz o trabalho logo à abertura, com os seus dados na Europa e uma interface em 15 idiomas.",
         intro: "O Notion brilha na documentação e nas bases de dados à medida. A contrapartida: a gestão de projetos é improvisada (subtarefas, vistas e acompanhamento a montar por si). O getRIDA está pronto a usar para tarefas e equipas. Eis a comparação honesta.",
         cells: {
           prix: "Gratuito (membros ilimitados); depois Plus 9,50 € e Business 19,50 € por membro/mês",
@@ -1231,7 +1231,7 @@ const pt: Dictionary = {
     heroPrimary: "Começar gratuitamente",
     heroNoCard: "Sem cartão bancário",
     trustEu: "Alojado na Europa",
-    trustLangs: "Cinco idiomas: FR · EN · ES · DE · IT",
+    trustLangs: "15 idiomas",
     trustStorage: "Armazenamento incluído",
     advantagesTitle: "Porquê o getRIDA",
     advFloorTitle: "Preço mínimo",

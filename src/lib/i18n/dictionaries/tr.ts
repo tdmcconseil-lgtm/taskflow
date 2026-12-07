@@ -14,7 +14,7 @@ const tr: Dictionary = {
     pages: {
       home: {
         title: "getRIDA — Ekipler için proje ve görev yönetimi",
-        description: "getRIDA, tüm ekibiniz için projeleri, görevleri, tartışmaları ve kararları bir araya getirir. Avrupa'da barındırma, 5 dil, taban fiyat. Ücretsiz başlayın."
+        description: "getRIDA, tüm ekibiniz için projeleri, görevleri, tartışmaları ve kararları bir araya getirir. Avrupa'da barındırma, 15 dil, taban fiyat. Ücretsiz başlayın."
       },
       login: {
         title: "Giriş — getRIDA",
@@ -58,7 +58,7 @@ const tr: Dictionary = {
       ctaSee: "Karşılaştırmayı gör",
       trust: [
         "Avrupa'da barındırılır",
-        "5 dil",
+        "15 dil",
         "Kredi kartı gerekmez",
         "Depolama dahil"
       ],
@@ -106,7 +106,7 @@ const tr: Dictionary = {
         {
           key: "langues",
           label: "Arayüz dilleri",
-          getrida: "5 (FR, EN, ES, DE, IT)"
+          getrida: "15"
         }
       ],
       pickGetridaTitle: "getRIDA'yı seçin",
@@ -142,7 +142,7 @@ const tr: Dictionary = {
     apps: {
       asana: {
         name: "Asana",
-        heroSub: "Asana sağlam bir referanstır. Ancak ekibiniz yüksek bedel ödemeden temel özellikleri, verilerinizin Avrupa'da olmasını ve 5 dilli bir arayüzü istiyorsa, getRIDA tam size göre.",
+        heroSub: "Asana sağlam bir referanstır. Ancak ekibiniz yüksek bedel ödemeden temel özellikleri, verilerinizin Avrupa'da olmasını ve 15 dilli bir arayüzü istiyorsa, getRIDA tam size göre.",
         intro: "getRIDA ve Asana aynı amaca hizmet eder: bir ekibin projelerini, görevlerini ve yazışmalarını bir araya getirmek. Asana büyük kuruluşlara ve gelişmiş iş akışlarına yöneliktir; getRIDA ise basit, egemen ve kontrol edilebilir fiyatlı bir araç isteyen ekiplere yöneliktir. İşte her birinin öne çıktığı yerler, dürüstçe.",
         cells: {
           prix: "2 kullanıcıya kadar ücretsiz; sonrasında Starter 10,99 $ ve Advanced 24,99 $, kullanıcı/ay (yıllık)",
@@ -283,7 +283,7 @@ const tr: Dictionary = {
       },
       notion: {
         name: "Notion",
-        heroSub: "Notion, ender rastlanan bir esnekliğe sahip bir çalışma alanıdır. Ancak proje yönetimi için her şeyi sıfırdan kurmanız gerekir. getRIDA ise açılır açılmaz işe yarar; verileriniz Avrupa'da ve arayüz 5 dilde.",
+        heroSub: "Notion, ender rastlanan bir esnekliğe sahip bir çalışma alanıdır. Ancak proje yönetimi için her şeyi sıfırdan kurmanız gerekir. getRIDA ise açılır açılmaz işe yarar; verileriniz Avrupa'da ve arayüz 15 dilde.",
         intro: "Notion, dokümantasyon ve özel veritabanları için parlar. Karşılığı: proje yönetimi orada derme çatma kurulur (alt görevleri, görünümleri ve takibi kendiniz oluşturmanız gerekir). getRIDA ise görevler ve ekipler için kullanıma hazırdır. İşte dürüst karşılaştırma.",
         cells: {
           prix: "Ücretsiz (sınırsız üye); sonrasında Plus 9,50 € ve Business 19,50 €, üye/ay",
@@ -1231,7 +1231,7 @@ const tr: Dictionary = {
     heroPrimary: "Ücretsiz başlayın",
     heroNoCard: "Kredi kartı gerekmez",
     trustEu: "Avrupa'da barındırılır",
-    trustLangs: "Beş dil: FR · EN · ES · DE · IT",
+    trustLangs: "15 dil",
     trustStorage: "Depolama dahil",
     advantagesTitle: "Neden getRIDA",
     advFloorTitle: "Taban fiyat",

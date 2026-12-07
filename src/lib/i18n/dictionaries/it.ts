@@ -13,7 +13,7 @@ const it: Dictionary = {
       home: {
         title: "getRIDA — Gestione di progetti e attività in team",
         description:
-          "getRIDA riunisce progetti, attività, discussioni e decisioni per tutto il team. Ospitato in Europa, 5 lingue, prezzo minimo. Inizia gratis, senza carta.",
+          "getRIDA riunisce progetti, attività, discussioni e decisioni per tutto il team. Ospitato in Europa, 15 lingue, prezzo minimo. Inizia gratis, senza carta.",
       },
       login: {
         title: "Accedi — getRIDA",
@@ -63,7 +63,7 @@ const it: Dictionary = {
       heroTitle: "La gestione dei progetti al prezzo dello spazio — e ospitata in Europa.",
       ctaTry: "Prova getRIDA gratis",
       ctaSee: "Vedi il comparativo",
-      trust: ["Ospitato in Europa", "5 lingue", "Senza carta", "Spazio incluso"],
+      trust: ["Ospitato in Europa", "15 lingue", "Senza carta", "Spazio incluso"],
       tableEyebrow: "Punto per punto",
       tableTitle: "getRIDA vs {rival}, criterio per criterio",
       colCriterion: "Criterio",
@@ -77,7 +77,7 @@ const it: Dictionary = {
         { key: "discussions", label: "Discussioni e decisioni", getrida: "Riunite in modo nativo nel progetto" },
         { key: "vues", label: "Viste avanzate (timeline, portfoli)", getrida: "Viste elenco e bacheca" },
         { key: "automatisations", label: "Automazioni e integrazioni", getrida: "Ecosistema ridotto" },
-        { key: "langues", label: "Lingue dell’interfaccia", getrida: "5 (FR, EN, ES, DE, IT)" },
+        { key: "langues", label: "Lingue dell’interfaccia", getrida: "15" },
       ],
       pickGetridaTitle: "Scegli getRIDA",
       pickIf: "se…",
@@ -116,7 +116,7 @@ const it: Dictionary = {
       asana: {
         name: "Asana",
         heroSub:
-          "Asana è una scelta solida. Ma se il tuo team vuole l’essenziale senza pagare di più, con i tuoi dati in Europa e un’interfaccia in 5 lingue, getRIDA fa per te.",
+          "Asana è una scelta solida. Ma se il tuo team vuole l’essenziale senza pagare di più, con i tuoi dati in Europa e un’interfaccia in 15 lingue, getRIDA fa per te.",
         intro:
           "getRIDA e Asana servono lo stesso scopo: riunire progetti, attività e conversazioni di un team. Asana punta alle grandi organizzazioni e ai flussi di lavoro avanzati; getRIDA punta ai team che vogliono uno strumento semplice, sovrano e dal prezzo contenuto. Ecco dove vince ciascuno, onestamente.",
         cells: {
@@ -209,7 +209,7 @@ const it: Dictionary = {
       notion: {
         name: "Notion",
         heroSub:
-          "Notion è uno spazio di lavoro di rara flessibilità. Ma per gestire i progetti, è tutto da costruire. getRIDA fa il lavoro fin dall’apertura, con i tuoi dati in Europa e un’interfaccia in 5 lingue.",
+          "Notion è uno spazio di lavoro di rara flessibilità. Ma per gestire i progetti, è tutto da costruire. getRIDA fa il lavoro fin dall’apertura, con i tuoi dati in Europa e un’interfaccia in 15 lingue.",
         intro:
           "Notion brilla per la documentazione e i database su misura. Il rovescio della medaglia: la gestione dei progetti va arrangiata (sottoattività, viste, monitoraggio da costruire da sé). getRIDA è pronto all’uso per le attività e i team. Ecco il confronto onesto.",
         cells: {
@@ -1185,7 +1185,7 @@ const it: Dictionary = {
     heroPrimary: "Inizia gratis",
     heroNoCard: "Nessuna carta di credito richiesta",
     trustEu: "Ospitato in Europa",
-    trustLangs: "Cinque lingue: EN · FR · ES · DE · IT",
+    trustLangs: "15 lingue",
     trustStorage: "Archiviazione inclusa",
     advantagesTitle: "Perché getRIDA",
     advFloorTitle: "Prezzo al minimo",
