@@ -2,18 +2,15 @@
 // pages publiques. Tout (canonical, openGraph.url, entrées sitemap, host /
 // sitemap de robots) passe par ici : aucune URL concaténée « en dur » ailleurs.
 //
-// ⚠️ B-READY (voie A aujourd'hui) : getRIDA sert la MÊME URL dans les 5 langues
-// (langue choisie par cookie `tf_lang` / Accept-Language, PAS par l'URL). Donc
-// pas de préfixe de langue, pas d'`alternates.languages`, pas de hreflang.
-// Pour passer à la voie B (routing par langue `/fr /en …` + hreflang) il ne
-// faudra toucher QUE :
-//   1. `buildUrl` ci-dessous (préfixer `/<locale>` quand `locale` est fourni) ;
-//   2. la boucle sur `locales` dans `sitemap.ts` (une entrée par langue) ;
-//   3. `alternates.languages` + x-default dans `buildPageMetadata`.
-// Voir la section « Reste à faire pour B » de la PR + l'impact `src/proxy.ts`.
+// ✅ VOIE B (routing par langue dans l'URL) : chaque page publique est servie
+// sous `/<locale>` (`/fr`, `/en`, …) et déclare ses alternatives `hreflang`.
+// La langue vient désormais de l'URL (préfixe résolu par `src/proxy.ts`, qui
+// réécrit `/fr/login` → `/login` + en-tête `x-locale`), avec repli cookie
+// `tf_lang` / Accept-Language pour l'espace authentifié (non préfixé).
+// Les 15 langues sont indexables (une URL distincte + hreflang réciproques).
 
 import type { Metadata } from "next";
-import type { Locale } from "@/lib/i18n/config";
+import { locales, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
 
 // Base absolue du site. Même source que le reste de l'app (password-reset,
@@ -27,15 +24,57 @@ export const APP_URL = (process.env.APP_URL ?? "http://localhost:3001").replace(
 /**
  * Construit une URL absolue pour un chemin public.
  *
- * Voie A : `locale` est IGNORÉ (une seule URL par page, toutes langues
- * confondues). Le paramètre existe déjà pour que la voie B n'ait qu'à préfixer
- * `/<locale>` ici — sans changer aucun appelant.
+ * Voie B : si `locale` est fourni, l'URL est préfixée par `/<locale>` (URL
+ * indexable propre à la langue). Sans `locale`, l'URL reste NON préfixée : c'est
+ * la « racine nue » détectée (utilisée pour `x-default` et pour `sitemap.xml` /
+ * `robots.txt`, qui ne sont jamais préfixés).
  */
-export function buildUrl(path: string, _locale?: Locale): string {
-  // En voie B : const prefix = _locale ? `/${_locale}` : "";
-  const prefix = "";
+export function buildUrl(path: string, locale?: Locale): string {
+  const prefix = locale ? `/${locale}` : "";
   const normalized = path === "/" ? "" : `/${path.replace(/^\/+/, "")}`;
   return `${APP_URL}${prefix}${normalized}` || `${APP_URL}/`;
+}
+
+// Code hreflang (BCP-47) associé à chaque locale interne. Identité dans la
+// plupart des cas ; deux arbitrages documentés (voir description de PR) :
+//   • zh → `zh-Hans` (chinois simplifié, cohérent avec le contenu) ;
+//   • pt → `pt` (générique : le dictionnaire n'est ni pt-PT ni pt-BR marqué).
+// Note : ceci est le code HREFLANG (ciblage linguistique), distinct de
+// `ogLocale()` (format `og:locale`, où zh reste `zh_CN`).
+export function hreflang(locale: Locale): string {
+  const map: Record<Locale, string> = {
+    fr: "fr",
+    en: "en",
+    es: "es",
+    de: "de",
+    it: "it",
+    pt: "pt",
+    nl: "nl",
+    pl: "pl",
+    tr: "tr",
+    sv: "sv",
+    da: "da",
+    fi: "fi",
+    cs: "cs",
+    zh: "zh-Hans",
+    ja: "ja",
+  };
+  return map[locale];
+}
+
+/**
+ * Table `hreflang → URL` d'une page publique : une entrée par langue (clé
+ * BCP-47) + `x-default` vers la racine nue (sans préfixe, langue auto-détectée).
+ * Source UNIQUE consommée par `buildPageMetadata` (balises `<link alternate>`)
+ * et par `sitemap.ts` (`alternates.languages`), pour garantir la réciprocité.
+ */
+export function buildLanguageAlternates(path: string): Record<string, string> {
+  const languages: Record<string, string> = {};
+  for (const locale of locales) {
+    languages[hreflang(locale)] = buildUrl(path, locale);
+  }
+  languages["x-default"] = buildUrl(path);
+  return languages;
 }
 
 /** Mappe une locale interne vers un code OpenGraph (`og:locale`). */
@@ -93,8 +132,9 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
  * Fabrique les metadata d'une page publique à partir de `(path, locale)` et du
  * dictionnaire. Appelée par les `generateMetadata` des pages.
  *
- * Voie A : pas d'`alternates.languages`. En voie B, ajouter ici :
- *   alternates: { canonical: url, languages: { fr: buildUrl(path,'fr'), … , 'x-default': … } }
+ * Voie B : `alternates.canonical` pointe sur l'URL préfixée de la langue
+ * courante, `alternates.languages` déclare les 15 `hreflang` + `x-default`, et
+ * `openGraph` annonce la locale courante + les 14 autres (`alternateLocale`).
  */
 export function buildPageMetadata(opts: {
   path: string;
@@ -110,7 +150,9 @@ export function buildPageMetadata(opts: {
     description: seo.description,
     alternates: {
       canonical: url,
-      // Voie B : languages: { … }, puis 'x-default'.
+      // 15 `hreflang` (clés BCP-47) + `x-default` → racine nue. Réciproque sur
+      // chaque langue (même table), via la source unique `buildLanguageAlternates`.
+      languages: buildLanguageAlternates(path),
     },
     openGraph: {
       title: seo.title,
@@ -119,6 +161,8 @@ export function buildPageMetadata(opts: {
       siteName: "getRIDA",
       type: "website",
       locale: ogLocale(locale),
+      // Les 14 autres langues servies pour la même page (og:locale:alternate).
+      alternateLocale: locales.filter((l) => l !== locale).map(ogLocale),
       // Les images (1200×630) sont fournies par la convention de fichier
       // `src/app/opengraph-image.tsx` (og:image + twitter:image via le repli
       // Next). Rien à référencer en dur ici.

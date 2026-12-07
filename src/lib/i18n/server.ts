@@ -1,6 +1,9 @@
 // Côté serveur : détermine la langue active et charge le bon dictionnaire.
-// La langue vient du cookie `tf_lang` ; à défaut, de l'en-tête Accept-Language
-// du navigateur ; sinon de la langue par défaut.
+// Voie B : sur les pages publiques, la langue vient de l'URL (`/fr`, `/en`…),
+// transmise par le proxy via l'en-tête `x-locale` — c'est la source prioritaire,
+// pour que l'URL fasse autorité dès la 1re requête. À défaut (espace authentifié,
+// non préfixé), on retombe sur le cookie `tf_lang`, puis l'en-tête Accept-Language
+// du navigateur, puis la langue par défaut.
 import { cookies, headers } from "next/headers";
 import { locales, defaultLocale, LOCALE_COOKIE, type Locale } from "./config";
 import type { Dictionary } from "./dictionaries/fr";
@@ -28,10 +31,17 @@ function isLocale(value: string | undefined | null): value is Locale {
 }
 
 export async function getLocale(): Promise<Locale> {
+  const h = await headers();
+
+  // 1) Langue imposée par l'URL publique (proxy → en-tête `x-locale`).
+  const fromUrl = h.get("x-locale");
+  if (isLocale(fromUrl)) return fromUrl;
+
+  // 2) Choix mémorisé (cookie / compte), utilisé hors routes préfixées.
   const fromCookie = (await cookies()).get(LOCALE_COOKIE)?.value;
   if (isLocale(fromCookie)) return fromCookie;
 
-  const accept = (await headers()).get("accept-language") ?? "";
+  const accept = h.get("accept-language") ?? "";
   for (const part of accept.split(",")) {
     const code = part.split(";")[0]?.trim().slice(0, 2).toLowerCase();
     if (isLocale(code)) return code;
