@@ -8,6 +8,7 @@
 // drainer / le digest (src/lib/notify-dispatch.ts), portés par le scheduler.
 
 import { prisma } from "@/lib/prisma";
+import { filterUsersWithTaskAccess } from "@/lib/access";
 import type {
   NotifChannel,
   DigestFrequency,
@@ -102,14 +103,25 @@ async function recipientsOf(activity: {
   actorId: string;
   targetUserId: string | null;
 }): Promise<string[]> {
+  let candidates: string[];
   if (activity.targetUserId) {
-    return activity.targetUserId === activity.actorId ? [] : [activity.targetUserId];
+    if (activity.targetUserId === activity.actorId) return [];
+    candidates = [activity.targetUserId];
+  } else {
+    const follows = await prisma.taskFollow.findMany({
+      where: { taskId: activity.taskId, following: true, userId: { not: activity.actorId } },
+      select: { userId: true },
+    });
+    candidates = follows.map((f) => f.userId);
   }
-  const follows = await prisma.taskFollow.findMany({
-    where: { taskId: activity.taskId, following: true, userId: { not: activity.actorId } },
-    select: { userId: true },
-  });
-  return follows.map((f) => f.userId);
+  if (candidates.length === 0) return [];
+
+  // Confidentialité : ne notifier que les destinataires ayant RÉELLEMENT accès au
+  // projet de la tâche. Un suiveur conservé après perte d'accès (projet restreint)
+  // ne doit plus recevoir d'email sur cette tâche. Les assignations ouvrent l'accès
+  // en amont (grantProjectAccessToAssignee), donc l'assigné passe ce filtre.
+  const accessible = await filterUsersWithTaskAccess(activity.taskId, candidates);
+  return candidates.filter((userId) => accessible.has(userId));
 }
 
 // Point d'entrée appelé après l'écriture d'une activité (logActivity). Empile
