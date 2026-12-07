@@ -15,6 +15,9 @@ type Adv = "g" | "r" | "eq";
 
 type AppData = {
   name: string;
+  // Lien vers la fiche dédiée du concurrent (`/<locale>/comparatif/<slug>`),
+  // construit côté serveur dans la langue courante (maillage interne SEO).
+  href: string;
   cells: Record<string, string>;
   adv: Record<string, string>;
 };
@@ -107,7 +110,15 @@ export function ComparateurTable({ rows, apps, order, labels }: Props) {
               </th>
               {shown.map((slug) => (
                 <th key={slug} className="w-1/3 px-4 py-3 font-semibold">
-                  {apps[slug].name}
+                  {/* En-tête concurrent cliquable → sa fiche dédiée (maillage
+                      interne). Lien natif : navigation pleine vers une page
+                      publique réécrite par le proxy (rendu serveur fiable). */}
+                  <a
+                    href={apps[slug].href}
+                    className="text-indigo-600 hover:underline dark:text-indigo-400"
+                  >
+                    {apps[slug].name}
+                  </a>
                 </th>
               ))}
             </tr>

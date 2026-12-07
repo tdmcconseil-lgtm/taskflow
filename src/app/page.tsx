@@ -5,9 +5,10 @@ import { getDictionary, getLocale } from "@/lib/i18n/server";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { PricingTable } from "@/components/PricingTable";
 import { ComparateurTable } from "@/components/ComparateurTable";
+import { ComparatifsFooterNav } from "@/components/ComparatifsFooterNav";
 import { LandingSubNav } from "@/components/LandingSubNav";
 import { buttonClass } from "@/components/Button";
-import { buildPageMetadata, buildUrl } from "@/lib/seo/urls";
+import { buildPageMetadata, buildUrl, buildLocalePath } from "@/lib/seo/urls";
 import { FREE_SEATS } from "@/lib/plans";
 
 // Ordre des colonnes concurrentes du comparateur (slugs = clés de
@@ -65,9 +66,25 @@ export default async function Home() {
   const compareApps = Object.fromEntries(
     COMPARE_APPS.map((slug) => {
       const app = t.comparatif.apps[slug];
-      return [slug, { name: app.name, cells: app.cells, adv: app.adv }];
+      // `href` localisé (préfixé par la langue courante) → l'en-tête de colonne
+      // mène directement à la fiche sans repasser par le 307 du proxy.
+      return [
+        slug,
+        {
+          name: app.name,
+          href: buildLocalePath(`/comparatif/${slug}`, locale),
+          cells: app.cells,
+          adv: app.adv,
+        },
+      ];
     }),
   );
+
+  // Rubrique « Comparatifs » du pied de page (maillage interne vers les 5 fiches).
+  const comparatifFooterItems = COMPARE_APPS.map((slug) => ({
+    slug,
+    name: t.comparatif.apps[slug].name,
+  }));
 
   // Sous-navigation collante par thèmes (scroll-spy côté client).
   const navItems = [
@@ -274,6 +291,15 @@ export default async function Home() {
 
       {/* Pied de page */}
       <footer className="border-t border-zinc-200 dark:border-zinc-800">
+        {/* Maillage interne : rubrique « Comparatifs » (5 fiches) présente sur
+            tout le site via ce pied de page. */}
+        <div className="mx-auto w-full max-w-6xl border-b border-zinc-200 px-4 py-6 sm:px-6 dark:border-zinc-800">
+          <ComparatifsFooterNav
+            locale={locale}
+            title={cmp.linksTitle}
+            items={comparatifFooterItems}
+          />
+        </div>
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
             <p className="font-semibold tracking-tight">{t.common.appName}</p>

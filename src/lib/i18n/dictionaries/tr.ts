@@ -52,6 +52,10 @@ const tr: Dictionary = {
   },
   comparatif: {
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "Karşılaştırmalar",
+      otherTitle: "Diğer karşılaştırmalar",
       eyebrow: "Karşılaştırma",
       heroTitle: "Proje yönetimi, depolama fiyatına — üstelik Avrupa'da barındırılıyor.",
       ctaTry: "getRIDA'yı ücretsiz deneyin",

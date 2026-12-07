@@ -52,6 +52,10 @@ const zh: Dictionary = {
   },
   comparatif: {
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "对比",
+      otherTitle: "其他对比",
       eyebrow: "对比",
       heroTitle: "项目管理，只需存储的价格——且托管于欧洲。",
       ctaTry: "免费试用 getRIDA",

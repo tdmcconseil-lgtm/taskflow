@@ -35,6 +35,19 @@ export function buildUrl(path: string, locale?: Locale): string {
   return `${APP_URL}${prefix}${normalized}` || `${APP_URL}/`;
 }
 
+/**
+ * Chemin RELATIF localisé pour un lien interne entre pages publiques
+ * (ex. `/fr/comparatif/asana`). Même préfixe `/<locale>` que `buildUrl`, mais
+ * sans l'origine absolue : à utiliser dans les `href` des liens internes du
+ * site public, pour viser directement l'URL dans la langue courante et ÉVITER
+ * le double saut 307 du proxy (qui redirigerait une URL nue `/comparatif/asana`
+ * vers sa version préfixée). À réserver aux routes publiques préfixées.
+ */
+export function buildLocalePath(path: string, locale: Locale): string {
+  const normalized = path === "/" ? "" : `/${path.replace(/^\/+/, "")}`;
+  return `/${locale}${normalized}`;
+}
+
 // Code hreflang (BCP-47) associé à chaque locale interne. Identité dans la
 // plupart des cas ; deux arbitrages documentés (voir description de PR) :
 //   • zh → `zh-Hans` (chinois simplifié, cohérent avec le contenu) ;

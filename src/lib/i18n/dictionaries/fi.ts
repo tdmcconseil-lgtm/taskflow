@@ -52,6 +52,10 @@ const fi: Dictionary = {
   },
   comparatif: {
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "Vertailut",
+      otherTitle: "Muut vertailut",
       eyebrow: "Vertailu",
       heroTitle: "Projektinhallintaa tallennustilan hintaan — ja Euroopassa isännöitynä.",
       ctaTry: "Kokeile getRIDAa ilmaiseksi",

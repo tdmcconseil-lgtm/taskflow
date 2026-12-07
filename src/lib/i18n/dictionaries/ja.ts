@@ -52,6 +52,10 @@ const ja: Dictionary = {
   },
   comparatif: {
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "比較",
+      otherTitle: "その他の比較",
       eyebrow: "比較",
       heroTitle: "プロジェクト管理を、ストレージ並みの価格で — しかもヨーロッパでホスティング。",
       ctaTry: "getRIDA を無料で試す",

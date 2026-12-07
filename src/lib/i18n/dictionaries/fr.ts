@@ -72,6 +72,10 @@ const fr = {
     // Éléments PARTAGÉS par tous les comparatifs : côté getRIDA (identique
     // partout) + libellés de critères. Une seule source = cohérence garantie.
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "Comparatifs",
+      otherTitle: "Autres comparatifs",
       eyebrow: "Comparatif",
       heroTitle: "La gestion de projet, au prix du stockage — et hébergée en Europe.",
       ctaTry: "Essayer getRIDA gratuitement",

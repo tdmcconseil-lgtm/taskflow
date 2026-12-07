@@ -5,8 +5,9 @@ import { getCurrentUser } from "@/lib/auth/dal";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { ComparatifsFooterNav } from "@/components/ComparatifsFooterNav";
 import { buttonClass } from "@/components/Button";
-import { buildPageMetadata } from "@/lib/seo/urls";
+import { buildPageMetadata, buildLocalePath } from "@/lib/seo/urls";
 
 // Pages comparatives publiques « getRIDA vs <concurrent> » / « alternative à
 // <concurrent> » (acquisition SEO). UNE seule page dynamique : le contenu
@@ -107,6 +108,16 @@ export default async function ComparatifPage({ params }: PageProps<"/comparatif/
   // {rival} dans les libellés partagés → nom du concurrent.
   const tableTitle = s.tableTitle.replace("{rival}", a.name);
   const whyTitle = s.whyTitle.replace("{rival}", a.name);
+
+  // Maillage interne — liens croisés vers les 4 AUTRES fiches + rubrique
+  // « Comparatifs » du pied de page (les 5 fiches). Liens localisés (préfixe de
+  // la langue courante) pour viser directement l'URL dans la bonne langue.
+  const otherApps = SLUGS.filter((slug) => slug !== app).map((slug) => ({
+    slug,
+    name: t.comparatif.apps[slug].name,
+    href: buildLocalePath(`/comparatif/${slug}`, locale),
+  }));
+  const footerItems = SLUGS.map((slug) => ({ slug, name: t.comparatif.apps[slug].name }));
 
   // JSON-LD FAQPage : les questions/réponses peuvent ressortir en rich results.
   const faqJsonLd = {
@@ -277,6 +288,31 @@ export default async function ComparatifPage({ params }: PageProps<"/comparatif/
           </div>
         </section>
 
+        {/* Autres comparatifs — maillage interne vers les 4 autres fiches */}
+        <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+          <h2 className="text-2xl font-semibold tracking-tight">{s.otherTitle}</h2>
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {otherApps.map((other) => (
+              <Link
+                key={other.slug}
+                href={other.href}
+                className="group flex items-center justify-between rounded-2xl border border-zinc-200 bg-white px-5 py-4 font-medium transition hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800 dark:hover:bg-indigo-950/20"
+              >
+                <span>
+                  <span className="text-zinc-400 dark:text-zinc-500">getRIDA vs </span>
+                  {other.name}
+                </span>
+                <span
+                  aria-hidden
+                  className="text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400"
+                >
+                  →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Appel final (CTA) */}
         <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
           <div className="rounded-3xl border border-indigo-200 bg-indigo-50 px-6 py-12 text-center dark:border-indigo-900 dark:bg-indigo-950/30">
@@ -296,6 +332,10 @@ export default async function ComparatifPage({ params }: PageProps<"/comparatif/
 
       {/* Pied de page */}
       <footer className="border-t border-zinc-200 dark:border-zinc-800">
+        {/* Maillage interne : même rubrique « Comparatifs » que l'accueil. */}
+        <div className="mx-auto w-full max-w-6xl border-b border-zinc-200 px-4 py-6 sm:px-6 dark:border-zinc-800">
+          <ComparatifsFooterNav locale={locale} title={s.linksTitle} items={footerItems} />
+        </div>
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-zinc-400">
           <span>{t.landing.footerTagline}</span>
           <span className="text-xs text-zinc-400 dark:text-zinc-600">{a.footnote}</span>
