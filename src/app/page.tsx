@@ -33,7 +33,8 @@ export default async function Home() {
   // et masquerait « Se connecter / S'inscrire ».
   const user = await getCurrentUser();
   const isAuthed = user !== null;
-  const t = await getDictionary();
+  const locale = await getLocale();
+  const t = await getDictionary(locale);
   // Hash du commit déployé (injecté dans l'image au build). Affiché discrètement
   // dans le pied de page ; absent en local, donc rien ne s'affiche en dev.
   const buildSha = process.env.BUILD_SHA;
@@ -77,8 +78,8 @@ export default async function Home() {
   ];
 
   // Données structurées (JSON-LD) : aide les moteurs à comprendre le produit et
-  // l'éditeur. URLs via le helper SEO unique.
-  const homeUrl = buildUrl("/");
+  // l'éditeur. URL canonique préfixée par la langue (cohérente avec le canonical).
+  const homeUrl = buildUrl("/", locale);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [

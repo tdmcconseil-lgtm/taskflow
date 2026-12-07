@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
 import { locales, localeNames, type Locale } from "@/lib/i18n/config";
 import { setLocale } from "@/lib/actions/locale";
 import { Flag } from "@/components/Flag";
 
-// Sélecteur de langue (FR / EN / ES) sur les pages publiques et le profil, sur
-// le même principe que le menu connecté (MenuLocaleSwitcher) : un bouton
-// (drapeau + langue courante) qui déploie la liste VERS LE BAS ; on clique une
-// langue, le choix est mémorisé (cookie) et la page rafraîchie.
+// Sélecteur de langue sur les pages publiques et le profil, sur le même principe
+// que le menu connecté (MenuLocaleSwitcher) : un bouton (drapeau + langue
+// courante) qui déploie la liste VERS LE BAS.
+// Voie B : sur une page PUBLIQUE préfixée (`/fr`, `/en/login`…), changer de
+// langue = NAVIGUER vers `/<nouvelle-locale>/<reste>` (l'URL fait autorité, le
+// proxy pose le cookie). Hors préfixe (espace authentifié / profil), on garde le
+// comportement d'origine : mémoriser le choix (cookie + compte) puis rafraîchir.
 export function LocaleSwitcher({ className = "" }: { className?: string }) {
   const { locale, t } = useI18n();
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -38,6 +42,21 @@ export function LocaleSwitcher({ className = "" }: { className?: string }) {
   function choose(next: Locale) {
     setOpen(false);
     if (next === locale) return;
+
+    // Page publique préfixée : on remplace le segment de langue et on navigue
+    // (le reste du chemin est préservé). Le proxy mémorise la langue en cookie.
+    // Navigation PLEINE (et non router.push) : les routes publiques sont réécrites
+    // par le proxy (`/de` → `/`), si bien qu'une navigation douce côté client
+    // réutiliserait le segment en cache (même route interne) et garderait la
+    // langue précédente. Un chargement complet garantit le bon rendu serveur.
+    const segments = pathname.split("/");
+    if ((locales as readonly string[]).includes(segments[1])) {
+      segments[1] = next;
+      window.location.assign(segments.join("/") || "/");
+      return;
+    }
+
+    // Hors préfixe (espace authentifié / profil) : mémoriser le choix + refresh.
     setPending(true);
     // router.refresh() ne remonte pas ce composant client : on réarme le bouton
     // nous-mêmes, sinon il reste désactivé jusqu'au rechargement complet.
