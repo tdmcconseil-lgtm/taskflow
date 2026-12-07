@@ -86,7 +86,7 @@ const da: Dictionary = {
         {
           key: "sousTaches",
           label: "Indlejrede delopgaver",
-          getrida: "Ja, dyb indlejring"
+          getrida: "Ja, ubegrænset indlejring"
         },
         {
           key: "discussions",
@@ -106,9 +106,11 @@ const da: Dictionary = {
         {
           key: "langues",
           label: "Grænsefladesprog",
-          getrida: "15"
+          getrida: "15 sprog"
         }
       ],
+      whyTitle: "Hvorfor vælge getRIDA frem for {rival}?",
+
       pickGetridaTitle: "Vælg getRIDA",
       pickIf: "hvis …",
       pickGetrida: [
@@ -152,18 +154,22 @@ const da: Dictionary = {
           discussions: "Kommentarer på opgaver",
           vues: "Tidslinje, Gantt, porteføljer, kalender",
           automatisations: "Avancerede regler og stort udvalg af integrationer",
-          langues: "Mere end ti"
+          langues: "13 sprog"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "g"
         },
+        h1: "getRIDA, det Europa-hostede alternativ til Asana",
+
+        why: "Asana er bygget til store organisationer og avancerede arbejdsgange. Hvis dit team først og fremmest vil samle opgaver, diskussioner og beslutninger uden at betale overpris, går getRIDA lige til sagen: dine første brugere gratis, derefter en minimumspris, undeopgaver med ubegrænset indlejring og dine data hostet i Europa. Du vinder i enkelhed og selvbestemmelse det, som Asana tager betaling for i funktioner, mange teams aldrig bruger.",
+
         pickRivalTitle: "Vælg Asana",
         pickRival: [
           "Du er en stor organisation med komplekse workflows.",
@@ -199,18 +205,22 @@ const da: Dictionary = {
           discussions: "Opdateringstråd og kommentarer pr. element",
           vues: "Kanban og tabel; tidslinje/Gantt og kalender fra Standard",
           automatisations: "Automatiseringer og integrationer målt i handlinger/måned; 850+ apps",
-          langues: "Omkring femten"
+          langues: "15 sprog"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, det omkostningsbevidste alternativ til monday.com",
+
+        why: "monday.com overbeviser med sin tilpasningsevne, men fakturerer pr. plads (mindst tre), og regningen vokser hurtigt. getRIDA giver dig dine første brugere gratis, anvender derefter en minimumspris og samler opgaver, diskussioner og beslutninger indbygget, uden at du skal bygge et indviklet maskineri. Dine data bliver i Europa og kan eksporteres når som helst, mens monday.coms strikte EU-datalagring afhænger af abonnementet.",
+
         pickRivalTitle: "Vælg monday.com",
         pickRival: [
           "Du vil have en meget visuel og stærkt tilpasselig platform.",
@@ -246,7 +256,7 @@ const da: Dictionary = {
           discussions: "Kommentarer på kort",
           vues: "Kanban for alle; kalender, tidslinje og tabel fra Premium",
           automatisations: "Butler-automatisering inkluderet; 200+ Power-Ups og integrationer",
-          langues: "Mere end tyve"
+          langues: "21 sprog"
         },
         adv: {
           prix: "g",
@@ -256,8 +266,12 @@ const da: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, alternativet til Trello med underopgaver og selvbestemmelse",
+
+        why: "Trello er perfekt til et minimalt kanban, men viser sine begrænsninger, så snart du har brug for indlejrede underopgaver, strukturerede diskussioner eller data i Europa. getRIDA er lige så nemt at gå i gang med og tilbyder samtidig ubegrænset indlejring af underopgaver, beslutninger samlet i projektet og europæisk hosting som standard, uden at skifte til et højere prisniveau.",
+
         pickRivalTitle: "Vælg Trello",
         pickRival: [
           "Dit behov kan helt dækkes af en enkel kanban-tavle.",
@@ -293,7 +307,7 @@ const da: Dictionary = {
           discussions: "Kommentarer på sider",
           vues: "Tabel, liste, kanban, kalender, galleri, tidslinje",
           automatisations: "Knapper (alle abonnementer), grundlæggende automatiseringer (betalt), offentlig API",
-          langues: "Omkring tyve (afhængigt af kilderne)"
+          langues: "22 sprog"
         },
         adv: {
           prix: "g",
@@ -303,8 +317,12 @@ const da: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA, det projektklare alternativ til Notion",
+
+        why: "Notion er et fremragende arbejdsrum, men projektstyring skal bygges i hånden. getRIDA klarer arbejdet fra start: indlejrede underopgaver, teamopfølgning og klar-til-brug-visninger, uden at du skal bygge databaser. Og dine data er i Europa som standard, mens Notion forbeholder EU-datalagring til sit Enterprise-abonnement.",
+
         pickRivalTitle: "Vælg Notion",
         pickRival: [
           "Du vil have et dokumentationsområde og skræddersyede databaser.",
@@ -340,18 +358,22 @@ const da: Dictionary = {
           discussions: "Kommentarer og indbygget chat",
           vues: "Meget mange: liste, tabel, kalender, Gantt, arbejdsbelastning …",
           automatisations: "Native automatiseringer; 1000+ integrationer",
-          langues: "Seks (herunder FR, EN, ES, DE, IT)"
+          langues: "6 sprog (herunder FR, EN, ES, DE, IT)"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "eq",
           vues: "r",
           automatisations: "r",
-          langues: "eq"
+          langues: "g"
         },
+        h1: "getRIDA, alternativet til ClickUp uden kompleksiteten",
+
+        why: "ClickUp stabler funktioner oven på hinanden på bekostning af en læringskurve, mange oplever som stejl. getRIDA satser på det modsatte: det væsentlige brugbart med det samme, underopgaver med ubegrænset indlejring, en grænseflade på 15 sprog og dine data i Europa fra dag ét, uden stablede niveauer eller kompleksitet.",
+
         pickRivalTitle: "Vælg ClickUp",
         pickRival: [
           "Du vil have et alt-i-ét-værktøj, der dækker flest mulige tilfælde.",

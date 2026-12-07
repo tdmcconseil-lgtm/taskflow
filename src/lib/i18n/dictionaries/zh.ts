@@ -86,7 +86,7 @@ const zh: Dictionary = {
         {
           key: "sousTaches",
           label: "嵌套子任务",
-          getrida: "支持，可深度嵌套"
+          getrida: "支持，可无限嵌套"
         },
         {
           key: "discussions",
@@ -106,9 +106,11 @@ const zh: Dictionary = {
         {
           key: "langues",
           label: "界面语言",
-          getrida: "15"
+          getrida: "15种语言"
         }
       ],
+      whyTitle: "为什么选择 getRIDA 而不是 {rival}？",
+
       pickGetridaTitle: "选择 getRIDA",
       pickIf: "如果……",
       pickGetrida: [
@@ -152,18 +154,22 @@ const zh: Dictionary = {
           discussions: "任务上的评论",
           vues: "时间线、甘特图、项目组合、日历",
           automatisations: "高级规则与庞大的集成目录",
-          langues: "十余种"
+          langues: "13种语言"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "g"
         },
+        h1: "getRIDA，托管于欧洲的 Asana 替代方案",
+
+        why: "Asana 是为大型组织和高级工作流而打造的。如果你的团队主要想把任务、讨论和决策汇聚在一起，又不愿支付高昂费用，getRIDA 直奔重点：首批用户免费，之后采用保底价格，子任务支持无限层级嵌套，数据托管于欧洲。你在简洁和数据主权上的所得，正是 Asana 用许多团队从不使用的功能来收费的部分。",
+
         pickRivalTitle: "选择 Asana",
         pickRival: [
           "你是拥有复杂工作流的大型组织。",
@@ -199,18 +205,22 @@ const zh: Dictionary = {
           discussions: "更新动态与每个条目的评论",
           vues: "看板与表格；Standard 起提供时间线/甘特图和日历",
           automatisations: "自动化与集成按每月操作次数计量；850+ 应用",
-          langues: "约十五种"
+          langues: "15种语言"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA，成本可控的 monday.com 替代方案",
+
+        why: "monday.com 以其可定制性吸引人，但按席位计费（最少三个），账单很快就会攀升。getRIDA 让你的首批用户免费，之后采用保底价格，并原生地把任务、讨论和决策汇聚在一起，无需搭建繁复的体系。你的数据始终留在欧洲，可随时导出，而 monday.com 严格的欧盟数据驻留则取决于所选套餐。",
+
         pickRivalTitle: "选择 monday.com",
         pickRival: [
           "你想要一个极其可视化、高度可定制的平台。",
@@ -246,7 +256,7 @@ const zh: Dictionary = {
           discussions: "卡片上的评论",
           vues: "人人可用看板；Premium 起提供日历、时间线和表格",
           automatisations: "含 Butler 自动化；200+ Power-Ups 与集成",
-          langues: "二十余种"
+          langues: "21种语言"
         },
         adv: {
           prix: "g",
@@ -256,8 +266,12 @@ const zh: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA，兼具子任务与数据主权的 Trello 替代方案",
+
+        why: "Trello 非常适合极简看板，但一旦需要嵌套子任务、结构化讨论或数据留在欧洲，它就显出局限。getRIDA 同样易于上手，同时提供无限层级的子任务嵌套、汇聚于项目中的决策，以及默认的欧洲托管，而且无需提升价格档位。",
+
         pickRivalTitle: "选择 Trello",
         pickRival: [
           "你的需求完全可用一个简单看板满足。",
@@ -293,7 +307,7 @@ const zh: Dictionary = {
           discussions: "页面上的评论",
           vues: "表格、列表、看板、日历、画廊、时间线",
           automatisations: "按钮（所有套餐）、基础自动化（付费）、公开 API",
-          langues: "约二十种（视来源而定）"
+          langues: "22种语言"
         },
         adv: {
           prix: "g",
@@ -303,8 +317,12 @@ const zh: Dictionary = {
           discussions: "g",
           vues: "r",
           automatisations: "r",
-          langues: "r"
+          langues: "eq"
         },
+        h1: "getRIDA，可直接用于项目管理的 Notion 替代方案",
+
+        why: "Notion 是一个出色的工作空间，但项目管理需要你亲手搭建。getRIDA 开箱即用：嵌套子任务、团队跟踪和现成视图，无需自行构建数据库。而且你的数据默认位于欧洲，而 Notion 则把欧盟数据驻留保留给其 Enterprise 套餐。",
+
         pickRivalTitle: "选择 Notion",
         pickRival: [
           "你想要一个文档空间和自定义数据库。",
@@ -340,18 +358,22 @@ const zh: Dictionary = {
           discussions: "评论与内置聊天",
           vues: "非常丰富：列表、看板、日历、甘特图、工作量……",
           automatisations: "原生自动化；1000+ 集成",
-          langues: "六种（含法语、英语、西班牙语、德语、意大利语）"
+          langues: "6种语言（含法语、英语、西班牙语、德语、意大利语）"
         },
         adv: {
           prix: "g",
           hebergement: "g",
           souverainete: "g",
-          sousTaches: "eq",
+          sousTaches: "g",
           discussions: "eq",
           vues: "r",
           automatisations: "r",
-          langues: "eq"
+          langues: "g"
         },
+        h1: "getRIDA，没有复杂度的 ClickUp 替代方案",
+
+        why: "ClickUp 堆叠了大量功能，代价是许多人觉得陡峭的学习曲线。getRIDA 则反其道而行：核心功能即刻可用，子任务支持无限层级嵌套，界面支持 15 种语言，数据从第一天起便留在欧洲，无需层层叠加的档位，也没有复杂度。",
+
         pickRivalTitle: "选择 ClickUp",
         pickRival: [
           "你想要一款覆盖尽可能多场景的一体化工具。",
