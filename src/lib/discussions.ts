@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { filterAccessibleTaskIds } from "@/lib/access";
 import type { SortState } from "@/lib/sort";
 
 export type DiscussionRow = {
@@ -57,8 +58,17 @@ export async function getDiscussionRows(
     },
   });
 
+  // Confidentialité : ne montrer que les discussions des tâches réellement
+  // accessibles. Un ancien suivi (following=false) ou un suivi conservé après
+  // perte d'accès au projet ne doit PAS exposer la discussion. Filtrage à la
+  // lecture (on n'affiche pas le contenu inaccessible, sans désabonner).
+  const accessible = await filterAccessibleTaskIds(
+    userId,
+    follows.map((f) => f.task.id),
+  );
+
   const base = follows
-    .filter((f) => f.task.comments.length > 0)
+    .filter((f) => f.task.comments.length > 0 && accessible.has(f.task.id))
     .map((f) => {
       const last = f.task.comments[0];
       const unread = f.following && (!f.lastReadAt || last.createdAt > f.lastReadAt);

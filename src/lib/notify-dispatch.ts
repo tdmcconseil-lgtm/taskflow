@@ -6,6 +6,7 @@
 // l'action de l'envoi SMTP.
 
 import { prisma } from "@/lib/prisma";
+import { filterAccessibleTaskIds } from "@/lib/access";
 import { getDictionary } from "@/lib/i18n/server";
 import { locales, defaultLocale, type Locale } from "@/lib/i18n/config";
 import { describeActivity } from "@/lib/activity-text";
@@ -265,6 +266,17 @@ async function buildAndSendDigest(
 
   if (candidates.length === 0) return false;
 
+  // Confidentialité : ne récapituler que les activités dont la tâche est RÉELLEMENT
+  // accessible. Un suivi (ou une mention) conservé après perte d'accès au projet ne
+  // doit pas réapparaître dans le digest. Filtrage en mémoire sur l'accès résolu en
+  // batch (une seule résolution pour toutes les tâches candidates).
+  const accessibleTasks = await filterAccessibleTaskIds(
+    user.id,
+    candidates.map((c) => c.taskId),
+  );
+  const accessible = candidates.filter((c) => accessibleTasks.has(c.taskId));
+  if (accessible.length === 0) return false;
+
   const pref = await prisma.notificationPreference.findUnique({ where: { userId: user.id } });
   const channelOf = (type: TaskActivityType) => {
     const cat = categoryOfType(type);
@@ -279,7 +291,7 @@ async function buildAndSendDigest(
     return !!r && r >= c.createdAt;
   };
 
-  const kept = candidates.filter((c) => channelOf(c.type) === "DIGEST" && !isRead(c));
+  const kept = accessible.filter((c) => channelOf(c.type) === "DIGEST" && !isRead(c));
   if (kept.length === 0) return false;
 
   // Exclut ce qui a déjà été mailé (instantané ou digest précédent).

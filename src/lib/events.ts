@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { filterAccessibleTaskIds } from "@/lib/access";
 import { ASSIGNEE_SELECT, toAssigneeInfo, type AssigneeInfo, type RawTask } from "@/lib/task-tree";
 import { describeActivity, aspectLabel, joinWithAnd } from "@/lib/activity-text";
 import { tabForActivityType } from "@/lib/urls";
@@ -48,29 +49,50 @@ const EVENT_SELECT = {
   task: { select: { id: true, title: true, workspace: { select: { name: true } } } },
 } as const;
 
-// Identifiants des tâches actuellement suivies (★) par l'utilisateur.
-async function followedTaskIds(userId: string): Promise<string[]> {
-  const rows = await prisma.taskFollow.findMany({
-    where: { userId, following: true },
-    select: { taskId: true },
-  });
-  return rows.map((r) => r.taskId);
+type VisibleTasks = { followed: string[]; mentioned: string[] };
+
+// Tâches dont l'utilisateur peut voir les événements : celles qu'il suit (★) et
+// celles où il est mentionné, INTERSECTÉES avec ce à quoi il a réellement accès
+// (projet racine + règles d'accès). Confidentialité : un suivi conservé après
+// perte d'accès, ou une ancienne mention sur un projet devenu inaccessible, ne
+// doivent plus faire apparaître d'événement. L'accès est résolu en batch.
+async function visibleTaskIds(userId: string, workspaceId?: string): Promise<VisibleTasks> {
+  const taskScope = workspaceId ? { task: { workspaceId } } : {};
+  const [followRows, mentionRows] = await Promise.all([
+    prisma.taskFollow.findMany({
+      where: { userId, following: true, ...taskScope },
+      select: { taskId: true },
+    }),
+    prisma.taskActivity.findMany({
+      where: { targetUserId: userId, ...taskScope },
+      select: { taskId: true },
+      distinct: ["taskId"],
+    }),
+  ]);
+  const followed = followRows.map((r) => r.taskId);
+  const mentioned = mentionRows.map((r) => r.taskId);
+  const accessible = await filterAccessibleTaskIds(userId, [...followed, ...mentioned]);
+  return {
+    followed: followed.filter((id) => accessible.has(id)),
+    mentioned: mentioned.filter((id) => accessible.has(id)),
+  };
 }
 
 // Un événement est visible s'il porte sur une tâche suivie (événement de tâche)
-// ou s'il m'est adressé (mention). `includeOwn` : inclure ou non mes propres
-// actions (masquées par défaut).
+// ou s'il m'est adressé (mention) — dans les deux cas limité aux tâches dont
+// l'accès projet m'est ouvert. `includeOwn` : inclure ou non mes propres actions
+// (masquées par défaut).
 function whereForUser(
   userId: string,
-  followed: string[],
+  vis: VisibleTasks,
   includeOwn: boolean,
   workspaceId?: string,
 ) {
   const base = {
     ...(workspaceId ? { task: { workspaceId } } : {}),
     OR: [
-      { taskId: { in: followed }, targetUserId: null },
-      { targetUserId: userId },
+      { taskId: { in: vis.followed }, targetUserId: null },
+      { targetUserId: userId, taskId: { in: vis.mentioned } },
     ],
   };
   return includeOwn ? base : { actorId: { not: userId }, ...base };
@@ -154,9 +176,9 @@ export async function getEventFeed(
   workspaceId?: string,
   sort: SortState = { key: "date", dir: "desc" },
 ): Promise<EventGroup[]> {
-  const followed = await followedTaskIds(userId);
+  const vis = await visibleTaskIds(userId, workspaceId);
   const rows = await prisma.taskActivity.findMany({
-    where: whereForUser(userId, followed, includeOwn, workspaceId),
+    where: whereForUser(userId, vis, includeOwn, workspaceId),
     orderBy: activityOrderBy(sort),
     take: limit,
     select: EVENT_SELECT,
@@ -181,10 +203,10 @@ export async function getEventFeed(
 // Nombre de lignes d'événements nouvelles depuis la dernière consultation.
 // Le badge ne compte que ce que les autres ont fait (actions propres exclues).
 export async function countNewEventGroups(userId: string, readAt: Date | null): Promise<number> {
-  const followed = await followedTaskIds(userId);
+  const vis = await visibleTaskIds(userId);
   const rows = await prisma.taskActivity.findMany({
     where: {
-      ...whereForUser(userId, followed, false),
+      ...whereForUser(userId, vis, false),
       ...(readAt ? { createdAt: { gt: readAt } } : {}),
     },
     orderBy: { createdAt: "desc" },

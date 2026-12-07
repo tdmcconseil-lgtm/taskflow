@@ -107,6 +107,150 @@ export async function canAccessTask(userId: string, taskId: string): Promise<boo
   return canAccessProject(userId, root);
 }
 
+// Parmi un ensemble de tâches (projets ou sous-tâches, à n'importe quelle
+// profondeur), renvoie celles auxquelles l'utilisateur a RÉELLEMENT accès, en
+// résolvant le projet racine puis en appliquant les mêmes règles que
+// `canAccessProject` (OWNER d'espace, créateur, visibilité WORKSPACE, entrée
+// ProjectAccess). Conçu pour le filtrage à la lecture (discussions, événements) :
+// l'accès est résolu EN BATCH (quelques requêtes, quel que soit le nombre de
+// tâches) pour éviter tout N+1.
+export async function filterAccessibleTaskIds(
+  userId: string,
+  taskIds: string[],
+): Promise<Set<string>> {
+  const unique = [...new Set(taskIds)];
+  if (unique.length === 0) return new Set();
+
+  // 1. Remonter la hiérarchie des parents par paliers groupés (BFS) pour
+  //    déterminer la racine de chaque tâche candidate sans requête par tâche.
+  const parentById = new Map<string, string | null>();
+  let frontier = unique;
+  let guard = 0;
+  while (frontier.length && guard++ < 25) {
+    const missing = frontier.filter((id) => !parentById.has(id));
+    if (missing.length === 0) break;
+    const rows = await prisma.task.findMany({
+      where: { id: { in: missing } },
+      select: { id: true, parentId: true },
+    });
+    for (const r of rows) parentById.set(r.id, r.parentId);
+    frontier = rows
+      .map((r) => r.parentId)
+      .filter((p): p is string => !!p && !parentById.has(p));
+  }
+
+  const rootOf = (id: string): string | null => {
+    let cur: string | undefined = id;
+    let g = 0;
+    while (cur && g++ < 25) {
+      const parent = parentById.get(cur);
+      if (parent === undefined) return null; // tâche (ou ancêtre) introuvable
+      if (parent === null) return cur; // racine atteinte
+      cur = parent;
+    }
+    return null;
+  };
+
+  const rootByTask = new Map<string, string>();
+  const rootIds = new Set<string>();
+  for (const id of unique) {
+    const root = rootOf(id);
+    if (root) {
+      rootByTask.set(id, root);
+      rootIds.add(root);
+    }
+  }
+  if (rootIds.size === 0) return new Set();
+
+  // 2. Charger les projets racine + l'éventuelle entrée d'accès de l'utilisateur,
+  //    et ses rôles d'espace, en batch.
+  const roots = await prisma.task.findMany({
+    where: { id: { in: [...rootIds] } },
+    select: {
+      id: true,
+      workspaceId: true,
+      createdById: true,
+      visibility: true,
+      access: { where: { userId }, select: { id: true } },
+    },
+  });
+  const workspaceIds = [...new Set(roots.map((r) => r.workspaceId))];
+  const memberships = await prisma.membership.findMany({
+    where: { userId, workspaceId: { in: workspaceIds }, deactivatedAt: null },
+    select: { workspaceId: true, role: true },
+  });
+  const roleByWorkspace = new Map(memberships.map((m) => [m.workspaceId, m.role]));
+
+  // 3. Projets racine réellement accessibles (même logique que canAccessProject).
+  const accessibleRoots = new Set<string>();
+  for (const root of roots) {
+    const role = roleByWorkspace.get(root.workspaceId);
+    if (!role) continue; // non-membre ou membre désactivé
+    if (
+      role === "OWNER" ||
+      root.createdById === userId ||
+      root.visibility === "WORKSPACE" ||
+      root.access.length > 0
+    ) {
+      accessibleRoots.add(root.id);
+    }
+  }
+
+  // 4. Tâches candidates dont la racine est accessible.
+  const result = new Set<string>();
+  for (const [taskId, rootId] of rootByTask) {
+    if (accessibleRoots.has(rootId)) result.add(taskId);
+  }
+  return result;
+}
+
+// Parmi un ensemble d'utilisateurs, renvoie ceux qui ont RÉELLEMENT accès à UNE
+// tâche donnée (via son projet racine), en appliquant les mêmes règles que
+// `canAccessProject`. Pensé pour la résolution de destinataires de notifications
+// (une activité porte sur une tâche, plusieurs destinataires) : l'accès est
+// résolu EN BATCH pour l'ensemble des utilisateurs, sans requête par destinataire.
+export async function filterUsersWithTaskAccess(
+  taskId: string,
+  userIds: string[],
+): Promise<Set<string>> {
+  const unique = [...new Set(userIds)];
+  if (unique.length === 0) return new Set();
+
+  const root = await getRootProject(taskId);
+  if (!root) return new Set();
+
+  const memberships = await prisma.membership.findMany({
+    where: { userId: { in: unique }, workspaceId: root.workspaceId, deactivatedAt: null },
+    select: { userId: true, role: true },
+  });
+  const roleByUser = new Map(memberships.map((m) => [m.userId, m.role]));
+
+  // Entrées ProjectAccess utiles seulement si le projet est restreint.
+  let accessUserIds = new Set<string>();
+  if (root.visibility === "RESTRICTED") {
+    const entries = await prisma.projectAccess.findMany({
+      where: { taskId: root.id, userId: { in: unique } },
+      select: { userId: true },
+    });
+    accessUserIds = new Set(entries.map((e) => e.userId));
+  }
+
+  const result = new Set<string>();
+  for (const userId of unique) {
+    const role = roleByUser.get(userId);
+    if (!role) continue; // non-membre ou membre désactivé
+    if (
+      role === "OWNER" ||
+      root.createdById === userId ||
+      root.visibility === "WORKSPACE" ||
+      accessUserIds.has(userId)
+    ) {
+      result.add(userId);
+    }
+  }
+  return result;
+}
+
 // Peut-il GÉRER les membres d'un projet ? L'OWNER de l'espace (secours), ou un
 // membre du projet ayant le rôle ADMIN (le créateur en fait partie).
 export async function canManageProject(
