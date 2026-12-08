@@ -16,7 +16,9 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: [
         "/app/", // tout l'espace connecté, dont /app/superadmin
-        "/api/", // routes techniques
+        "/api/", // routes techniques (dont /api/share/)
+        "/api/share/", // binaires de documents partagés par lien (explicite)
+        "/d/", // pages publiques de documents partagés par lien (jeton privé)
         "/profile/", // confirmation d'email, pages de compte
         "/reset-password/", // jetons de réinitialisation
         "/invitations/", // jetons d'invitation

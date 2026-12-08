@@ -1598,7 +1598,25 @@ const tr: Dictionary = {
         body: "Planınızı, faturalandırılan kullanıcıları ve faturalarınızı izleyin."
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Dış paylaşım",
+    sectionDesc: "Bu belgeye çalışma alanı dışından, güvenli bir bağlantıyla erişim verin.",
+    toggleLabel: "Bağlantıyla paylaş",
+    warning: "Bu bağlantıya sahip herkes, hesap olmadan bu belgeyi görüntüleyebilir ve indirebilir.",
+    linkLabel: "Paylaşım bağlantısı",
+    copy: "Kopyala",
+    copied: "Bağlantı kopyalandı",
+    regenerate: "Yeniden oluştur",
+    regenerateConfirm: "Bağlantı yeniden oluşturulsun mu? Eski bağlantı hemen çalışmayı durduracak.",
+    publicTitle: "Paylaşılan belge",
+    publicSubtitle: "Paylaşılan belge",
+    publicView: "Aç",
+    publicDownload: "İndir",
+    publicFootnote: "Bu belge getRIDA aracılığıyla sizinle paylaşıldı.",
+  },
 };
 
 export default tr;

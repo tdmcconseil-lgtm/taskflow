@@ -10,28 +10,14 @@ import { toAssigneeInfo, ASSIGNEE_SELECT } from "@/lib/task-tree";
 import { formatDateTime } from "@/lib/labels";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
+import { isBrowserViewable } from "@/lib/documents";
+import { APP_URL } from "@/lib/seo/urls";
+import { ShareDocumentPanel } from "@/components/ShareDocumentPanel";
 
 function formatBytes(n: number, t: Dictionary): string {
   if (n < 1024) return `${n} ${t.documentPage.unitBytes}`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} ${t.documentPage.unitKb}`;
   return `${(n / (1024 * 1024)).toFixed(1)} ${t.documentPage.unitMb}`;
-}
-
-// Un fichier ne peut s'ouvrir « inline » dans un nouvel onglet que si le navigateur
-// sait l'afficher. On n'autorise donc l'ouverture que pour les types sûrs
-// (images, PDF, texte, JSON) ; pour le reste (docx, zip, binaire inconnu…),
-// l'inline téléchargerait ou afficherait du binaire → pas de bouton « Ouvrir ».
-// Un mime absent/vide est considéré comme non affichable.
-function isBrowserViewable(mime: string | null | undefined): boolean {
-  if (!mime) return false;
-  const m = mime.toLowerCase().trim();
-  return (
-    m.startsWith("image/") ||
-    m.startsWith("text/") ||
-    m === "application/pdf" ||
-    m === "application/json" ||
-    m.endsWith("+json")
-  );
 }
 
 export default async function DocumentPage({
@@ -54,6 +40,8 @@ export default async function DocumentPage({
       url: true,
       createdAt: true,
       workspaceId: true,
+      shareEnabled: true,
+      shareToken: true,
       uploadedBy: { select: ASSIGNEE_SELECT },
       projectTask: { select: { id: true, title: true } },
       links: {
@@ -171,6 +159,21 @@ export default async function DocumentPage({
         </h2>
         <RenameDocumentForm documentId={doc.id} name={doc.name} />
       </div>
+
+      {!isLink && (
+        <section className="space-y-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+          <div>
+            <h2 className="text-lg font-semibold">{t.share.sectionTitle}</h2>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t.share.sectionDesc}</p>
+          </div>
+          <ShareDocumentPanel
+            documentId={doc.id}
+            shareEnabled={doc.shareEnabled}
+            shareToken={doc.shareToken}
+            shareUrl={doc.shareEnabled && doc.shareToken ? `${APP_URL}/d/${doc.shareToken}` : null}
+          />
+        </section>
+      )}
 
       <section className="space-y-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
         <h2 className="text-lg font-semibold">

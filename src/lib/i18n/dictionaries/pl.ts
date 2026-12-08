@@ -1598,7 +1598,25 @@ const pl: Dictionary = {
         body: "Śledź swój plan, rozliczanych użytkowników i faktury."
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Udostępnianie zewnętrzne",
+    sectionDesc: "Udostępnij ten dokument poza przestrzenią za pomocą bezpiecznego linku.",
+    toggleLabel: "Udostępnij przez link",
+    warning: "Każda osoba z tym linkiem będzie mogła wyświetlić i pobrać ten dokument, bez konta.",
+    linkLabel: "Link do udostępniania",
+    copy: "Kopiuj",
+    copied: "Skopiowano link",
+    regenerate: "Wygeneruj ponownie",
+    regenerateConfirm: "Wygenerować link ponownie? Stary link natychmiast przestanie działać.",
+    publicTitle: "Udostępniony dokument",
+    publicSubtitle: "Udostępniony dokument",
+    publicView: "Otwórz",
+    publicDownload: "Pobierz",
+    publicFootnote: "Ten dokument został Ci udostępniony przez getRIDA.",
+  },
 };
 
 export default pl;

@@ -1598,7 +1598,25 @@ const ja: Dictionary = {
         body: "プラン、課金対象ユーザー、請求書を確認できます。"
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "外部共有",
+    sectionDesc: "安全なリンクを使って、ワークスペース外にこのドキュメントへのアクセスを許可します。",
+    toggleLabel: "リンクで共有",
+    warning: "このリンクを知っている人は誰でも、アカウントなしでこのドキュメントを閲覧・ダウンロードできます。",
+    linkLabel: "共有リンク",
+    copy: "コピー",
+    copied: "リンクをコピーしました",
+    regenerate: "再生成",
+    regenerateConfirm: "リンクを再生成しますか？古いリンクはただちに使用できなくなります。",
+    publicTitle: "共有ドキュメント",
+    publicSubtitle: "共有ドキュメント",
+    publicView: "開く",
+    publicDownload: "ダウンロード",
+    publicFootnote: "このドキュメントは getRIDA を通じて共有されました。",
+  },
 };
 
 export default ja;

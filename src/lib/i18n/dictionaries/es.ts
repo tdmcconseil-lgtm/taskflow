@@ -1561,6 +1561,24 @@ const es: Dictionary = {
       },
     },
   },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Compartir en el exterior",
+    sectionDesc: "Da acceso a este documento fuera del espacio, mediante un enlace seguro.",
+    toggleLabel: "Compartir mediante un enlace",
+    warning: "Cualquier persona con este enlace podrá ver y descargar este documento, sin cuenta.",
+    linkLabel: "Enlace para compartir",
+    copy: "Copiar",
+    copied: "Enlace copiado",
+    regenerate: "Regenerar",
+    regenerateConfirm: "¿Regenerar el enlace? El enlace anterior dejará de funcionar inmediatamente.",
+    publicTitle: "Documento compartido",
+    publicSubtitle: "Documento compartido",
+    publicView: "Abrir",
+    publicDownload: "Descargar",
+    publicFootnote: "Este documento se ha compartido contigo a través de getRIDA.",
+  },
 };
 
 export default es;

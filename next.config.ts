@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "12mb",
     },
   },
+  // Anti-indexation des pages publiques de documents partagés par lien : en plus
+  // de la balise <meta robots> (generateMetadata) et du Disallow de robots.txt,
+  // on pose l'en-tête HTTP X-Robots-Tag sur /d/<token> (l'endpoint binaire
+  // /api/share/<token> pose le sien directement dans sa réponse).
+  async headers() {
+    return [
+      {
+        source: "/d/:token*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

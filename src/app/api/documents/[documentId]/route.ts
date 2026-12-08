@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser, getMembership } from "@/lib/auth/dal";
+import { safeContentDispositionName } from "@/lib/documents";
 
 export async function GET(
   req: Request,
@@ -29,7 +30,7 @@ export async function GET(
   // Document fichier : le binaire est servi depuis la base.
   if (!doc.data) return new Response("Introuvable", { status: 404 });
   const disposition = download ? "attachment" : "inline";
-  const safeName = (doc.fileName ?? "document").replace(/["\r\n]/g, "_");
+  const safeName = safeContentDispositionName(doc.fileName);
 
   return new Response(new Uint8Array(doc.data), {
     headers: {
