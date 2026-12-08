@@ -1049,6 +1049,7 @@ const fr = {
     urlPlaceholder: "https://exemple.com/document",
     linkNamePlaceholder: "Par défaut : l'adresse du site",
     addLink: "Ajouter le lien",
+    openInNewTab: "Ouvrir",
     openLink: "Ouvrir le lien",
     linkLabel: "Lien",
     newDesc: "Le document sera ajouté aux documents du projet et lié à « {title} ».",

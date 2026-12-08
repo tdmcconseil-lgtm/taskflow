@@ -1083,6 +1083,7 @@ const fi: Dictionary = {
     urlPlaceholder: "https://esimerkki.fi/dokumentti",
     linkNamePlaceholder: "Oletuksena: sivuston osoite",
     addLink: "Lisää linkki",
+    openInNewTab: "Avaa",
     openLink: "Avaa linkki",
     linkLabel: "Linkki",
     newDesc: "Dokumentti lisätään projektin dokumentteihin ja liitetään tehtävään ”{title}”.",

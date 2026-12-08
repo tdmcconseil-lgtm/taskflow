@@ -1083,6 +1083,7 @@ const cs: Dictionary = {
     urlPlaceholder: "https://priklad.cz/dokument",
     linkNamePlaceholder: "Výchozí: adresa webu",
     addLink: "Přidat odkaz",
+    openInNewTab: "Otevřít",
     openLink: "Otevřít odkaz",
     linkLabel: "Odkaz",
     newDesc: "Dokument bude přidán k dokumentům projektu a propojen s úkolem „{title}“.",

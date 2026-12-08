@@ -1083,6 +1083,7 @@ const ja: Dictionary = {
     urlPlaceholder: "https://example.com/document",
     linkNamePlaceholder: "既定：サイトのアドレス",
     addLink: "リンクを追加",
+    openInNewTab: "開く",
     openLink: "リンクを開く",
     linkLabel: "リンク",
     newDesc: "ドキュメントはプロジェクトのドキュメントに追加され、「{title}」に紐づけられます。",

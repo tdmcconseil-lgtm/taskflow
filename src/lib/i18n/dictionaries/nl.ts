@@ -1083,6 +1083,7 @@ const nl: Dictionary = {
     urlPlaceholder: "https://voorbeeld.nl/document",
     linkNamePlaceholder: "Standaard: het adres van de site",
     addLink: "Link toevoegen",
+    openInNewTab: "Openen",
     openLink: "Link openen",
     linkLabel: "Link",
     newDesc: "Het document wordt toegevoegd aan de projectdocumenten en gekoppeld aan \"{title}\".",
