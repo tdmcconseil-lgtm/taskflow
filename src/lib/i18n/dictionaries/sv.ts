@@ -1598,7 +1598,25 @@ const sv: Dictionary = {
         body: "Håll koll på ditt abonnemang, fakturerade användare och dina fakturor."
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Extern delning",
+    sectionDesc: "Ge åtkomst till detta dokument utanför utrymmet, via en säker länk.",
+    toggleLabel: "Dela via en länk",
+    warning: "Vem som helst med den här länken kan visa och ladda ned detta dokument, utan konto.",
+    linkLabel: "Delningslänk",
+    copy: "Kopiera",
+    copied: "Länk kopierad",
+    regenerate: "Generera om",
+    regenerateConfirm: "Generera om länken? Den gamla länken slutar genast att fungera.",
+    publicTitle: "Delat dokument",
+    publicSubtitle: "Delat dokument",
+    publicView: "Öppna",
+    publicDownload: "Ladda ned",
+    publicFootnote: "Detta dokument har delats med dig via getRIDA.",
+  },
 };
 
 export default sv;

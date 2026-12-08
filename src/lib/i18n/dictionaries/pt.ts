@@ -1598,7 +1598,25 @@ const pt: Dictionary = {
         body: "Acompanhe o seu plano, os utilizadores faturados e as suas faturas."
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Partilha externa",
+    sectionDesc: "Dê acesso a este documento fora do espaço, através de uma ligação segura.",
+    toggleLabel: "Partilhar através de uma ligação",
+    warning: "Qualquer pessoa com esta ligação poderá ver e transferir este documento, sem conta.",
+    linkLabel: "Ligação de partilha",
+    copy: "Copiar",
+    copied: "Ligação copiada",
+    regenerate: "Regenerar",
+    regenerateConfirm: "Regenerar a ligação? A ligação anterior deixará de funcionar imediatamente.",
+    publicTitle: "Documento partilhado",
+    publicSubtitle: "Documento partilhado",
+    publicView: "Abrir",
+    publicDownload: "Transferir",
+    publicFootnote: "Este documento foi partilhado consigo através do getRIDA.",
+  },
 };
 
 export default pt;

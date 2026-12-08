@@ -1561,6 +1561,24 @@ const en: Dictionary = {
       },
     },
   },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "External sharing",
+    sectionDesc: "Give access to this document outside the workspace, via a secure link.",
+    toggleLabel: "Share via a link",
+    warning: "Anyone with this link can view and download this document, without an account.",
+    linkLabel: "Share link",
+    copy: "Copy",
+    copied: "Link copied",
+    regenerate: "Regenerate",
+    regenerateConfirm: "Regenerate the link? The old link will immediately stop working.",
+    publicTitle: "Shared document",
+    publicSubtitle: "Shared document",
+    publicView: "Open",
+    publicDownload: "Download",
+    publicFootnote: "This document was shared with you via getRIDA.",
+  },
 };
 
 export default en;

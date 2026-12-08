@@ -1589,6 +1589,24 @@ const fr = {
       },
     },
   },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Partage externe",
+    sectionDesc: "Donnez accès à ce document hors de l'espace, via un lien sécurisé.",
+    toggleLabel: "Partager via un lien",
+    warning: "Toute personne disposant de ce lien pourra voir et télécharger ce document, sans compte.",
+    linkLabel: "Lien de partage",
+    copy: "Copier",
+    copied: "Lien copié",
+    regenerate: "Régénérer",
+    regenerateConfirm: "Régénérer le lien ? L'ancien lien cessera immédiatement de fonctionner.",
+    publicTitle: "Document partagé",
+    publicSubtitle: "Document partagé",
+    publicView: "Ouvrir",
+    publicDownload: "Télécharger",
+    publicFootnote: "Ce document a été partagé avec vous via getRIDA.",
+  },
 };
 
 export type Dictionary = typeof fr;

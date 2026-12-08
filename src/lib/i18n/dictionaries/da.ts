@@ -1598,7 +1598,25 @@ const da: Dictionary = {
         body: "Følg dit abonnement, de fakturerede brugere og dine fakturaer."
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Ekstern deling",
+    sectionDesc: "Giv adgang til dette dokument uden for området via et sikkert link.",
+    toggleLabel: "Del via et link",
+    warning: "Enhver med dette link kan se og downloade dette dokument, uden en konto.",
+    linkLabel: "Delingslink",
+    copy: "Kopiér",
+    copied: "Link kopieret",
+    regenerate: "Generér igen",
+    regenerateConfirm: "Generér linket igen? Det gamle link holder straks op med at virke.",
+    publicTitle: "Delt dokument",
+    publicSubtitle: "Delt dokument",
+    publicView: "Åbn",
+    publicDownload: "Download",
+    publicFootnote: "Dette dokument er blevet delt med dig via getRIDA.",
+  },
 };
 
 export default da;

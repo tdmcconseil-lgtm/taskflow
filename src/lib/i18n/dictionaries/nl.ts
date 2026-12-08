@@ -1598,7 +1598,25 @@ const nl: Dictionary = {
         body: "Volg uw abonnement, de gefactureerde gebruikers en uw facturen."
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Extern delen",
+    sectionDesc: "Geef toegang tot dit document buiten de werkruimte, via een beveiligde link.",
+    toggleLabel: "Delen via een link",
+    warning: "Iedereen met deze link kan dit document bekijken en downloaden, zonder account.",
+    linkLabel: "Deellink",
+    copy: "Kopiëren",
+    copied: "Link gekopieerd",
+    regenerate: "Opnieuw genereren",
+    regenerateConfirm: "Link opnieuw genereren? De oude link stopt onmiddellijk met werken.",
+    publicTitle: "Gedeeld document",
+    publicSubtitle: "Gedeeld document",
+    publicView: "Openen",
+    publicDownload: "Downloaden",
+    publicFootnote: "Dit document is met u gedeeld via getRIDA.",
+  },
 };
 
 export default nl;

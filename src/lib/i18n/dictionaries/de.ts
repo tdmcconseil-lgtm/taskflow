@@ -1561,6 +1561,24 @@ const de: Dictionary = {
       },
     },
   },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Externe Freigabe",
+    sectionDesc: "Geben Sie dieses Dokument außerhalb des Arbeitsbereichs über einen sicheren Link frei.",
+    toggleLabel: "Per Link teilen",
+    warning: "Jede Person mit diesem Link kann dieses Dokument ohne Konto ansehen und herunterladen.",
+    linkLabel: "Freigabelink",
+    copy: "Kopieren",
+    copied: "Link kopiert",
+    regenerate: "Neu generieren",
+    regenerateConfirm: "Link neu generieren? Der alte Link funktioniert sofort nicht mehr.",
+    publicTitle: "Geteiltes Dokument",
+    publicSubtitle: "Geteiltes Dokument",
+    publicView: "Öffnen",
+    publicDownload: "Herunterladen",
+    publicFootnote: "Dieses Dokument wurde über getRIDA mit Ihnen geteilt.",
+  },
 };
 
 export default de;

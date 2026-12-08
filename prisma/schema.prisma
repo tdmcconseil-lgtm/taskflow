@@ -156,6 +156,7 @@ model User {
   activities    TaskActivity[] @relation("ActivityActor")
   targetedActivities TaskActivity[] @relation("ActivityTarget")
   uploadedDocuments Document[]   @relation("DocumentUploader")
+  sharedDocuments   Document[]   @relation("DocumentSharedBy")
   decisions     Decision[]   @relation("DecisionAuthor")
   projectAccess ProjectAccess[] @relation("ProjectAccessUser")
   authoredIdeas Idea[]       @relation("IdeaAuthor")
@@ -550,6 +551,18 @@ model Document {
   // Adresse externe (renseignée pour un LINK, null pour un fichier).
   url       String?
   createdAt DateTime @default(now())
+
+  // --- Partage externe par lien public (fichiers FILE uniquement) ---
+  // Interrupteur : quand actif, le document est accessible SANS connexion via
+  // /d/<shareToken>. shareToken est un code aléatoire (~256 bits, base64url)
+  // stocké EN CLAIR (on doit pouvoir réafficher/recopier le lien). Il est
+  // @unique et mis à null dès qu'on coupe le partage (révocation immédiate) ou
+  // régénéré (l'ancien lien cesse aussitôt de fonctionner).
+  shareEnabled Boolean   @default(false)
+  shareToken   String?   @unique
+  sharedAt     DateTime?
+  sharedById   String?
+  sharedBy     User?     @relation("DocumentSharedBy", fields: [sharedById], references: [id], onDelete: SetNull)
 
   workspaceId String
   workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)

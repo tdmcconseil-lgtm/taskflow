@@ -1598,7 +1598,25 @@ const zh: Dictionary = {
         body: "跟踪你的套餐、已计费用户和你的发票。"
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "外部共享",
+    sectionDesc: "通过安全链接，将此文档共享给工作区以外的人。",
+    toggleLabel: "通过链接共享",
+    warning: "任何拥有此链接的人都可以查看和下载此文档，无需账户。",
+    linkLabel: "共享链接",
+    copy: "复制",
+    copied: "链接已复制",
+    regenerate: "重新生成",
+    regenerateConfirm: "重新生成链接？旧链接将立即失效。",
+    publicTitle: "共享的文档",
+    publicSubtitle: "共享的文档",
+    publicView: "打开",
+    publicDownload: "下载",
+    publicFootnote: "此文档通过 getRIDA 共享给您。",
+  },
 };
 
 export default zh;

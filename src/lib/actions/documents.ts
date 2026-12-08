@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUser, getMembership } from "@/lib/auth/dal";
+import { canAccessTask } from "@/lib/access";
+import { generateShareToken } from "@/lib/auth/tokens";
 import { getDictionary } from "@/lib/i18n/server";
 import { effectiveStorageMb } from "@/lib/plans";
 import { logActivity } from "@/lib/activity";
@@ -225,6 +227,85 @@ export async function renameDocument(
 
   await prisma.document.update({ where: { id: documentId }, data: { name } });
   revalidatePath(`/app/documents/${documentId}`);
+  return { error: undefined };
+}
+
+// --- Partage externe par lien public ------------------------------------
+// Charge un document FILE et vérifie que l'utilisateur a RÉELLEMENT accès à son
+// projet (membership actif + accès projet, via canAccessTask sur la tâche
+// racine). Renvoie null si introuvable, si ce n'est pas un fichier, ou si
+// l'accès est refusé — aucune action de partage n'est alors possible.
+async function loadShareableDoc(userId: string, documentId: string) {
+  const doc = await prisma.document.findUnique({
+    where: { id: documentId },
+    select: { id: true, kind: true, projectTaskId: true },
+  });
+  if (!doc || doc.kind !== "FILE") return null;
+  if (!(await canAccessTask(userId, doc.projectTaskId))) return null;
+  return doc;
+}
+
+export type ShareState = { error?: string } | undefined;
+
+// Active ou coupe le partage externe d'un document.
+//  - Activer : génère un shareToken (si absent), shareEnabled=true, sharedAt=now,
+//    sharedById=utilisateur. Le lien /d/<token> devient accessible sans compte.
+//  - Couper : shareEnabled=false ET shareToken=null → révocation IMMÉDIATE (le
+//    lien tombe aussitôt en 404). On garde sharedAt/sharedById à null.
+export async function setDocumentShare(
+  _prev: ShareState,
+  formData: FormData,
+): Promise<ShareState> {
+  const user = await requireUser();
+  const t = await getDictionary();
+  const documentId = String(formData.get("documentId") ?? "");
+  const enabled = String(formData.get("enabled") ?? "") === "1";
+
+  const doc = await loadShareableDoc(user.id, documentId);
+  if (!doc) return { error: t.errors.accessDenied };
+
+  if (enabled) {
+    await prisma.document.update({
+      where: { id: doc.id },
+      data: {
+        shareEnabled: true,
+        shareToken: generateShareToken(),
+        sharedAt: new Date(),
+        sharedById: user.id,
+      },
+    });
+  } else {
+    await prisma.document.update({
+      where: { id: doc.id },
+      data: { shareEnabled: false, shareToken: null, sharedAt: null, sharedById: null },
+    });
+  }
+
+  revalidatePath(`/app/documents/${doc.id}`);
+  return { error: undefined };
+}
+
+// Régénère le jeton de partage : remplace le token (l'ancien lien cesse
+// IMMÉDIATEMENT de fonctionner). Sans effet si le partage n'est pas actif.
+export async function regenerateDocumentShareToken(
+  _prev: ShareState,
+  formData: FormData,
+): Promise<ShareState> {
+  const user = await requireUser();
+  const t = await getDictionary();
+  const documentId = String(formData.get("documentId") ?? "");
+
+  const doc = await loadShareableDoc(user.id, documentId);
+  if (!doc) return { error: t.errors.accessDenied };
+
+  // updateMany borné à shareEnabled=true : on ne crée pas de lien sur un doc
+  // dont le partage est coupé (évite une réactivation implicite par régénération).
+  await prisma.document.updateMany({
+    where: { id: doc.id, shareEnabled: true },
+    data: { shareToken: generateShareToken(), sharedAt: new Date(), sharedById: user.id },
+  });
+
+  revalidatePath(`/app/documents/${doc.id}`);
   return { error: undefined };
 }
 

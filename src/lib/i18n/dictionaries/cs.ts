@@ -1598,7 +1598,25 @@ const cs: Dictionary = {
         body: "Sledujte svůj tarif, účtované uživatele a faktury."
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Externí sdílení",
+    sectionDesc: "Umožněte přístup k tomuto dokumentu mimo prostor pomocí zabezpečeného odkazu.",
+    toggleLabel: "Sdílet pomocí odkazu",
+    warning: "Kdokoli s tímto odkazem bude moci tento dokument zobrazit a stáhnout, bez účtu.",
+    linkLabel: "Odkaz ke sdílení",
+    copy: "Kopírovat",
+    copied: "Odkaz zkopírován",
+    regenerate: "Vygenerovat znovu",
+    regenerateConfirm: "Vygenerovat odkaz znovu? Starý odkaz okamžitě přestane fungovat.",
+    publicTitle: "Sdílený dokument",
+    publicSubtitle: "Sdílený dokument",
+    publicView: "Otevřít",
+    publicDownload: "Stáhnout",
+    publicFootnote: "Tento dokument s vámi byl sdílen prostřednictvím getRIDA.",
+  },
 };
 
 export default cs;

@@ -1598,7 +1598,25 @@ const fi: Dictionary = {
         body: "Seuraa pakettiasi, laskutettuja käyttäjiä ja laskujasi."
       }
     }
-  }
+  },
+  // Partage externe d'un document par lien public (section page détail +
+  // page publique /d/<token>).
+  share: {
+    sectionTitle: "Ulkoinen jakaminen",
+    sectionDesc: "Anna pääsy tähän asiakirjaan työtilan ulkopuolelle suojatulla linkillä.",
+    toggleLabel: "Jaa linkin kautta",
+    warning: "Kuka tahansa, jolla on tämä linkki, voi katsella ja ladata tämän asiakirjan ilman tiliä.",
+    linkLabel: "Jakolinkki",
+    copy: "Kopioi",
+    copied: "Linkki kopioitu",
+    regenerate: "Luo uudelleen",
+    regenerateConfirm: "Luodaanko linkki uudelleen? Vanha linkki lakkaa heti toimimasta.",
+    publicTitle: "Jaettu asiakirja",
+    publicSubtitle: "Jaettu asiakirja",
+    publicView: "Avaa",
+    publicDownload: "Lataa koneelle",
+    publicFootnote: "Tämä asiakirja jaettiin kanssasi getRIDA:n kautta.",
+  },
 };
 
 export default fi;
