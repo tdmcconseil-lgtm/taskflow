@@ -1083,6 +1083,7 @@ const sv: Dictionary = {
     urlPlaceholder: "https://exempel.se/dokument",
     linkNamePlaceholder: "Som standard: webbplatsens adress",
     addLink: "Lägg till länken",
+    openInNewTab: "Öppna",
     openLink: "Öppna länken",
     linkLabel: "Länk",
     newDesc: "Dokumentet läggs till bland projektets dokument och kopplas till ”{title}”.",

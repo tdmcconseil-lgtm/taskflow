@@ -1083,6 +1083,7 @@ const da: Dictionary = {
     urlPlaceholder: "https://eksempel.dk/dokument",
     linkNamePlaceholder: "Standard: webstedets adresse",
     addLink: "Tilføj linket",
+    openInNewTab: "Åbn",
     openLink: "Åbn linket",
     linkLabel: "Link",
     newDesc: "Dokumentet tilføjes til projektets dokumenter og knyttes til \"{title}\".",

@@ -17,6 +17,23 @@ function formatBytes(n: number, t: Dictionary): string {
   return `${(n / (1024 * 1024)).toFixed(1)} ${t.documentPage.unitMb}`;
 }
 
+// Un fichier ne peut s'ouvrir « inline » dans un nouvel onglet que si le navigateur
+// sait l'afficher. On n'autorise donc l'ouverture que pour les types sûrs
+// (images, PDF, texte, JSON) ; pour le reste (docx, zip, binaire inconnu…),
+// l'inline téléchargerait ou afficherait du binaire → pas de bouton « Ouvrir ».
+// Un mime absent/vide est considéré comme non affichable.
+function isBrowserViewable(mime: string | null | undefined): boolean {
+  if (!mime) return false;
+  const m = mime.toLowerCase().trim();
+  return (
+    m.startsWith("image/") ||
+    m.startsWith("text/") ||
+    m === "application/pdf" ||
+    m === "application/json" ||
+    m.endsWith("+json")
+  );
+}
+
 export default async function DocumentPage({
   params,
 }: PageProps<"/app/documents/[documentId]">) {
@@ -91,9 +108,21 @@ export default async function DocumentPage({
               {t.documentPage.openLink}
             </a>
           ) : (
-            <a href={`/api/documents/${doc.id}?dl=1`} className={buttonClass("primary")}>
-              {t.documentPage.download}
-            </a>
+            <>
+              {isBrowserViewable(doc.mime) && (
+                <a
+                  href={`/api/documents/${doc.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClass("secondary")}
+                >
+                  {t.documentPage.openInNewTab}
+                </a>
+              )}
+              <a href={`/api/documents/${doc.id}?dl=1`} className={buttonClass("primary")}>
+                {t.documentPage.download}
+              </a>
+            </>
           )}
           <DeleteDocumentButton documentId={doc.id} />
         </div>

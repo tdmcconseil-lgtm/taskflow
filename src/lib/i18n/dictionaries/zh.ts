@@ -1083,6 +1083,7 @@ const zh: Dictionary = {
     urlPlaceholder: "https://example.com/document",
     linkNamePlaceholder: "默认：网站地址",
     addLink: "添加链接",
+    openInNewTab: "打开",
     openLink: "打开链接",
     linkLabel: "链接",
     newDesc: "文档将被添加到项目文档中，并关联到「{title}」。",

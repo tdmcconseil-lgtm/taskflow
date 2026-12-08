@@ -1026,6 +1026,7 @@ const de: Dictionary = {
     urlPlaceholder: "https://beispiel.com/dokument",
     linkNamePlaceholder: "Standard: die Adresse der Website",
     addLink: "Link hinzufügen",
+    openInNewTab: "Öffnen",
     openLink: "Link öffnen",
     linkLabel: "Link",
     newDesc: "Das Dokument wird zu den Projektdokumenten hinzugefügt und mit „{title}“ verknüpft.",

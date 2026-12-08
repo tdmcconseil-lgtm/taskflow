@@ -1083,6 +1083,7 @@ const tr: Dictionary = {
     urlPlaceholder: "https://ornek.com/belge",
     linkNamePlaceholder: "Varsayılan: sitenin adresi",
     addLink: "Bağlantıyı ekle",
+    openInNewTab: "Aç",
     openLink: "Bağlantıyı aç",
     linkLabel: "Bağlantı",
     newDesc: "Belge, proje belgelerine eklenecek ve '{title}' görevine bağlanacaktır.",
