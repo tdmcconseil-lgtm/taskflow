@@ -52,6 +52,10 @@ const sv: Dictionary = {
   },
   comparatif: {
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "Jämförelser",
+      otherTitle: "Andra jämförelser",
       eyebrow: "Jämförelse",
       heroTitle: "Projekthantering till lagringspris — och hostad i Europa.",
       ctaTry: "Testa getRIDA gratis",

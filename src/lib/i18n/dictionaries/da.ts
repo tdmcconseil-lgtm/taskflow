@@ -52,6 +52,10 @@ const da: Dictionary = {
   },
   comparatif: {
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "Sammenligninger",
+      otherTitle: "Andre sammenligninger",
       eyebrow: "Sammenligning",
       heroTitle: "Projektstyring til prisen for lagerplads — og hostet i Europa.",
       ctaTry: "Prøv getRIDA gratis",

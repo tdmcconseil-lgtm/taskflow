@@ -59,6 +59,10 @@ const de: Dictionary = {
   },
   comparatif: {
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "Vergleiche",
+      otherTitle: "Weitere Vergleiche",
       eyebrow: "Vergleich",
       heroTitle: "Projektmanagement zum Preis des Speichers — und in Europa gehostet.",
       ctaTry: "getRIDA kostenlos testen",

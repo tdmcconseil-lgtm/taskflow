@@ -52,6 +52,10 @@ const nl: Dictionary = {
   },
   comparatif: {
     shared: {
+      // Maillage interne : intitulé de la rubrique du pied de page
+      // et titre de la section de liens croisés entre fiches.
+      linksTitle: "Vergelijkingen",
+      otherTitle: "Andere vergelijkingen",
       eyebrow: "Vergelijking",
       heroTitle: "Projectbeheer tegen de prijs van opslag — en gehost in Europa.",
       ctaTry: "getRIDA gratis proberen",
