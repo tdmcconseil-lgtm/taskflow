@@ -8,6 +8,7 @@ import { getUserOrder } from "@/lib/task-order";
 import { applyUserOrder } from "@/lib/task-tree";
 import { FramedAvatar } from "@/components/FramedAvatar";
 import { WorkspaceNav } from "@/components/WorkspaceNav";
+import { BrandLogo } from "@/components/BrandLogo";
 import { NavLinks } from "@/components/NavLinks";
 import { IdeasNavLink } from "@/components/IdeasNavLink";
 import { SuperadminNavLink } from "@/components/SuperadminNavLink";
@@ -139,8 +140,8 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
 
   const nav = (
     <>
-      <Link href="/" className="mb-6 block text-lg font-semibold tracking-tight">
-        {t.common.appName}
+      <Link href="/" aria-label={t.common.appName} className="mb-6 flex items-center">
+        <BrandLogo className="h-8" />
       </Link>
 
       <nav className="flex-1 space-y-6 overflow-y-auto">
@@ -205,8 +206,8 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
           <div className="flex items-center gap-2">
             {/* Menu en tiroir (mobile) : reprend la même navigation */}
             <MobileDrawer>{nav}</MobileDrawer>
-            <Link href="/" className="text-sm font-semibold md:hidden">
-              {t.common.appName}
+            <Link href="/" aria-label={t.common.appName} className="flex items-center md:hidden">
+              <BrandLogo className="h-7" />
             </Link>
           </div>
           <div className="flex items-center gap-3 sm:gap-4">

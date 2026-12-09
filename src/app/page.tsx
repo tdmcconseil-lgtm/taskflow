@@ -7,6 +7,7 @@ import { PricingTable } from "@/components/PricingTable";
 import { ComparateurTable } from "@/components/ComparateurTable";
 import { ComparatifsFooterNav } from "@/components/ComparatifsFooterNav";
 import { LandingSubNav } from "@/components/LandingSubNav";
+import { BrandLogo } from "@/components/BrandLogo";
 import { buttonClass } from "@/components/Button";
 import { buildPageMetadata, buildUrl, buildLocalePath } from "@/lib/seo/urls";
 import { FREE_SEATS } from "@/lib/plans";
@@ -134,8 +135,8 @@ export default async function Home() {
       <div className="sticky top-0 z-20">
         <header className="border-b border-zinc-200 bg-white/85 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <Link href="/" className="text-lg font-semibold tracking-tight">
-              {t.common.appName}
+            <Link href="/" aria-label={t.common.appName} className="flex items-center">
+              <BrandLogo className="h-7 sm:h-8" />
             </Link>
             <div className="flex items-center gap-2 sm:gap-3">
               <LocaleSwitcher />
