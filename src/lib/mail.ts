@@ -12,6 +12,12 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
 import type { Locale } from "@/lib/i18n/config";
+import { APP_URL } from "@/lib/seo/urls";
+
+// Logo d'en-tête des e-mails. Les clients mail NE rendent PAS le SVG : on sert
+// donc un PNG couleur (sur fond clair = en-tête de la carte blanche), en URL
+// ABSOLUE construite depuis APP_URL (prod = https://getrida.com, dev = 3001).
+const EMAIL_LOGO_URL = `${APP_URL}/getrida-logo-email.png`;
 
 const INTL_LOCALE: Record<Locale, string> = {
   fr: "fr-FR", en: "en-US", es: "es-ES", de: "de-DE", it: "it-IT",
@@ -292,6 +298,7 @@ function htmlDocument(inner: string): string {
     `<tr><td align="center">` +
     `<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:${C.card};border:1px solid ${C.border};border-radius:12px;">` +
     `<tr><td style="padding:28px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;color:${C.text};">` +
+    `<img src="${EMAIL_LOGO_URL}" alt="getRIDA" width="140" style="height:auto;display:block;border:0;margin:0 0 24px;">` +
     inner +
     `</td></tr></table>` +
     `</td></tr></table>` +
