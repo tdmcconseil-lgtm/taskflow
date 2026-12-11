@@ -6,7 +6,7 @@ import { canAccessTask, getRootProject, canManageProject } from "@/lib/access";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 import { prisma } from "@/lib/prisma";
 import { linkify } from "@/lib/linkify";
-import { PriorityBadge } from "@/components/badges";
+import { PriorityBadge, StatusBadge } from "@/components/badges";
 import { EyeIcon, EyeOffIcon } from "@/components/EyeIcon";
 import { DeleteTaskButton } from "@/components/DeleteTaskButton";
 import { TaskTabs } from "@/components/TaskTabs";
@@ -387,7 +387,15 @@ export default async function TaskDetailPage({
 
         <DescriptionReveal
           banner={
-            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div>
+                <dt className="text-xs text-zinc-400 dark:text-zinc-500">
+                  {t.task.status}
+                </dt>
+                <dd className="mt-1">
+                  <StatusBadge status={task.status} />
+                </dd>
+              </div>
               <div>
                 <dt className="text-xs text-zinc-400 dark:text-zinc-500">
                   {t.task.assignee}
