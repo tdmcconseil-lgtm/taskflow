@@ -26,3 +26,9 @@ staging.{$DOMAIN} {
 		reverse_proxy staging-app:3001
 	}
 }
+
+# Ma Copro (dépôt macopropriete) : stack séparée (docker-compose.prod.yml de ce dépôt-là),
+# jointe au réseau "edge" sous l'alias "macopro-app". Base et authentification chez Supabase.
+macopro.{$DOMAIN} {
+	reverse_proxy macopro-app:3000
+}
