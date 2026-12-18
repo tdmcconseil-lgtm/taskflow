@@ -148,3 +148,8 @@ export function accountPasswordUrl(config: AccountConfig, returnPath: string): s
   const origin = new URL(config.issuer).origin;
   return `${origin}/nouveau-mot-de-passe?next=${encodeURIComponent(appUrl() + returnPath)}`;
 }
+
+/** Page « Compte getRIDA » (profil du compte commun et liste des applis getRIDA). */
+export function accountHomeUrl(config: AccountConfig, locale: string): string {
+  return `${new URL(config.issuer).origin}/compte?ui_locales=${encodeURIComponent(locale)}`;
+}

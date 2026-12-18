@@ -433,6 +433,7 @@ const sv: Dictionary = {
     ideas: "Idéer",
     superadmin: "Plattformsadministration",
     logout: "Logga ut",
+    myApps: "Mina getRIDA-appar",
     spaces: "Utrymmen",
     newWorkspace: "Nytt arbetsutrymme",
     noProject: "Inget projekt"

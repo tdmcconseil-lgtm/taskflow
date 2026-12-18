@@ -3,6 +3,7 @@ import { headers, cookies } from "next/headers";
 import { requireUser } from "@/lib/auth/dal";
 import { prisma } from "@/lib/prisma";
 import { logout } from "@/lib/actions/auth";
+import { accountConfig, accountHomeUrl } from "@/lib/auth/account";
 import { countNewEventGroups } from "@/lib/events";
 import { getUserOrder } from "@/lib/task-order";
 import { applyUserOrder } from "@/lib/task-tree";
@@ -26,6 +27,7 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
   const user = await requireUser();
   const locale = await getLocale();
   const t = await getDictionary(locale);
+  const account = accountConfig();
 
   // Thème choisi (cookie par appareil) : utilisé pour afficher l'interrupteur dans
   // le bon état dès le rendu serveur. Absent = choix jamais fait (préférence système).
@@ -211,6 +213,22 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
             </Link>
           </div>
           <div className="flex items-center gap-3 sm:gap-4">
+            {/* Compte commun : retour au compte getRIDA et à la liste des applis. */}
+            {account && (
+              <a
+                href={accountHomeUrl(account, locale)}
+                aria-label={t.nav.myApps}
+                title={t.nav.myApps}
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </a>
+            )}
             <Link
               href="/app/profile"
               className="flex items-center gap-2 text-sm font-medium text-zinc-700 hover:underline dark:text-zinc-300"

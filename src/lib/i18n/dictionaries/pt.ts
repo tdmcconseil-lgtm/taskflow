@@ -433,6 +433,7 @@ const pt: Dictionary = {
     ideas: "Ideias",
     superadmin: "Administração da plataforma",
     logout: "Terminar sessão",
+    myApps: "As minhas apps getRIDA",
     spaces: "Espaços",
     newWorkspace: "Novo espaço de trabalho",
     noProject: "Nenhum projeto"

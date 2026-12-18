@@ -433,6 +433,7 @@ const tr: Dictionary = {
     ideas: "Fikirler",
     superadmin: "Platform yönetimi",
     logout: "Çıkış yap",
+    myApps: "getRIDA uygulamalarım",
     spaces: "Çalışma alanları",
     newWorkspace: "Yeni çalışma alanı",
     noProject: "Proje yok"

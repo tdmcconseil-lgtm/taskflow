@@ -345,6 +345,7 @@ const fr = {
     ideas: "Idées",
     superadmin: "Administration plateforme",
     logout: "Déconnexion",
+    myApps: "Mes applis getRIDA",
     spaces: "Espaces",
     newWorkspace: "Nouvel espace de travail",
     noProject: "Aucun projet",
