@@ -433,6 +433,7 @@ const zh: Dictionary = {
     ideas: "想法",
     superadmin: "平台管理",
     logout: "退出登录",
+    myApps: "我的 getRIDA 应用",
     spaces: "工作区",
     newWorkspace: "新建工作区",
     noProject: "暂无项目"

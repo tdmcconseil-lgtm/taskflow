@@ -433,6 +433,7 @@ const ja: Dictionary = {
     ideas: "アイデア",
     superadmin: "プラットフォーム管理",
     logout: "ログアウト",
+    myApps: "マイ getRIDA アプリ",
     spaces: "ワークスペース",
     newWorkspace: "新しいワークスペース",
     noProject: "プロジェクトなし"

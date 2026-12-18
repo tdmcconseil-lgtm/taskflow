@@ -433,6 +433,7 @@ const da: Dictionary = {
     ideas: "Idéer",
     superadmin: "Platformadministration",
     logout: "Log ud",
+    myApps: "Mine getRIDA-apps",
     spaces: "Områder",
     newWorkspace: "Nyt arbejdsområde",
     noProject: "Intet projekt"

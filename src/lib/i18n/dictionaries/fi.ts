@@ -433,6 +433,7 @@ const fi: Dictionary = {
     ideas: "Ideat",
     superadmin: "Alustan hallinta",
     logout: "Kirjaudu ulos",
+    myApps: "Omat getRIDA-sovellukset",
     spaces: "Työtilat",
     newWorkspace: "Uusi työtila",
     noProject: "Ei projekteja"

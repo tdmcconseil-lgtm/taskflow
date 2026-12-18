@@ -433,6 +433,7 @@ const nl: Dictionary = {
     ideas: "Ideeën",
     superadmin: "Platformbeheer",
     logout: "Uitloggen",
+    myApps: "Mijn getRIDA-apps",
     spaces: "Omgevingen",
     newWorkspace: "Nieuwe werkomgeving",
     noProject: "Geen project"
