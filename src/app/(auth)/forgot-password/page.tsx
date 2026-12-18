@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ForgotPasswordForm } from "@/components/ForgotPasswordForm";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { getDictionary } from "@/lib/i18n/server";
+import { redirect } from "next/navigation";
+import { accountEnabled } from "@/lib/auth/account";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
@@ -12,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ForgotPasswordPage({
   searchParams,
 }: PageProps<"/forgot-password">) {
+  // Compte commun getRIDA : « mot de passe oublié » est proposé sur sa page de connexion.
+  if (accountEnabled()) redirect("/auth/start");
   const t = await getDictionary();
   const sp = await searchParams;
   const sent = sp.sent === "1";

@@ -91,8 +91,10 @@ export async function proxy(request: NextRequest) {
     }
     if (!valid) {
       // Vers la page de connexion préfixée, dans la langue détectée.
+      // On garde la page demandée (lien d'un email…) pour y revenir une fois connecté.
       const url = request.nextUrl.clone();
       url.pathname = `/${detectLocale(request)}/login`;
+      url.search = `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
       return NextResponse.redirect(url);
     }
     // La langue de l'app vient du cookie : on neutralise tout `x-locale` entrant

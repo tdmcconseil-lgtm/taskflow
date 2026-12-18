@@ -9,6 +9,8 @@ import { ProfileTabs } from "@/components/ProfileTabs";
 import { getEffectivePreference } from "@/lib/notify";
 import { getDictionary } from "@/lib/i18n/server";
 import { cardClass } from "@/components/ui";
+import { buttonClass } from "@/components/Button";
+import { accountConfig, accountPasswordUrl } from "@/lib/auth/account";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
@@ -18,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ProfilePage({ searchParams }: PageProps<"/app/profile">) {
   const sessionUser = await requireUser();
   const t = await getDictionary();
+  const account = accountConfig();
   const sp = await searchParams;
 
   const user = await prisma.user.findUnique({
@@ -130,7 +133,15 @@ export default async function ProfilePage({ searchParams }: PageProps<"/app/prof
               <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                 {t.profile.email}
               </h2>
-              <EmailForm currentEmail={user.email} />
+              {account ? (
+                // Compte commun getRIDA : l'adresse est celle du compte, modifiable seulement là-bas.
+                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  {t.profileForms.currentEmail}{" "}
+                  <span className="font-medium text-zinc-700 dark:text-zinc-300">{user.email}</span>
+                </p>
+              ) : (
+                <EmailForm currentEmail={user.email} />
+              )}
             </section>
 
             {/* Mot de passe */}
@@ -138,7 +149,14 @@ export default async function ProfilePage({ searchParams }: PageProps<"/app/prof
               <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                 {t.profile.password}
               </h2>
-              <PasswordForm />
+              {account ? (
+                // Le mot de passe est celui du compte commun getRIDA (toutes les applis).
+                <a href={accountPasswordUrl(account, "/app/profile")} className={buttonClass("secondary")}>
+                  {t.forgotPassword.resetTitle}
+                </a>
+              ) : (
+                <PasswordForm />
+              )}
             </section>
           </div>
         }

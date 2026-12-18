@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth/password";
+import { accountEnabled } from "@/lib/auth/account";
 import { createSession } from "@/lib/auth/session";
 import { generateInvitationToken, hashToken } from "@/lib/auth/tokens";
 import { sendMail, passwordResetEmail } from "@/lib/mail";
@@ -22,6 +23,8 @@ export async function requestPasswordReset(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  // Compte commun getRIDA : le mot de passe se gère sur compte.getrida.com.
+  if (accountEnabled()) redirect("/auth/start");
   const t = await getDictionary();
   const parsed = requestSchema.safeParse({
     email: String(formData.get("email") ?? "").trim().toLowerCase(),
@@ -69,6 +72,8 @@ const resetSchema = z
 // Réinitialise le mot de passe à partir d'un jeton valide, puis connecte
 // directement l'utilisateur.
 export async function resetPassword(_prev: FormState, formData: FormData): Promise<FormState> {
+  // Compte commun getRIDA : le mot de passe se gère sur compte.getrida.com.
+  if (accountEnabled()) redirect("/auth/start");
   const t = await getDictionary();
   const parsed = resetSchema.safeParse({
     token: formData.get("token"),

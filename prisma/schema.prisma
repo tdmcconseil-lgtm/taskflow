@@ -106,7 +106,12 @@ model User {
   lastName     String   @default("")
   name         String
   email        String   @unique
-  passwordHash String
+  // Empreinte argon2id de l'ancienne connexion locale. Vide pour un compte créé
+  // par le compte commun getRIDA (compte.getrida.com), qui gère alors le mot de passe.
+  passwordHash String   @default("")
+  // Identifiant du compte commun getRIDA (claim « sub » OpenID Connect) ; null tant
+  // que la personne ne s'est pas connectée par compte.getrida.com.
+  accountSub   String?  @unique
   // Rôle superadmin applicatif (niveau plateforme, distinct des rôles d'espace).
   // Préparé pour l'avenir : aucune UI ne l'utilise encore en v1 (le recouvrement
   // se fait via scripts/recouvrement.ts, lancé par le superadmin). Peut aussi être
