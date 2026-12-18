@@ -140,7 +140,7 @@ cat sauvegarde-AAAA-MM-JJ.sql | docker compose -f docker-compose.prod.yml exec -
 | Adresse | Rôle |
 | --- | --- |
 | `project.getrida.com` | getRIDA Project (cette application) |
-| `getrida.com` | future page d'accueil des applis ; redirige pour l'instant (301) vers `project.getrida.com`, même chemin |
+| `getrida.com` | portail des applis (`portail/index.html`) ; toute autre adresse redirige (301) vers la même page sur `project.getrida.com` |
 | `compte.getrida.com` | compte commun (connexion unique), servi par Ma Copro |
 | `macopro.getrida.com` | Ma Copro |
 | `staging.getrida.com` | préproduction |
@@ -149,6 +149,7 @@ Passage de `getrida.com` à `project.getrida.com` (une fois) :
 
 1. DNS OVH : enregistrements **A** `project` et `compte` → IP du VPS (comme `macopro`).
 2. `.env` : `APP_URL=https://project.getrida.com`, puis `./deploy.sh` (qui recharge aussi le Caddyfile).
+   Le portail étant un nouveau dossier monté dans Caddy, la première fois : `docker compose -f docker-compose.prod.yml up -d --force-recreate caddy`.
 3. Stripe (tableau de bord → Développeurs → Webhooks) : remplacer l'adresse du webhook par
    `https://project.getrida.com/api/stripe/webhook`. L'ancienne adresse reste servie en attendant.
 4. Les personnes connectées devront se reconnecter une fois (le cookie de session est lié à l'adresse).

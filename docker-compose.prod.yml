@@ -46,6 +46,8 @@ services:
       - ./caddy.env
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Portail des applis getRIDA servi sur le domaine racine (page statique).
+      - ./portail:/srv/portail:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:

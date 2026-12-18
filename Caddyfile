@@ -8,14 +8,23 @@ project.{$DOMAIN} {
 	reverse_proxy app:3001
 }
 
-# Domaine racine : future page d'accueil des applis getRIDA (portail).
-# En attendant, toutes les anciennes adresses (favoris, liens des emails, moteurs de
-# recherche) sont redirigées définitivement (301) vers la même page sur project.
+# Domaine racine : portail des applis getRIDA (page statique, dossier portail/).
+# Toutes les autres adresses (anciens liens de getRIDA Project : favoris, emails, moteurs
+# de recherche) sont redirigées définitivement (301) vers la même page sur project.
 {$DOMAIN} {
 	# Le webhook Stripe ne suit pas les redirections : servi directement tant que
 	# l'adresse n'a pas été changée dans le tableau de bord Stripe.
 	handle /api/stripe/webhook {
 		reverse_proxy app:3001
+	}
+	handle / {
+		root * /srv/portail
+		rewrite * /index.html
+		file_server
+	}
+	handle /portail/* {
+		root * /srv
+		file_server
 	}
 	handle {
 		redir https://project.{$DOMAIN}{uri} permanent
