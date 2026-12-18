@@ -2,7 +2,7 @@
 //
 // Centralise la construction d'URL ABSOLUES (requises dans les emails, où un
 // chemin relatif n'a aucun sens). La base vient de `APP_URL` ; en prod elle vaut
-// `https://getrida.com`. Le repli `http://localhost:3001` ne sert qu'en dev et
+// `https://project.getrida.com`. Le repli `http://localhost:3001` ne sert qu'en dev et
 // ne doit jamais sortir en production.
 //
 // Ce module est volontairement sans dépendance runtime (pas de Prisma, pas de

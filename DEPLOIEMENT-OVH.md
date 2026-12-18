@@ -68,7 +68,7 @@ nano .env
 
 Remplis : `POSTGRES_PASSWORD` (le même dans `DATABASE_URL`) et `AUTH_SECRET`
 (génère-le avec la commande indiquée dans le fichier). `DOMAIN` et `APP_URL`
-sont déjà pré-remplis avec `getrida.com`.
+sont déjà pré-remplis (`getrida.com` et `https://project.getrida.com`).
 
 ## 6. Démarrer
 
@@ -86,7 +86,7 @@ docker compose -f docker-compose.prod.yml ps
 docker compose -f docker-compose.prod.yml logs -f app
 ```
 
-Ouvre `https://getrida.com` → crée ton compte via **/signup**
+Ouvre `https://project.getrida.com` → crée ton compte via **/signup**
 (la base démarre vide).
 
 > Pense à ouvrir les ports **80** et **443** dans le pare-feu du VPS si besoin.
@@ -132,3 +132,23 @@ cat sauvegarde-AAAA-MM-JJ.sql | docker compose -f docker-compose.prod.yml exec -
   dans `.env` (ex. `AUTH_SECRET`, `DATABASE_URL`).
 - **Emails** : par défaut `MAIL_TRANSPORT=console` (les liens d'invitation sont
   dans `logs app`). Pour de vrais envois, configure un fournisseur SMTP.
+
+---
+
+## Adresses getRIDA (décembre 2026)
+
+| Adresse | Rôle |
+| --- | --- |
+| `project.getrida.com` | getRIDA Project (cette application) |
+| `getrida.com` | future page d'accueil des applis ; redirige pour l'instant (301) vers `project.getrida.com`, même chemin |
+| `compte.getrida.com` | compte commun (connexion unique), servi par Ma Copro |
+| `macopro.getrida.com` | Ma Copro |
+| `staging.getrida.com` | préproduction |
+
+Passage de `getrida.com` à `project.getrida.com` (une fois) :
+
+1. DNS OVH : enregistrements **A** `project` et `compte` → IP du VPS (comme `macopro`).
+2. `.env` : `APP_URL=https://project.getrida.com`, puis `./deploy.sh` (qui recharge aussi le Caddyfile).
+3. Stripe (tableau de bord → Développeurs → Webhooks) : remplacer l'adresse du webhook par
+   `https://project.getrida.com/api/stripe/webhook`. L'ancienne adresse reste servie en attendant.
+4. Les personnes connectées devront se reconnecter une fois (le cookie de session est lié à l'adresse).

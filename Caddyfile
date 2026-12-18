@@ -1,11 +1,31 @@
-# www redirige vers le domaine racine (adresse canonique).
+# www redirige vers le domaine racine.
 www.{$DOMAIN} {
 	redir https://{$DOMAIN}{uri} permanent
 }
 
-# Application en production, HTTPS automatique (certificat Let's Encrypt).
-{$DOMAIN} {
+# getRIDA Project (cette application), HTTPS automatique (certificat Let's Encrypt).
+project.{$DOMAIN} {
 	reverse_proxy app:3001
+}
+
+# Domaine racine : future page d'accueil des applis getRIDA (portail).
+# En attendant, toutes les anciennes adresses (favoris, liens des emails, moteurs de
+# recherche) sont redirigées définitivement (301) vers la même page sur project.
+{$DOMAIN} {
+	# Le webhook Stripe ne suit pas les redirections : servi directement tant que
+	# l'adresse n'a pas été changée dans le tableau de bord Stripe.
+	handle /api/stripe/webhook {
+		reverse_proxy app:3001
+	}
+	handle {
+		redir https://project.{$DOMAIN}{uri} permanent
+	}
+}
+
+# Compte commun getRIDA (connexion unique de toutes les applis), servi par Ma Copro
+# (dépôt macopropriete, alias "macopro-app" sur le réseau "edge").
+compte.{$DOMAIN} {
+	reverse_proxy macopro-app:3000
 }
 
 # Préproduction : copie du site pour prévisualiser une modification avant de la
@@ -28,7 +48,7 @@ staging.{$DOMAIN} {
 }
 
 # Ma Copro (dépôt macopropriete) : stack séparée (docker-compose.prod.yml de ce dépôt-là),
-# jointe au réseau "edge" sous l'alias "macopro-app". Base et authentification chez Supabase.
+# jointe au réseau "edge" sous l'alias "macopro-app".
 macopro.{$DOMAIN} {
 	reverse_proxy macopro-app:3000
 }

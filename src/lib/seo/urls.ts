@@ -14,7 +14,7 @@ import { locales, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
 
 // Base absolue du site. Même source que le reste de l'app (password-reset,
-// stripe, workspaces, notify-dispatch) : prod = https://getrida.com,
+// stripe, workspaces, notify-dispatch) : prod = https://project.getrida.com,
 // dev = http://localhost:3001. Sans slash final.
 export const APP_URL = (process.env.APP_URL ?? "http://localhost:3001").replace(
   /\/+$/,
