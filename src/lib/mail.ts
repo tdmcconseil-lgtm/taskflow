@@ -16,7 +16,7 @@ import { APP_URL } from "@/lib/seo/urls";
 
 // Logo d'en-tête des e-mails. Les clients mail NE rendent PAS le SVG : on sert
 // donc un PNG couleur (sur fond clair = en-tête de la carte blanche), en URL
-// ABSOLUE construite depuis APP_URL (prod = https://getrida.com, dev = 3001).
+// ABSOLUE construite depuis APP_URL (prod = https://project.getrida.com, dev = 3001).
 const EMAIL_LOGO_URL = `${APP_URL}/getrida-logo-email.png`;
 
 const INTL_LOCALE: Record<Locale, string> = {
