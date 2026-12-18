@@ -8,6 +8,7 @@ import { requireUser, getMembership } from "@/lib/auth/dal";
 import { ensureOwner, ensureAdmin } from "@/lib/auth/guards";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession, getSession, destroySession } from "@/lib/auth/session";
+import { accountEnabled } from "@/lib/auth/account";
 import { generateInvitationToken, hashToken } from "@/lib/auth/tokens";
 import { sendMail, invitationEmail, workspaceAddedEmail, invitationAcceptedEmail } from "@/lib/mail";
 import { getDictionary, getLocale, zodError } from "@/lib/i18n/server";
@@ -573,8 +574,14 @@ export async function acceptInvitation(_prev: FormState, formData: FormData): Pr
       redirect("/app");
     }
     await destroySession();
+    if (accountEnabled()) {
+      redirect(`/auth/start?next=/app&hint=${encodeURIComponent(existingUser.email)}`);
+    }
     redirect("/login");
   }
+
+  // Compte commun getRIDA : les comptes se créent sur compte.getrida.com (voir la page d'invitation).
+  if (accountEnabled()) return { error: t.errors.invitationInvalid };
 
   // Aucun compte : on en crée un (nom + mot de passe requis).
   const parsed = acceptSchema.safeParse({
@@ -634,6 +641,6 @@ export async function acceptInvitation(_prev: FormState, formData: FormData): Pr
 // une autre session déjà ouverte sur le poste.
 export async function logoutAndReturn(formData: FormData): Promise<void> {
   const token = String(formData.get("token") ?? "");
-  await destroySession();
-  redirect(token ? `/invitations/${token}` : "/login");
+  // /logout ferme aussi la session du compte commun getRIDA quand il est actif.
+  redirect(token ? `/logout?next=${encodeURIComponent(`/invitations/${token}`)}` : "/logout");
 }

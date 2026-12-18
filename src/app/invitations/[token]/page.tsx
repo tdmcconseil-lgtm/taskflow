@@ -7,6 +7,7 @@ import { getSession } from "@/lib/auth/session";
 import { buttonClass } from "@/components/Button";
 import { logoutAndReturn } from "@/lib/actions/workspaces";
 import { getDictionary } from "@/lib/i18n/server";
+import { accountEnabled } from "@/lib/auth/account";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
@@ -110,11 +111,22 @@ export default async function AcceptInvitationPage({
           . {existingAccount ? t.invitePage.alreadyAccount : t.invitePage.createToAccept}
         </p>
       </div>
-      <AcceptInvitationForm
-        token={token}
-        email={invitation.email}
-        existingAccount={existingAccount}
-      />
+      {accountEnabled() && !existingAccount ? (
+        // Compte commun getRIDA : la création du compte se fait sur compte.getrida.com,
+        // qui ramène ensuite ici pour rejoindre l'espace.
+        <a
+          href={`/auth/start?signup=1&hint=${encodeURIComponent(invitation.email)}&next=${encodeURIComponent(`/invitations/${token}`)}`}
+          className={`${buttonClass("primary")} w-full`}
+        >
+          {t.auth.createAccount}
+        </a>
+      ) : (
+        <AcceptInvitationForm
+          token={token}
+          email={invitation.email}
+          existingAccount={existingAccount}
+        />
+      )}
     </Card>
   );
 }

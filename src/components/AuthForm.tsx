@@ -7,13 +7,14 @@ import { login, signup, type FormState } from "@/lib/actions/auth";
 import { useT } from "@/lib/i18n/context";
 import { inputClass } from "@/components/ui";
 
-export function AuthForm({ mode }: { mode: "login" | "signup" }) {
+export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: string }) {
   const t = useT();
   const action = mode === "login" ? login : signup;
   const [state, formAction] = useActionState<FormState, FormData>(action, undefined);
 
   return (
     <form action={formAction} className="space-y-4">
+      {next && <input type="hidden" name="next" value={next} />}
       {mode === "signup" && (
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">

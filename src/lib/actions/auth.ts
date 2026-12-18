@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
-import { createSession, destroySession } from "@/lib/auth/session";
+import { createSession } from "@/lib/auth/session";
+import { accountEnabled, safeNext } from "@/lib/auth/account";
 import { composeName } from "@/lib/name";
 import { cookies } from "next/headers";
 import { locales, LOCALE_COOKIE } from "@/lib/i18n/config";
@@ -20,6 +21,7 @@ const signupSchema = z.object({
 });
 
 export async function signup(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (accountEnabled()) redirect("/auth/start?signup=1");
   const t = await getDictionary();
   const parsed = signupSchema.safeParse({
     firstName: formData.get("firstName"),
@@ -58,6 +60,8 @@ const loginSchema = z.object({
 });
 
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
+  const next = safeNext(String(formData.get("next") ?? ""));
+  if (accountEnabled()) redirect(`/auth/start?next=${encodeURIComponent(next)}`);
   const t = await getDictionary();
   const parsed = loginSchema.safeParse({
     email: String(formData.get("email") ?? "").trim().toLowerCase(),
@@ -86,10 +90,10 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   }
 
   await createSession({ userId: user.id });
-  redirect("/app");
+  redirect(next);
 }
 
 export async function logout(): Promise<void> {
-  await destroySession();
-  redirect("/login");
+  // /logout efface la session locale et, avec le compte commun, celle de compte.getrida.com.
+  redirect("/logout");
 }

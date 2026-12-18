@@ -3,6 +3,8 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { hashToken } from "@/lib/auth/tokens";
 import { ResetPasswordForm } from "@/components/ResetPasswordForm";
+import { redirect } from "next/navigation";
+import { accountEnabled } from "@/lib/auth/account";
 import { getDictionary } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,6 +24,8 @@ function Card({ children }: { children: React.ReactNode }) {
 
 export default async function ResetPasswordPage({ params }: PageProps<"/reset-password/[token]">) {
   const { token } = await params;
+  // Compte commun getRIDA : les anciens liens renvoient vers la connexion commune.
+  if (accountEnabled()) redirect("/auth/start");
   const t = await getDictionary();
 
   const request = await prisma.passwordResetRequest.findUnique({

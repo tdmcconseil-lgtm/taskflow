@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth/dal";
+import { accountEnabled } from "@/lib/auth/account";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { generateInvitationToken, hashToken } from "@/lib/auth/tokens";
 import { sendMail, emailChangeEmail } from "@/lib/mail";
@@ -162,6 +163,8 @@ const passwordSchema = z
 export async function changePassword(_prev: FormState, formData: FormData): Promise<FormState> {
   const sessionUser = await requireUser();
   const t = await getDictionary();
+  // Compte commun getRIDA : email et mot de passe se gèrent sur compte.getrida.com.
+  if (accountEnabled()) return { error: t.errors.userNotFound };
   const parsed = passwordSchema.safeParse({
     current: formData.get("current"),
     password: formData.get("password"),
@@ -193,6 +196,8 @@ const emailSchema = z.object({
 export async function requestEmailChange(_prev: FormState, formData: FormData): Promise<FormState> {
   const sessionUser = await requireUser();
   const t = await getDictionary();
+  // Compte commun getRIDA : email et mot de passe se gèrent sur compte.getrida.com.
+  if (accountEnabled()) return { error: t.errors.userNotFound };
   const parsed = emailSchema.safeParse({
     newEmail: String(formData.get("newEmail") ?? "").trim().toLowerCase(),
     password: formData.get("password"),

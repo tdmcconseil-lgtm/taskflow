@@ -4,6 +4,8 @@ import { AuthForm } from "@/components/AuthForm";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 import { buildPageMetadata } from "@/lib/seo/urls";
+import { redirect } from "next/navigation";
+import { accountEnabled } from "@/lib/auth/account";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -12,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SignupPage() {
+  // Compte commun getRIDA : la création de compte se fait sur compte.getrida.com.
+  if (accountEnabled()) redirect("/auth/start?signup=1");
   const t = await getDictionary();
   return (
     <main className="flex flex-1 items-center justify-center p-4">
