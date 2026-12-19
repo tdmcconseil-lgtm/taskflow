@@ -38,3 +38,10 @@ Tant que `ACCOUNT_ISSUER` n'est pas défini, getRIDA garde son ancienne connexio
 - La page demandée est gardée (`?next=`) : un lien d'email ramène à la bonne page après connexion.
 - Rattachement : `User.accountSub` (claim `sub`), sinon email vérifié, sinon création.
 - `/logout` ferme aussi la session commune (déconnecte des autres applis getRIDA).
+
+## Pastille sur la page « Compte getRIDA »
+
+La page des applis (compte.getrida.com/compte) affiche, pour getRIDA, le total des pastilles du menu
+(discussions non lues + événements nouveaux). Ma Copro le lit sur `/api/compte/pastilles?sub=…`,
+de serveur à serveur. Mettre la même valeur `ACCOUNT_BADGES_SECRET` (`openssl rand -hex 32`) dans le
+`.env` de getRIDA et dans celui de Ma Copro. Sans elle, pas de pastille pour getRIDA (rien d'autre ne change).

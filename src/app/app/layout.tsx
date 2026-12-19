@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/auth/dal";
 import { prisma } from "@/lib/prisma";
 import { logout } from "@/lib/actions/auth";
 import { accountConfig, accountHomeUrl } from "@/lib/auth/account";
-import { countNewEventGroups } from "@/lib/events";
+import { navBadgeCounts } from "@/lib/nav-badges";
 import { getUserOrder } from "@/lib/task-order";
 import { applyUserOrder } from "@/lib/task-tree";
 import { FramedAvatar } from "@/components/FramedAvatar";
@@ -86,26 +86,8 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
     tasks: applyUserOrder(w.tasks, menuOrder),
   }));
 
-  // Nombre de discussions non lues (parmi les tâches encore suivies).
-  const follows = await prisma.taskFollow.findMany({
-    where: { userId: user.id, following: true },
-    select: {
-      taskId: true,
-      lastReadAt: true,
-      task: {
-        select: {
-          comments: { orderBy: { createdAt: "desc" }, take: 1, select: { createdAt: true } },
-        },
-      },
-    },
-  });
-  const unreadCount = follows.filter((f) => {
-    const last = f.task.comments[0]?.createdAt;
-    return !!last && (!f.lastReadAt || last > f.lastReadAt);
-  }).length;
-
-  // Nombre d'événements nouveaux depuis la dernière consultation.
-  const eventsCount = await countNewEventGroups(user.id, user.eventsReadAt ?? null);
+  // Pastilles du menu : discussions non lues et événements nouveaux.
+  const { discussions: unreadCount, events: eventsCount } = await navBadgeCounts(user.id, user.eventsReadAt ?? null);
 
   // Espaces à recouvrer (suspendus ou avec une facture échue impayée) : pastille
   // sur le bouclier superadmin. Requête réservée aux superadmins.
