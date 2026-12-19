@@ -132,7 +132,7 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
  <div id="levels" class="levels"></div>
  <div id="trials"></div>
  <ul class="how">
-  <li><b>Choisis une mission.</b> Chaque bataille a 3 missions de plus en plus dures : la 2e arrive après 3 bonnes réponses, la 3e après 6, avec un soldat plus fort à chaque fois. Une fois une mission terminée, elle disparaît et on passe à la suivante.</li>
+  <li><b>Choisis une mission.</b> La question s'affiche directement. Chaque bataille a 3 missions de plus en plus dures : la 2e arrive après 3 bonnes réponses, la 3e après 6, avec un soldat plus fort à chaque fois. Une fois une mission terminée, elle disparaît et on passe à la suivante.</li>
   <li><b>Trouve la bonne réponse</b> parmi les propositions. Une bonne réponse envoie ton soldat au combat.</li>
   <li><b>Attention !</b> Une erreur fait venir un ennemi en plus. 5 bonnes réponses d'affilée donnent un renfort gratuit.</li>
  </ul>
@@ -283,6 +283,7 @@ function deal(){
  $('hint').textContent=`Mission ${ut+1} sur 3 : clique sur la carte (touche 1)`;
  $('cards').innerHTML=`<button class="card t${c.tier}" data-i="${ut}"><canvas width="128" height="128"></canvas><b>${c.a} × ${c.b}</b><span>${uname(REWARD[c.tier])}</span><small>${TIER[c.tier]}</small></button>`;
  icon($('cards').querySelector('canvas'),REWARD[c.tier]);
+ choose(ut);
 }
 function icon(k,type){const c=k.getContext('2d');c.clearRect(0,0,128,128);c.save();c.translate(type==='c'?58:64,118);const s=type==='c'?1.15:1.9;c.scale(s,s);sprite(c,'p',type,0,0,0);c.restore()}
 function tierOpen(){return G.good>=UNLOCK[2]?2:G.good>=UNLOCK[1]?1:0}
@@ -300,7 +301,7 @@ function choose(i){
  let x=ans+3;while(set.size<no)set.add(x++);
  const opts=shuffle([...set]);
  $('qtext').textContent=`${c.a} × ${c.b} = ?`;
- $('qreward').textContent='Récompense : '+uname(REWARD[c.tier])+(c.tier===2?' (le plus fort !)':'');
+ $('qreward').textContent=`Mission ${c.tier+1} sur 3 · Récompense : `+uname(REWARD[c.tier])+(c.tier===2?' (le plus fort !)':'');
  $('opts').innerHTML=opts.map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('');
  $('pick').hidden=true;$('ask').hidden=false;
 }
