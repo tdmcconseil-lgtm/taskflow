@@ -130,6 +130,19 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 #menu .df.e4 b{font-family:"Orbitron",sans-serif;font-weight:700;font-size:19px;color:#3ff0ff}#menu .df.e4 em{color:#ff9a5a}#menu .df.e4 small{color:#cfc8ff}
 #menu .df.locked{opacity:.92}
 #menu .df[aria-pressed=true]{outline:4px solid #ffc83a;outline-offset:2px;transform:translateY(-2px)}
+
+.trainbtn{display:block;width:100%;margin-top:18px;background:linear-gradient(#3d6b2a,#24461a);color:#fff3c4;font-family:"MedievalSharp",Georgia,serif;font-size:24px;border:2px solid #1a3312;border-radius:14px;box-shadow:0 4px 0 #1a3312}
+.back{margin-bottom:6px}
+.pick{text-align:center;font-size:18px;min-height:32px;margin-bottom:8px}.pick b{font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:28px;color:#6b1f0e;margin-right:8px}
+.tlegend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-bottom:10px;font-weight:800;font-size:14px}
+.tlegend i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:5px;vertical-align:-3px;border:1px solid #0004}
+.pyth{border-collapse:collapse;margin:0 auto;font-weight:800;font-size:14px}
+.pyth th,.pyth td{width:38px;height:34px;min-width:34px;text-align:center;border:1px solid #8a5a2b55;padding:0}
+.pyth th{background:#6b4423;color:#ffe9b0;font-family:"Luckiest Guy",sans-serif;font-weight:400}
+.pyth td{cursor:pointer;color:#2a1b10}
+.pyth td.hl{filter:brightness(1.12);box-shadow:inset 0 0 0 2px #fff8}
+.pyth td.sel{outline:3px solid #6b1f0e;outline-offset:-3px;font-size:16px}
+.pyth td.m{background-image:linear-gradient(135deg,transparent 70%,#2f9e44 70%)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card,.big{transition:none}}
 </style>
@@ -143,6 +156,7 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 </header>
 
 <section id="menu" class="panel">
+ <div id="home">
  <button class="big" id="go">À l'attaque !</button>
  <h2>Niveau</h2>
  <div id="diffs" class="diffs"></div>
@@ -150,6 +164,15 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
  <div id="levels" class="levels"></div>
  <div id="trials"></div>
  <div id="review" class="review"></div>
+ <button class="trainbtn" id="trainBtn">Entraînement</button>
+ </div>
+ <div id="trainView" hidden>
+  <button class="small back" id="trainBack">Retour</button>
+  <h2>Entraînement</h2>
+  <div class="pick" id="tPick">Touche une case pour voir le calcul</div>
+  <div class="tlegend" id="tLegend"></div>
+  <div class="scroll"><table class="pyth" id="pyth"></table></div>
+ </div>
 </section>
 
 <section id="game" hidden>
@@ -768,6 +791,21 @@ function loop(now){
  if(!$('game').hidden)draw();
  requestAnimationFrame(loop);
 }
+
+const TCOL=['#7bd36b','#ffd84a','#ff9a3c','#e5484d','#9b5de5'];
+function factLevel(a,b){for(let i=0;i<DIFF.length;i++){const d=DIFF[i];if((a>=d.lo&&a<=d.t&&b>=d.b0&&b<=d.b1)||(b>=d.lo&&b<=d.t&&a>=d.b0&&a<=d.b1))return i}return -1}
+function renderTrain(){
+ $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#e9dcc0"></i>Pas dans le jeu</span>';
+ const R=Array.from({length:16},(_,i)=>i);
+ $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th>${a}</th>`+R.map(b=>{const l=factLevel(a,b),m=(save.run?.[Math.min(a,b)+'x'+Math.max(a,b)]||0)>=3;return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#e9dcc0':TCOL[l]}"${m?' class="m"':''}>${a*b}</td>`}).join('')+'</tr>').join('');
+}
+$('trainBtn').onclick=()=>{renderTrain();$('home').hidden=true;$('trainView').hidden=false;scrollTo(0,0)};
+$('trainBack').onclick=()=>{$('trainView').hidden=true;$('home').hidden=false};
+$('pyth').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;const a=+td.dataset.a,b=+td.dataset.b,l=factLevel(a,b);
+ $('pyth').querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+ $('pyth').querySelectorAll(`td[data-a="${a}"],td[data-b="${b}"]`).forEach(x=>x.classList.add('hl'));td.classList.add('sel');
+ $('pyth').querySelectorAll('.sel').forEach(x=>{if(x!==td)x.classList.remove('sel')});
+ $('tPick').innerHTML=`<b>${a} × ${b} = ${a*b}</b> <span>${l<0?'pas dans le jeu':'niveau '+DIFF[l].name}</span>`});
 renderMenu();
 requestAnimationFrame(loop);
 window.claude?.hot?.snapshot?.(()=>({level:selLevel}));
