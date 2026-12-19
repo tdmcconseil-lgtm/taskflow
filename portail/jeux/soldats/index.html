@@ -156,6 +156,20 @@ header.top{position:relative}
 .pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
 .pstats div{background:#fbf1d6cc;border:2px solid #8a5a2b;border-radius:10px;padding:8px;text-align:center}.pstats b{display:block;font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:28px;color:#6b1f0e}.pstats span{font-size:13px;font-weight:800}
 .prates{border-collapse:collapse;margin:0 auto;font-weight:800}.prates th,.prates td{border:1px solid #8a5a2b66;padding:6px 10px;text-align:center}.prates th{background:#6b4423;color:#ffe9b0;font-size:13px}.prates td:first-child{text-align:left}
+
+.pav{display:block;width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid #c9a46a}.pav svg,.pav-big svg,.sitem svg{display:block;width:100%;height:100%}
+.pav-big{width:150px;height:150px;margin:6px auto 8px;border-radius:50%;border:5px solid #8a5a2b;box-shadow:0 4px 0 #5a3a1a,0 0 0 4px #ffd35a;overflow:hidden}
+.stabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}
+.stab{background:#e9d3a4;color:#3a2410;font-weight:900;padding:0 16px;border:2px solid #8a5a2b}.stab[aria-pressed=true]{background:#6b1f0e;color:#ffe9b0}
+.smsg{text-align:center;font-weight:800;min-height:24px;margin:4px 0;color:#6b1f0e}
+.sitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:18px}
+.sitem{background:#fbf1d6cc;border:2px solid #8a5a2b;border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#3a2410;line-height:1.2}
+.sitem svg{width:72px;height:72px;border-radius:50%;border:2px solid #c9a46a}
+.sitem b{font-size:14px}.sitem small{font-size:12px;font-weight:800;color:#2f7a3a}
+.sitem .st{font-weight:900;font-size:14px;border-radius:999px;padding:2px 10px;background:#e9d3a4;display:inline-flex;align-items:center;gap:4px}
+.sitem .st.on{background:#2f9e44;color:#fff}.sitem .st.buy{background:#ffd35a}.sitem.on{border:3px solid #2f9e44;background:#e8f8e3}
+.sitem svg.coin{width:1em;height:1em;border:0;border-radius:0;display:inline}
+.sitem.poor{opacity:.6}.sitem .st.no{background:#ddd0b5;color:#7a6a50}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card,.big{transition:none}}
 </style>
@@ -163,7 +177,7 @@ header.top{position:relative}
 <body>
 <div class="wrap">
 <header class="top">
- <button id="profBtn" class="profbtn" aria-label="Profil"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f7e9c6" stroke="#c9a46a" stroke-width="2"/><circle cx="16" cy="13" r="5.5" fill="#6b4423"/><path d="M6.5 26c1.8-5 5.4-7.5 9.5-7.5s7.7 2.5 9.5 7.5" fill="#6b4423"/></svg><span id="profCoins">0</span></button>
+ <button id="profBtn" class="profbtn" aria-label="Profil"><span id="profBtnAv" class="pav"></span><span id="profCoins">0</span></button>
  <div>
   <h1>Soldats multiplicateurs</h1>
  </div>
@@ -184,11 +198,15 @@ header.top{position:relative}
   <button class="small back" id="profBack">Retour</button>
   <h2>Profil</h2>
   <label class="pname">Ton nom de chef d'armée <input id="pName" maxlength="20" autocomplete="off" placeholder="Écris ton nom"></label>
+  <div class="pav-big" id="pAvatar"></div>
   <div class="pcoins" id="pCoins"></div>
   <p class="pnote">Les pièces se gagnent en remportant des batailles. Plus la bataille est dure, plus elle rapporte, et on peut rejouer une bataille pour en regagner.</p>
+  <h2>Boutique</h2>
+  <div class="stabs" id="shopTabs"></div>
+  <p class="smsg" id="shopMsg"></p>
+  <div class="sitems" id="shopItems"></div>
+  <h2>Statistiques</h2>
   <div class="pstats" id="pStats"></div>
-  <h2>Pièces par victoire sans faute</h2>
-  <div class="scroll"><table class="prates" id="pRates"></table></div>
  </div>
  <div id="trainView" hidden>
   <button class="small back" id="trainBack">Retour</button>
@@ -272,6 +290,84 @@ function thumb(k,i){
  finally{save.diff=sd;W=sW}
 }
 const COIN='<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f5b700" stroke="#9a6a00" stroke-width="2"/><circle cx="12" cy="12" r="7" fill="none" stroke="#ffe27a" stroke-width="2"/><path d="M12 7v10" stroke="#9a6a00" stroke-width="2.4" stroke-linecap="round"/></svg>';
+/* ---------- avatar & boutique ---------- */
+const SHOP={
+ bg:{label:'Fonds',items:[
+  {id:'parch',name:'Parchemin',p:0},{id:'foret',name:'Forêt',p:0},{id:'ciel',name:'Ciel bleu',p:30},
+  {id:'volcan',name:'Volcan',p:60},{id:'chateau',name:'Château',p:100},{id:'mer',name:'Mer',p:120},
+  {id:'etoiles',name:'Nuit étoilée',p:160},{id:'or',name:'Trésor d\'or',p:400}]},
+ outfit:{label:'Tenues',items:[
+  {id:'bleu',name:'Tunique bleue',p:0},{id:'vert',name:'Tunique verte',p:0},{id:'peau',name:'Peau de bête',p:40},
+  {id:'toge',name:'Toge romaine',p:70},{id:'armure',name:'Armure',p:100},{id:'mousq',name:'Manteau de mousquetaire',p:140},
+  {id:'futur',name:'Combinaison du futur',p:200},{id:'orA',name:'Armure d\'or',p:450}]},
+ hat:{label:'Chapeaux',items:[
+  {id:'none',name:'Aucun',p:0},{id:'bandeau',name:'Bandeau',p:0},{id:'laurier',name:'Couronne de laurier',p:50},
+  {id:'casque',name:'Casque',p:80},{id:'plume',name:'Chapeau à plume',p:120},{id:'cornes',name:'Casque à cornes',p:150},
+  {id:'spatial',name:'Casque spatial',p:220},{id:'couronne',name:'Couronne royale',p:350}]},
+ item:{label:'Objets',items:[
+  {id:'none',name:'Aucun',p:0},{id:'baton',name:'Bâton',p:0},{id:'epee',name:'Épée',p:60},{id:'bouclier',name:'Bouclier',p:70},
+  {id:'arc',name:'Arc',p:90},{id:'drapeau',name:'Drapeau',p:110},{id:'laser',name:'Sabre laser',p:250},{id:'dragon',name:'Bébé dragon',p:500}]}
+};
+const EQ0={bg:'parch',outfit:'bleu',hat:'none',item:'none'};
+function eq(){save.eq=Object.assign({},EQ0,save.eq||{});return save.eq}
+function owned(slot,id){const it=SHOP[slot].items.find(x=>x.id===id);return !!it&&(it.p===0||(save.owned||[]).includes(slot+':'+id))}
+let avN=0;
+function avatarSVG(e){
+ const id='av'+(++avN),bg={
+  parch:'<rect width="100" height="100" fill="#f5e2b0"/><circle cx="30" cy="25" r="18" fill="#fff4d6" opacity=".7"/>',
+  foret:'<rect width="100" height="100" fill="#a8e08f"/><circle cx="12" cy="70" r="16" fill="#3f8a3a"/><circle cx="90" cy="66" r="18" fill="#3f8a3a"/><circle cx="25" cy="52" r="12" fill="#5aa84a"/><circle cx="80" cy="48" r="11" fill="#5aa84a"/>',
+  ciel:'<rect width="100" height="100" fill="#7cc8f5"/><circle cx="22" cy="24" r="9" fill="#fff"/><circle cx="31" cy="21" r="10" fill="#fff"/><circle cx="78" cy="30" r="8" fill="#fff"/><circle cx="86" cy="28" r="9" fill="#fff"/>',
+  volcan:'<rect width="100" height="100" fill="#f7a35c"/><path d="M58 100 80 38h10l18 62z" fill="#6b4a3a"/><path d="M80 38h10l-3 9-3-4-3 5z" fill="#ff5a1f"/><circle cx="86" cy="26" r="7" fill="#8a807a" opacity=".7"/>',
+  chateau:'<rect width="100" height="100" fill="#a9dcff"/><path d="M0 70h12V56h5v5h5v-5h5v14h46V56h5v5h5v-5h5v5h5v-5h7v44H0z" fill="#9aa3ad"/>',
+  mer:'<rect width="100" height="100" fill="#bfe8ff"/><rect y="62" width="100" height="38" fill="#2a8fd0"/><path d="M8 58h22l-4 5H12z" fill="#5a3a22"/><path d="M19 58V40l9 14z" fill="#fff"/>',
+  etoiles:'<rect width="100" height="100" fill="#1d1450"/>'+[[12,14],[30,8],[70,12],[88,24],[8,40],[92,52],[20,30],[80,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')+'<circle cx="84" cy="14" r="6" fill="#ff9a5a"/>',
+  or:'<rect width="100" height="100" fill="#ffd24a"/><circle cx="50" cy="50" r="46" fill="none" stroke="#fff2a8" stroke-width="6" opacity=".7"/>'+[[15,80],[85,82],[22,90],[78,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#f5b700" stroke="#9a6a00" stroke-width="1.5"/>`).join('')
+ }[e.bg];
+ const O={bleu:['#2e7cf6',''],vert:['#3c9a3c',''],
+  peau:['#9a6a3a','<path d="M30 80l6 6 6-6 6 6 6-6 6 6 6-6 6 6" stroke="#6b4423" stroke-width="2" fill="none"/>'],
+  toge:['#f4efe2','<path d="M36 70l30 30" stroke="#d9a441" stroke-width="5"/>'],
+  armure:['#aab3bd','<circle cx="40" cy="82" r="1.6" fill="#6b7380"/><circle cx="60" cy="82" r="1.6" fill="#6b7380"/><path d="M50 68v32" stroke="#7f8790" stroke-width="2"/>'],
+  mousq:['#1b4fa6','<path d="M50 72v24M42 84h16" stroke="#ffc83a" stroke-width="4"/>'],
+  futur:['#2a2e3d','<path d="M34 80h32M38 90h24" stroke="#3ff0ff" stroke-width="2.5"/>'],
+  orA:['#f5b700','<path d="M50 68v32" stroke="#9a6a00" stroke-width="2"/><circle cx="50" cy="84" r="5" fill="#fff2a8"/>']}[e.outfit];
+ const H={none:'',
+  bandeau:'<rect x="32" y="33" width="36" height="6" rx="2" fill="#d8433b"/><path d="M33 36l-8 6 9-2z" fill="#d8433b"/>',
+  laurier:[...Array(6)].map((_,i)=>`<ellipse cx="${34+i*6.4}" cy="${31-Math.sin(i/5*Math.PI)*5}" rx="4" ry="2.2" fill="#4f8a2a" transform="rotate(${-40+i*16} ${34+i*6.4} ${31-Math.sin(i/5*Math.PI)*5})"/>`).join(''),
+  casque:'<path d="M32 40a18 18 0 0 1 36 0z" fill="#b8c2cc"/><rect x="48" y="38" width="4" height="12" fill="#b8c2cc"/>',
+  plume:'<ellipse cx="50" cy="31" rx="24" ry="5" fill="#1b4fa6"/><rect x="38" y="18" width="24" height="13" rx="5" fill="#1b4fa6"/><path d="M58 20c10-10 20-6 22 2-6-4-14-4-20 1z" fill="#fff"/>',
+  cornes:'<path d="M32 40a18 18 0 0 1 36 0z" fill="#6b6f78"/><path d="M33 34c-8-2-10-10-8-16 2 6 6 9 11 10zM67 34c8-2 10-10 8-16-2 6-6 9-11 10z" fill="#f4efe2"/>',
+  spatial:'<circle cx="50" cy="44" r="25" fill="#7fe7ff33" stroke="#3ff0ff" stroke-width="3"/><circle cx="40" cy="34" r="4" fill="#ffffff88"/>',
+  couronne:'<path d="M33 32l4-14 7 9 6-12 6 12 7-9 4 14z" fill="#ffc83a" stroke="#9a6a00" stroke-width="1.5"/><circle cx="50" cy="26" r="2.4" fill="#d8433b"/>'}[e.hat];
+ const I={none:'',
+  baton:'<path d="M80 98 88 50" stroke="#7a4b12" stroke-width="4" stroke-linecap="round"/>',
+  epee:'<path d="M82 92 88 48" stroke="#e3e8ee" stroke-width="4" stroke-linecap="round"/><path d="M76 86h12" stroke="#ffc83a" stroke-width="4" stroke-linecap="round"/>',
+  bouclier:'<circle cx="22" cy="84" r="13" fill="#ffc83a" stroke="#9a6a00" stroke-width="2"/><circle cx="22" cy="84" r="4" fill="#9a6a00"/>',
+  arc:'<path d="M82 52q16 22 0 44" stroke="#7a4b12" stroke-width="3.5" fill="none"/><path d="M82 52v44" stroke="#eee" stroke-width="1"/>',
+  drapeau:'<path d="M84 98V44" stroke="#5a4030" stroke-width="3"/><path d="M84 44h14l-4 7 4 7H84z" fill="#2e7cf6"/>',
+  laser:'<path d="M82 90 90 46" stroke="#3ff0ff" stroke-width="5" stroke-linecap="round"/><path d="M82 90 90 46" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M80 98 82 90" stroke="#555" stroke-width="5"/>',
+  dragon:'<ellipse cx="20" cy="86" rx="12" ry="8" fill="#4fbf5a"/><circle cx="12" cy="76" r="6" fill="#4fbf5a"/><circle cx="10" cy="75" r="1.4" fill="#111"/><path d="M22 80l10-14 4 12z" fill="#2f8f3a"/><path d="M32 88l8 2-6 3z" fill="#4fbf5a"/>'}[e.item];
+ return `<svg viewBox="0 0 100 100" class="avatar" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${id})">${bg}<path d="M18 100C20 74 34 66 50 66s30 8 32 34z" fill="${O[0]}"/>${O[1]}<rect x="45" y="58" width="10" height="10" fill="#f2c9a0"/><circle cx="50" cy="44" r="17" fill="#f2c9a0"/><circle cx="44" cy="43" r="2" fill="#2a1b10"/><circle cx="56" cy="43" r="2" fill="#2a1b10"/><path d="M44 50q6 5 12 0" stroke="#2a1b10" stroke-width="2" fill="none" stroke-linecap="round"/>${H}${I}</g></svg>`;
+}
+let shopSlot='bg';
+function renderShop(){
+ const e=eq();
+ $('pAvatar').innerHTML=avatarSVG(e);
+ $('shopTabs').innerHTML=Object.entries(SHOP).map(([k,v])=>`<button class="stab" data-s="${k}" aria-pressed="${k===shopSlot}">${v.label}</button>`).join('');
+ const coins=save.coins||0;
+ $('shopItems').innerHTML=SHOP[shopSlot].items.map(it=>{
+  const own=owned(shopSlot,it.id),on=e[shopSlot]===it.id,prev=Object.assign({},e,{[shopSlot]:it.id});
+  const act=on?'<span class="st on">Porté</span>':own?'<span class="st">Mettre</span>':coins>=it.p?`<span class="st buy">${it.p} ${COIN}</span>`:`<span class="st no">${it.p} ${COIN}</span>`;
+  return `<button class="sitem${on?' on':''}${!own&&coins<it.p?' poor':''}" data-i="${it.id}">${avatarSVG(prev)}<b>${it.name}</b>${it.p===0?'<small>Gratuit</small>':''}${act}</button>`}).join('');
+ $('profBtnAv').innerHTML=avatarSVG(e);
+}
+function shopClick(id){
+ const e=eq(),it=SHOP[shopSlot].items.find(x=>x.id===id);if(!it)return;
+ if(!owned(shopSlot,id)){
+  if((save.coins||0)<it.p){$('shopMsg').textContent=`Il te manque ${it.p-(save.coins||0)} pièces pour « ${it.name} ». Gagne des batailles !`;return}
+  save.coins-=it.p;save.owned=[...(save.owned||[]),shopSlot+':'+id];$('shopMsg').textContent=`Bravo, tu as acheté « ${it.name} » !`;snd(880,.12);setTimeout(()=>snd(1320,.15),100);
+ }else $('shopMsg').textContent='';
+ e[shopSlot]=id;persist();coinsHud();renderShop();$('pCoins').innerHTML=`${save.coins||0} ${COIN}`;
+}
 function coinsFor(d,level,mode,perfect){return Math.round(((d+1)*10+level*3)*(mode==='pass'?2:mode==='ult'?3:1)*(perfect?1.5:1))}
 function payout(win,perfect){
  save.won=(save.won||0)+(win?1:0);save.lost=(save.lost||0)+(win?0:1);save.answers=(save.answers||0)+G.good;
@@ -280,7 +376,7 @@ function payout(win,perfect){
  else html=`<div class="gain none">0 ${COIN}<small>gagne la bataille pour remporter des pièces</small></div>`;
  persist();$('endBox').querySelector('h2').insertAdjacentHTML('afterend',html);coinsHud();
 }
-function coinsHud(){$('profCoins').textContent=save.coins||0}
+function coinsHud(){$('profCoins').textContent=save.coins||0;$('profBtnAv').innerHTML=avatarSVG(eq())}
 function renderProfile(){
  const stars=Object.values(save.prog||{}).reduce((t,p)=>t+Object.values(p.best||{}).reduce((a,b)=>a+b,0),0);
  const mast=Object.values(save.run||{}).filter(v=>v>=3).length;
@@ -288,7 +384,7 @@ function renderProfile(){
  $('pName').value=save.name||'';
  $('pCoins').innerHTML=`${save.coins||0} ${COIN}`;
  $('pStats').innerHTML=[['Batailles gagnées',save.won||0],['Batailles perdues',save.lost||0],['Bonnes réponses',save.answers||0],['Étoiles',stars],['Multiplications maîtrisées',mast],['Niveaux débloqués',open+' / '+DIFF.length]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
- $('pRates').innerHTML='<tr><th>Niveau</th><th>Bataille 1</th><th>Dernière bataille</th><th>Épreuve de passage</th><th>Épreuve ultime</th></tr>'+DIFF.map((d,i)=>`<tr><td>${d.name}</td><td>${coinsFor(i,1,null,true)}</td><td>${coinsFor(i,d.n,null,true)}</td><td>${coinsFor(i,4,'pass',true)}</td><td>${i<DIFF.length-1?coinsFor(i,d.n,'ult',true):'–'}</td></tr>`).join('');
+ renderShop();$('shopMsg').textContent='';
 }
 function view(v){for(const x of['home','trainView','profView'])$(x).hidden=x!==v;scrollTo(0,0)}
 function renderMenu(){
@@ -849,6 +945,8 @@ $('trainBtn').onclick=()=>{renderTrain();view('trainView')};
 $('trainBack').onclick=()=>view('home');
 $('profBtn').onclick=()=>{if(G)return;renderProfile();view('profView')};
 $('profBack').onclick=()=>view('home');
+$('shopTabs').addEventListener('click',e=>{const b=e.target.closest('.stab');if(b){shopSlot=b.dataset.s;$('shopMsg').textContent='';renderShop()}});
+$('shopItems').addEventListener('click',e=>{const b=e.target.closest('.sitem');if(b)shopClick(b.dataset.i)});
 $('pName').addEventListener('input',e=>{save.name=e.target.value.slice(0,20);persist()});
 coinsHud();
 $('pyth').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;const a=+td.dataset.a,b=+td.dataset.b,l=factLevel(a,b);
