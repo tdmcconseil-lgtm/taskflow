@@ -82,6 +82,7 @@ canvas#cv{display:block;width:100%;background:#9fd6f5}
 .trophy{font-size:56px;line-height:1;animation:pop 1s ease-out}@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}.fin{font-size:18px;font-weight:900}
 .reward{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff4d6;border:3px solid #ffc83a;border-radius:14px;padding:8px 12px;margin:8px auto;max-width:340px;text-align:left}.ravatar{width:84px;height:84px;flex:none;border-radius:50%;overflow:hidden;border:3px solid #ffc83a;box-shadow:0 0 14px #ffb84a}.ravatar svg{width:100%;height:100%;display:block}
 .sitem.rare{border-color:#c98a00;background:linear-gradient(#fff4d6,#f5dc9a)}.sitem small.ex{color:#a0262a}.sitem .st .lock{width:12px;height:14px;vertical-align:-2px;margin-right:3px}
+.reset{text-align:center;margin:22px 0 6px}.rstbtn{background:transparent;border:2px solid #a0262a;color:#a0262a;font-weight:900;padding:0 16px}.rstbtn[hidden]{display:none}.rstask{background:#ffe1dd;border:3px solid #a0262a;border-radius:14px;padding:12px;max-width:420px;margin:0 auto;color:#5a1010}.rstask[hidden]{display:none}.rstask .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.rstyes{background:#c0392b;color:#fff;font-weight:900;border:0;padding:0 16px}.rstask #rstNo{background:#e9d3a4;color:var(--ink);font-weight:900;padding:0 16px}
 .end h2{margin:0;font-size:clamp(28px,5vw,40px);color:#7a3e12}
 .stars{font-size:40px;color:#e0a100;letter-spacing:6px;line-height:1}
 .stars i{color:#d9c79f;font-style:normal}
@@ -218,6 +219,13 @@ header.top{min-height:116px}
   <div class="sitems" id="shopItems"></div>
   <h2>Statistiques</h2>
   <div class="pstats" id="pStats"></div>
+  <div class="reset">
+   <button id="rstBtn" class="rstbtn">Effacer mes données et recommencer</button>
+   <div id="rstAsk" class="rstask" hidden>
+    <p><b>Tout effacer ?</b><br>Ta progression, tes pièces, tes achats, ton pseudo et tes statistiques seront perdus pour toujours.</p>
+    <div class="btns"><button id="rstYes" class="rstyes">Oui, tout effacer</button><button id="rstNo">Annuler</button></div>
+   </div>
+  </div>
  </div>
  <div id="trainView" hidden>
   <button class="small back" id="trainBack">Retour</button>
@@ -406,6 +414,7 @@ function payout(win,perfect){
 }
 function coinsHud(){$('profCoins').innerHTML=COIN+(save.coins||0);$('profBtnAv').innerHTML=avatarSVG(eq())}
 function renderProfile(){
+ $('rstAsk').hidden=true;$('rstBtn').hidden=false;
  const stars=Object.values(save.prog||{}).reduce((t,p)=>t+Object.values(p.best||{}).reduce((a,b)=>a+b,0),0);
  const mast=Object.values(save.run||{}).filter(v=>v>=3).length;
  const open=DIFF.filter((d,i)=>diffOpen(i)).length;
@@ -1009,6 +1018,9 @@ function nameEdit(on){$('pNameTxt').textContent=save.name||'';$('pNameShow').hid
 $('pNameEdit').onclick=()=>nameEdit(true);
 $('pNameForm').addEventListener('submit',e=>{e.preventDefault();const n=$('pName').value.trim().slice(0,20);if(!n){$('pName').focus();return}save.name=n;persist();nameHud();nameEdit(false)});
 nameHud();
+$('rstBtn').onclick=()=>{$('rstBtn').hidden=true;$('rstAsk').hidden=false;$('rstAsk').scrollIntoView({block:'center'})};
+$('rstNo').onclick=()=>{$('rstAsk').hidden=true;$('rstBtn').hidden=false};
+$('rstYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 coinsHud();
 $('pyth').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;const a=+td.dataset.a,b=+td.dataset.b,l=factLevel(a,b);
  $('pyth').querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
