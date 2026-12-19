@@ -26,6 +26,13 @@ project.{$DOMAIN} {
 		root * /srv
 		file_server
 	}
+	# Jeux éducatifs (pages statiques, dossier portail/jeux/), accessibles sans
+	# connexion : getrida.com/jeux/soldats/ (sans « / » final → redirigé).
+	redir /jeux/soldats /jeux/soldats/ permanent
+	handle /jeux/* {
+		root * /srv/portail
+		file_server
+	}
 	handle {
 		redir https://project.{$DOMAIN}{uri} permanent
 	}
