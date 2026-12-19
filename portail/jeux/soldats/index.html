@@ -78,6 +78,10 @@ canvas#cv{display:block;width:100%;background:#9fd6f5}
 .end{position:absolute;inset:0;background:#1a110bcc;display:grid;place-items:center;padding:12px}
 .end .box{background:var(--parch);color:var(--ink);border-radius:18px;border:4px solid #c9a46a;padding:16px 20px;max-width:480px;width:100%;text-align:center;max-height:100%;overflow:auto}
 @media(max-width:700px),(max-height:620px){.end{position:fixed;z-index:60;padding:10px;background:#1a110be6}.end .box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);padding:12px 14px}.end .box p{margin:6px 0}.end .btns{position:sticky;bottom:-12px;background:var(--parch);padding:8px 0 4px}}
+.end .box{position:relative}.end .box>*:not(.confetti){position:relative;z-index:1}.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:14px}.confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall linear infinite}@keyframes fall{to{transform:translateY(520px) rotate(540deg)}}
+.trophy{font-size:56px;line-height:1;animation:pop 1s ease-out}@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}.fin{font-size:18px;font-weight:900}
+.reward{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff4d6;border:3px solid #ffc83a;border-radius:14px;padding:8px 12px;margin:8px auto;max-width:340px;text-align:left}.ravatar{width:84px;height:84px;flex:none;border-radius:50%;overflow:hidden;border:3px solid #ffc83a;box-shadow:0 0 14px #ffb84a}.ravatar svg{width:100%;height:100%;display:block}
+.sitem.rare{border-color:#c98a00;background:linear-gradient(#fff4d6,#f5dc9a)}.sitem small.ex{color:#a0262a}.sitem .st .lock{width:12px;height:14px;vertical-align:-2px;margin-right:3px}
 .end h2{margin:0;font-size:clamp(28px,5vw,40px);color:#7a3e12}
 .stars{font-size:40px;color:#e0a100;letter-spacing:6px;line-height:1}
 .stars i{color:#d9c79f;font-style:normal}
@@ -306,7 +310,7 @@ const SHOP={
  outfit:{label:'Tenues',items:[
   {id:'bleu',name:'Tunique bleue',p:0},{id:'vert',name:'Tunique verte',p:0},{id:'peau',name:'Peau de bête',p:40},
   {id:'toge',name:'Toge romaine',p:70},{id:'armure',name:'Armure',p:100},{id:'mousq',name:'Manteau de mousquetaire',p:140},
-  {id:'futur',name:'Combinaison du futur',p:200},{id:'orA',name:'Armure d\'or',p:450}]},
+  {id:'futur',name:'Combinaison du futur',p:200},{id:'orA',name:'Armure d\'or',p:450},{id:'guerrier',name:'Guerrier légendaire',p:-1}]},
  hat:{label:'Chapeaux',items:[
   {id:'none',name:'Aucun',p:0},{id:'bandeau',name:'Bandeau',p:0},{id:'laurier',name:'Couronne de laurier',p:50},
   {id:'casque',name:'Casque',p:80},{id:'plume',name:'Chapeau à plume',p:120},{id:'cornes',name:'Casque à cornes',p:150},
@@ -317,7 +321,8 @@ const SHOP={
 };
 const EQ0={bg:'parch',outfit:'bleu',hat:'none',item:'none'};
 function eq(){save.eq=Object.assign({},EQ0,save.eq||{});return save.eq}
-function owned(slot,id){const it=SHOP[slot].items.find(x=>x.id===id);return !!it&&(it.p===0||(save.owned||[]).includes(slot+':'+id))}
+function gameDone(){const L=DIFF.length-1,P=save.prog&&save.prog[L];return !!save.done||(!!P&&(P.best[DIFF[L].n]||0)>=3)}
+function owned(slot,id){const it=SHOP[slot].items.find(x=>x.id===id);return !!it&&(it.p===0||gameDone()||(it.p>0&&(save.owned||[]).includes(slot+':'+id)))}
 let avN=0;
 function avatarSVG(e){
  const u='av'+(++avN),K='stroke="#2a1b10" stroke-width="1.6" stroke-linejoin="round"';
@@ -343,6 +348,7 @@ function avatarSVG(e){
   armure:['#e3e9f0','#8d97a3','<path d="M50 72v28M36 84q14 6 28 0" stroke="#6b7380" stroke-width="1.6" fill="none"/><circle cx="28" cy="80" r="7" fill="#c3cbd4" stroke="#2a1b10" stroke-width="1.4"/><circle cx="72" cy="80" r="7" fill="#c3cbd4" stroke="#2a1b10" stroke-width="1.4"/><circle cx="42" cy="90" r="1.3" fill="#6b7380"/><circle cx="58" cy="90" r="1.3" fill="#6b7380"/>'],
   mousq:['#3a7fe8','#173f8a','<path d="M50 76v20M41 85h18" stroke="#ffc83a" stroke-width="4"/><path d="M38 72q12 7 24 0l-2 5q-10 5-20 0z" fill="#fff" stroke="#2a1b10" stroke-width="1"/>','<path d="M20 100q2-30 30-30t30 30z" fill="#0f2c66"/>'],
   futur:['#4a536b','#1c2030','<path d="M32 82h12l4 6h4l4-6h12M36 94h28" stroke="#3ff0ff" stroke-width="2" fill="none"/><circle cx="50" cy="80" r="3.5" fill="#3ff0ff"/><circle cx="50" cy="80" r="6" fill="#3ff0ff" opacity=".3"/>'],
+  guerrier:['#8e1b1b','#3a0a0a','<path d="M36 76l14 8 14-8" stroke="#2a1b10" stroke-width="1.4" fill="none"/><path d="M50 79l5 5-5 9-5-9z" fill="#ffd24a" stroke="#2a1b10" stroke-width="1.3"/><circle cx="50" cy="86" r="2" fill="#e8343b"/><path d="M30 92h40" stroke="#2a1b10" stroke-width="5"/><path d="M30 92h40" stroke="#c98a00" stroke-width="3"/><path d="M18 82l10-12 6 8-8 8z" fill="#ffd24a" stroke="#2a1b10" stroke-width="1.4" stroke-linejoin="round"/><path d="M82 82l-10-12-6 8 8 8z" fill="#ffd24a" stroke="#2a1b10" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 72l-4-8 9 4zM80 72l4-8-9 4z" fill="#f4efe2" stroke="#2a1b10" stroke-width="1"/><path d="M38 70q12 7 24 0" stroke="#7a5a3a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M38 70q12 7 24 0" stroke="#b08a5a" stroke-width="3" stroke-dasharray="2 2" stroke-linecap="round" fill="none"/>','<path d="M16 100q4-34 34-32t34 32z" fill="#5a0e10"/><path d="M22 100q6-22 14-28" stroke="#ffd24a" stroke-width="1.5" fill="none"/>'],
   orA:['#fff0a0','#c98a00','<path d="M50 72v28M36 84q14 6 28 0" stroke="#9a6a00" stroke-width="1.6" fill="none"/><circle cx="28" cy="80" r="7" fill="#ffd24a" stroke="#2a1b10" stroke-width="1.4"/><circle cx="72" cy="80" r="7" fill="#ffd24a" stroke="#2a1b10" stroke-width="1.4"/><path d="M50 86l3 3-3 3-3-3z" fill="#d8433b"/>']
  };
  const o=OUT[e.outfit]||OUT.bleu;defs+=g('o',o[0],o[1]);
@@ -377,12 +383,13 @@ function renderShop(){
  const coins=save.coins||0;
  $('shopItems').innerHTML=SHOP[shopSlot].items.map(it=>{
   const own=owned(shopSlot,it.id),on=e[shopSlot]===it.id,prev=Object.assign({},e,{[shopSlot]:it.id});
-  const act=on?'<span class="st on">Porté</span>':own?'<span class="st">Mettre</span>':coins>=it.p?`<span class="st buy">${it.p} ${COIN}</span>`:`<span class="st no">${it.p} ${COIN}</span>`;
-  return `<button class="sitem${on?' on':''}${!own&&coins<it.p?' poor':''}" data-i="${it.id}">${avatarSVG(prev)}<b>${it.name}</b>${it.p===0?'<small>Gratuit</small>':''}${act}</button>`}).join('');
+  const act=on?'<span class="st on">Porté</span>':own?'<span class="st">Mettre</span>':it.p<0?`<span class="st no">${LOCK}Finis le jeu</span>`:coins>=it.p?`<span class="st buy">${it.p} ${COIN}</span>`:`<span class="st no">${it.p} ${COIN}</span>`;
+  return `<button class="sitem${on?' on':''}${!own&&(coins<it.p||it.p<0)?' poor':''}${it.p<0?' rare':''}" data-i="${it.id}">${avatarSVG(prev)}<b>${it.name}</b>${it.p===0?'<small>Gratuit</small>':it.p<0?'<small class="ex">Exclusif</small>':''}${act}</button>`}).join('');
  $('profBtnAv').innerHTML=avatarSVG(e);
 }
 function shopClick(id){
  const e=eq(),it=SHOP[shopSlot].items.find(x=>x.id===id);if(!it)return;
+ if(!owned(shopSlot,id)&&it.p<0){$('shopMsg').textContent=`Termine le niveau Légende pour débloquer « ${it.name} » !`;return}
  if(!owned(shopSlot,id)){
   if((save.coins||0)<it.p){$('shopMsg').textContent=`Il te manque ${it.p-(save.coins||0)} pièces pour « ${it.name} ». Gagne des batailles !`;return}
   save.coins-=it.p;save.owned=[...(save.owned||[]),shopSlot+':'+id];$('shopMsg').textContent=`Bravo, tu as acheté « ${it.name} » !`;snd(880,.12);setTimeout(()=>snd(1320,.15),100);
@@ -621,6 +628,17 @@ function autoNext(){
  const g=G,name=D().name;let n=3;
  const tick=()=>{if(G!==g)return;if(n<=0){startLevel(1);return}b.textContent=`Niveau ${name} dans ${n}…`;n--;autoT=setTimeout(tick,1000)};tick();
 }
+function celebrate(){
+ const first=!save.done;save.done=true;persist();
+ if(!first)return;
+ const pv=Object.assign({},eq(),{outfit:'guerrier'});
+ const conf=Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffd24a','#e8343b','#2e7cf6','#2f9e44','#9b5de5'][i%5]};animation-delay:${(i%7)*.25}s;animation-duration:${2.2+(i%5)*.35}s"></i>`).join('');
+ $('endBox').innerHTML=`<div class="confetti">${conf}</div><div class="trophy">🏆</div><h2>Félicitations !</h2><p class="fin">Tu as terminé le jeu, champion des multiplications !</p>
+ <div class="reward"><div class="ravatar">${avatarSVG(pv)}</div><div><b>Nouvelle tenue débloquée :</b><br>Guerrier légendaire</div></div>
+ <p><b>Tous les articles de la boutique sont maintenant à toi !</b></p>
+ <div class="btns"><button class="main" data-a="wear">Porter ma nouvelle tenue</button><button data-a="menu">Menu</button></div>`;
+ [523,659,784,1046,784,1046,1318].forEach((f,i)=>setTimeout(()=>snd(f,.2,'square',.05),i*150));
+}
 function finishTrial(win){
  const perfect=win&&G.errors===0,d=save.diff,miss=[...new Set(G.missed)];
  if(perfect){
@@ -636,6 +654,7 @@ function finishTrial(win){
  <div class="btns">${perfect?(G.mode==='pass'?`<button class="main" data-a="play">Jouer en ${D().name}</button>`:nd<DIFF.length?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''):'<button class="main" data-a="retry">Retenter l\'épreuve</button>'}<button data-a="menu">Menu</button></div>`;
  $('end').hidden=false;$('pick').hidden=true;$('ask').hidden=true;
  payout(win,perfect);
+ if(perfect&&G.mode==='ult'&&d===DIFF.length-1)return celebrate();
  autoNext();
 }
 function finish(win){
@@ -659,10 +678,11 @@ function finish(win){
  $('end').hidden=false;$('pick').hidden=true;$('ask').hidden=true;
  selLevel=perfect?Math.min(D().n,G.level+1):G.level;
  payout(win,perfect);
+ if(perfect&&save.diff===DIFF.length-1&&G.level===D().n)return celebrate();
  autoNext();
 }
 $('endBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,L=G.level;
- if(a==='play'){selLevel=1;startLevel(1)}else if(a==='retry')startLevel(L,G.mode);else if(a==='nextdiff'){save.diff++;persist();selLevel=1;startLevel(1)}else if(a==='next')startLevel(L+1);else if(a==='again')startLevel(L);else toMenu()});
+ if(a==='play'){selLevel=1;startLevel(1)}else if(a==='retry')startLevel(L,G.mode);else if(a==='nextdiff'){save.diff++;persist();selLevel=1;startLevel(1)}else if(a==='next')startLevel(L+1);else if(a==='again')startLevel(L);else if(a==='wear'){eq().outfit='guerrier';persist();coinsHud();toMenu();shopSlot='outfit';renderProfile();view('profView')}else toMenu()});
 
 /* ---------- drawing ---------- */
 function resize(){const dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth||600;cv.width=w*dpr;cv.height=w*H/W*dpr;cv.style.height=(w*H/W)+'px'}
