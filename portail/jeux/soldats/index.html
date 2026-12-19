@@ -173,7 +173,7 @@ const DIFF=[
  {name:'Facile',lo:2,b0:2,b1:10,t:5,n:3,info:'Ennemis lents, 3 réponses proposées',spd:.7,spawn:1.35,hp:.8,opts:3,timer:0,trap:0,maxB:10},
  {name:'Moyen',lo:3,b0:2,b1:10,t:7,n:4,info:'Ennemis normaux, 4 réponses proposées',spd:1,spawn:1,hp:1,opts:4,timer:0,trap:1,maxB:10},
  {name:'Difficile',lo:4,b0:3,b1:10,t:10,n:5,info:'Ennemis rapides, réponses piégeuses',spd:1.3,spawn:.75,hp:1.2,opts:4,timer:0,trap:2,maxB:10},
- {name:'Expert',lo:6,b0:4,b1:12,t:12,n:6,info:'Chrono de 10 s par réponse, ennemis nombreux',spd:1.55,spawn:.62,hp:1.35,opts:4,timer:10,trap:2,maxB:10},
+ {name:'Expert',lo:6,b0:4,b1:12,t:12,n:6,info:'Chrono de 10 s par réponse, ennemis nombreux',spd:1.45,spawn:.7,hp:1.35,opts:4,timer:10,trap:2,maxB:10},
  {name:'Légende',lo:7,b0:5,b1:15,t:15,n:7,info:'Chrono de 6 s, ennemis très rapides',spd:1.8,spawn:.52,hp:1.5,opts:4,timer:6,trap:2,maxB:12}];
 const UNLOCK=[0,3,6];
 const D=()=>DIFF[save.diff]||DIFF[1];
@@ -212,7 +212,7 @@ function renderMenu(){
 }
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;selLevel=+b.dataset.l;renderMenu()});
 $('diffs').addEventListener('click',e=>{const t=e.target.closest('[data-pass]');if(t){save.diff=+t.dataset.pass;startLevel(4,'pass');return}});
-$('trials').addEventListener('click',e=>{if(e.target.closest('[data-ult]'))startLevel(D().n+2,'ult')});
+$('trials').addEventListener('click',e=>{if(e.target.closest('[data-ult]'))startLevel(D().n,'ult')});
 $('diffs').addEventListener('click',e=>{const b=e.target.closest('.df');if(!b||b.disabled||b.classList.contains('locked'))return;save.diff=+b.dataset.d;persist();selLevel=Math.min(prog().unlocked,D().n);renderMenu()});
 $('go').onclick=()=>startLevel(selLevel);
 
@@ -225,16 +225,16 @@ function startLevel(level,mode){
  clearTimeout(autoT);
  $('menu').hidden=true;$('game').hidden=false;$('end').hidden=true;
  W=cv.clientWidth<620?700:1000;resize();
- const hard=mode==='pass'?1.25:mode==='ult'?1.4:1;
- const em=Math.round((120+level*50)*D().hp*hard);
- G={level,t:0,units:[],foes:[],shots:[],parts:[],texts:[],castle:{p:{hp:100,max:100,sh:0},e:{hp:em,max:em,sh:0}},spawn:5,streak:0,errors:0,good:0,missed:[],paused:false,over:false,cards:[],sel:null,recent:[],lock:false,mode,hard};
+ const hard=mode==='pass'?1.15:mode==='ult'?1.08:1;
+ const em=Math.round((100+level*25)*D().hp*hard);
+ G={level,t:0,units:[],foes:[],shots:[],parts:[],texts:[],castle:{p:{hp:150,max:150,sh:0},e:{hp:em,max:em,sh:0}},spawn:5,streak:0,errors:0,good:0,missed:[],paused:false,over:false,cards:[],sel:null,recent:[],lock:false,mode,hard};
  $('hLevel').textContent=(mode==='pass'?'Épreuve de passage':mode==='ult'?'Épreuve ultime':'Bataille '+level)+' · '+D().name;
  spawn('p','f');
  deal();hud();
 }
 function spawn(team,type){
  const d=(team==='p'?UNITS:FOES)[type];
- const pw=team==='e'?(1+.05*(G.level-1))*(1+Math.min(1.5,G.t/40*.25)):1,hp=Math.round(d.hp*pw);
+ const pw=team==='e'?(1+.03*(G.level-1))*(1+Math.min(.6,G.t/60*.15)):1+.2*save.diff,hp=Math.round(d.hp*pw);
  const e={team,type,pw,x:team==='p'?90:W-90,hp,max:hp,cd:.3,phase:Math.random()*6,lane:Math.random()*26,hit:0,atk:0,moving:true};
  (team==='p'?G.units:G.foes).push(e);
  return e;
@@ -380,7 +380,7 @@ function puff(x,y,col){for(let i=0;i<14;i++)G.parts.push({x,y,vx:(Math.random()-
 function update(dt){
  G.t+=dt;G.spawn-=dt;
  if(G.qt>0&&G.sel!==null&&!G.lock){G.qt-=dt;$('tfill').style.width=Math.max(0,G.qt/D().timer*100)+'%';if(G.qt<=0)answer(null)}
- if(G.spawn<=0){spawnFoe(false);G.spawn=Math.max(3.2,9.5-G.level*.55)*D().spawn/G.hard/(1+Math.min(.6,G.t/150))*(.8+Math.random()*.4)}
+ if(G.spawn<=0){spawnFoe(false);G.spawn=Math.max(3.2,9.5-G.level*.55)*D().spawn/G.hard/(1+Math.min(.35,G.t/240))*(.8+Math.random()*.4)}
  for(const e of G.units)step(e,dt);
  for(const e of G.foes)step(e,dt);
  for(const s of G.shots){
@@ -416,10 +416,10 @@ function finishTrial(win){
  }else[392,330,262].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.06),i*180));
  const nd=d+1,name=G.mode==='pass'?'Épreuve de passage':'Épreuve ultime';
  $('endBox').innerHTML=`<h2>${perfect?name+' réussie !':win?'Presque !':'Épreuve ratée…'}</h2>
- ${perfect?`<div class="stars">★★★</div><p><b>${G.mode==='pass'?`Le niveau ${D().name} est débloqué !`:`Toutes les batailles du niveau ${D().name} sont validées, et le niveau ${DIFF[nd].name} est débloqué !`}</b></p>`:`<p>${win?'Tu as gagné, mais':'Les ennemis ont gagné, et'} il faut réussir l'épreuve <b>sans aucune erreur</b>.</p>`}
+ ${perfect?`<div class="stars">★★★</div><p><b>${G.mode==='pass'?`Le niveau ${D().name} est débloqué !`:`Toutes les batailles du niveau ${D().name} sont validées${nd<DIFF.length?`, et le niveau ${DIFF[nd].name} est débloqué`:''} !`}</b></p>`:`<p>${win?'Tu as gagné, mais':'Les ennemis ont gagné, et'} il faut réussir l'épreuve <b>sans aucune erreur</b>.</p>`}
  <p><b>${G.good}</b> bonne${G.good>1?'s':''} réponse${G.good>1?'s':''} · <b>${G.errors}</b> erreur${G.errors>1?'s':''}</p>
  ${miss.length?`<p>À revoir : ${miss.map(k=>{const[a,b]=k.split('x').map(Number);return `<b>${a} × ${b} = ${a*b}</b>`}).join(', ')}</p>`:''}
- <div class="btns">${perfect?(G.mode==='pass'?`<button class="main" data-a="play">Jouer en ${D().name}</button>`:`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`):'<button class="main" data-a="retry">Retenter l\'épreuve</button>'}<button data-a="menu">Menu</button></div>`;
+ <div class="btns">${perfect?(G.mode==='pass'?`<button class="main" data-a="play">Jouer en ${D().name}</button>`:nd<DIFF.length?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''):'<button class="main" data-a="retry">Retenter l\'épreuve</button>'}<button data-a="menu">Menu</button></div>`;
  $('end').hidden=false;$('pick').hidden=true;$('ask').hidden=true;
  autoNext();
 }
