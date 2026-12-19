@@ -145,9 +145,6 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 .pyth td.m{background-image:linear-gradient(135deg,transparent 70%,#2f9e44 70%)}
 
 header.top{position:relative}
-.profbtn{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;background:#3d2a1c;border:2px solid #c9a46a;border-radius:999px;padding:3px 12px 3px 3px;color:#ffd35a;font-weight:900;font-size:17px;min-height:48px}
-.profbtn svg{width:40px;height:40px}.profbtn::after{content:"";width:16px;height:16px;border-radius:50%;background:#f5b700;border:2px solid #9a6a00;order:-1;display:none}
-@media(max-width:560px){header.top{padding-top:56px}.profbtn{top:0;transform:none}}
 .coin{width:1em;height:1em;vertical-align:-.15em}
 .gain{font-family:"Luckiest Guy",sans-serif;font-size:32px;color:#b07800;line-height:1.1;margin:4px 0}.gain small{display:block;font-family:Nunito,sans-serif;font-size:13px;color:#7a6a50;font-weight:800}.gain.none{color:#9a8a70}
 .pname{display:block;text-align:center;font-weight:800;margin-bottom:10px}.pname input{display:block;margin:6px auto 0;font:inherit;font-size:20px;padding:8px 12px;border:2px solid #8a5a2b;border-radius:10px;background:#fffaf0;width:min(320px,100%);text-align:center}
@@ -157,7 +154,12 @@ header.top{position:relative}
 .pstats div{background:#fbf1d6cc;border:2px solid #8a5a2b;border-radius:10px;padding:8px;text-align:center}.pstats b{display:block;font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:28px;color:#6b1f0e}.pstats span{font-size:13px;font-weight:800}
 .prates{border-collapse:collapse;margin:0 auto;font-weight:800}.prates th,.prates td{border:1px solid #8a5a2b66;padding:6px 10px;text-align:center}.prates th{background:#6b4423;color:#ffe9b0;font-size:13px}.prates td:first-child{text-align:left}
 
-.pav{display:block;width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid #c9a46a}.pav svg,.pav-big svg,.sitem svg{display:block;width:100%;height:100%}
+.profbtn{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.pav{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden;border:4px solid #ffd35a;box-shadow:0 4px 0 #5a3a1a,0 0 16px #ffb84a77;transition:transform .15s;background:#f5e2b0}
+.profbtn:hover .pav{transform:scale(1.06)}
+#profCoins{position:relative;margin-top:-14px;background:#3d2a1c;border:2px solid #c9a46a;border-radius:999px;padding:1px 10px;color:#ffd35a;font-weight:900;font-size:16px;display:flex;align-items:center;gap:4px}
+header.top{min-height:116px}
+@media(max-width:600px){header.top{justify-content:flex-end;padding-left:88px;min-height:100px;text-align:right}.pav{width:76px;height:76px}header.top h1{font-size:28px}}.pav svg,.pav-big svg,.sitem svg{display:block;width:100%;height:100%}
 .pav-big{width:150px;height:150px;margin:6px auto 8px;border-radius:50%;border:5px solid #8a5a2b;box-shadow:0 4px 0 #5a3a1a,0 0 0 4px #ffd35a;overflow:hidden}
 .stabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}
 .stab{background:#e9d3a4;color:#3a2410;font-weight:900;padding:0 16px;border:2px solid #8a5a2b}.stab[aria-pressed=true]{background:#6b1f0e;color:#ffe9b0}
@@ -376,7 +378,7 @@ function payout(win,perfect){
  else html=`<div class="gain none">0 ${COIN}<small>gagne la bataille pour remporter des pièces</small></div>`;
  persist();$('endBox').querySelector('h2').insertAdjacentHTML('afterend',html);coinsHud();
 }
-function coinsHud(){$('profCoins').textContent=save.coins||0;$('profBtnAv').innerHTML=avatarSVG(eq())}
+function coinsHud(){$('profCoins').innerHTML=COIN+(save.coins||0);$('profBtnAv').innerHTML=avatarSVG(eq())}
 function renderProfile(){
  const stars=Object.values(save.prog||{}).reduce((t,p)=>t+Object.values(p.best||{}).reduce((a,b)=>a+b,0),0);
  const mast=Object.values(save.run||{}).filter(v=>v>=3).length;
