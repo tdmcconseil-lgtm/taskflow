@@ -6,7 +6,7 @@
 <title>Soldats multiplicateurs</title>
 <meta name="claude:search" content="Jeu vidéo pour apprendre les tables de multiplication. Les tables augmentent avec le niveau (de 2 à 5 en Facile jusqu'à 2 à 15 en Légende). Le joueur choisit une mission (une multiplication), trouve la bonne réponse parmi quatre propositions et envoie des fantassins, archers ou chevaliers attaquer le château ennemi gardé par des gobelins, orcs et trolls. Champ de bataille dessiné en 2D, cinq niveaux de difficulté (dont un avec chrono), de plus en plus de batailles par niveau à réussir sans faute pour avancer, étoiles et liste des tables à revoir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=MedievalSharp&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=MedievalSharp&family=Cinzel:wght@700&family=Pirata+One&family=Orbitron:wght@700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--wood:#2b1d14;--wood2:#3d2a1c;--parch:#f7e9c6;--ink:#2a1b10;--gold:#ffc83a;--blue:#2e7cf6;--red:#d8433b;--good:#2f9e44}
 *{box-sizing:border-box;min-width:0}
@@ -112,6 +112,24 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 .big2{display:block;width:100%;text-align:left;padding:12px 16px;margin:-6px 0 18px;background:linear-gradient(#7a2412,#4f150a);border-radius:12px}
 .big2 b{display:block;font-family:"MedievalSharp",Georgia,serif;font-weight:400;font-size:22px;color:#ffd35a}
 .big2 small{display:block;color:#f6dfae;font-size:14px;font-weight:700}
+
+#menu .df{position:relative;overflow:hidden;padding:0 0 10px;gap:2px}
+#menu .df>*:not(.th){padding-inline:8px}
+.th{display:block;position:relative;margin-bottom:4px}.thumb{display:block;width:100%;height:auto;aspect-ratio:5/2;border-bottom:2px solid #0003}
+.th .lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:44px;margin:0;filter:drop-shadow(0 2px 3px #0008)}
+#menu .df.locked .thumb{filter:grayscale(.85) brightness(.8)}
+#menu .df.e0{background:linear-gradient(#f8d3a0,#e9a865);border-color:#7a3d0a;color:#4a2208}
+#menu .df.e0 b{font-family:"Luckiest Guy",sans-serif;color:#6b2e06}#menu .df.e0 em{color:#8a3a0a}
+#menu .df.e1{background:linear-gradient(#ffffff,#e3eefb);border-color:#3a6fb0;color:#1d3557}
+#menu .df.e1 b{font-family:"Cinzel",Georgia,serif;font-weight:700;color:#1d3f7a}#menu .df.e1 em{color:#b8860b}
+#menu .df.e2{background:linear-gradient(#e4e7eb,#b9c0c9);border-color:#5b6470;color:#2a2f36}
+#menu .df.e2 b{font-family:"MedievalSharp",Georgia,serif;color:#3a2a6e}#menu .df.e2 em{color:#7a1f12}
+#menu .df.e3{background:linear-gradient(#dff2ff,#f3dca8);border-color:#1d5f8a;color:#1d2a3a}
+#menu .df.e3 b{font-family:"Pirata One",Georgia,serif;font-weight:400;font-size:26px;color:#0f3d5e}#menu .df.e3 em{color:#a0281a}
+#menu .df.e4{background:linear-gradient(#1d1450,#3d2a85);border-color:#3ff0ff;color:#e8e4ff;box-shadow:0 0 12px #3ff0ff55}
+#menu .df.e4 b{font-family:"Orbitron",sans-serif;font-weight:700;font-size:19px;color:#3ff0ff}#menu .df.e4 em{color:#ff9a5a}#menu .df.e4 small{color:#cfc8ff}
+#menu .df.locked{opacity:.92}
+#menu .df[aria-pressed=true]{outline:4px solid #ffc83a;outline-offset:2px;transform:translateY(-2px)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card,.big{transition:none}}
 </style>
@@ -199,8 +217,16 @@ const sBad=()=>snd(160,.3,'sawtooth',.06);
 const sHit=()=>snd(120+Math.random()*60,.06,'triangle',.04);
 
 /* ---------- menu ---------- */
+function thumb(k,i){
+ const c=k.getContext('2d'),sd=save.diff,sW=W;save.diff=i;W=1000;
+ try{c.setTransform(.32,0,0,.32,0,0);bg(c,i*7);const f={hp:1,max:1,sh:0};castle(c,5,'p',f);castle(c,W-95,'e',f);
+  c.save();c.translate(390,GY+10);c.scale(2.5,2.5);sprite(c,'p','c',0,0);c.restore();
+  c.save();c.translate(640,GY+10);c.scale(-2.6,2.6);sprite(c,'e','o',0,0);c.restore();}
+ finally{save.diff=sd;W=sW}
+}
 function renderMenu(){
- $('diffs').innerHTML=DIFF.map((d,i)=>diffOpen(i)?`<button class="df d${i}" data-d="${i}" aria-pressed="${i===save.diff}"><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${d.n} batailles</small></button>`:`<div class="df d${i} locked">${LOCK}<b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small>${diffOpen(i-1)?`<button class="trial" data-pass="${i}">Épreuve de passage</button>`:''}</div>`).join('');
+ $('diffs').innerHTML=DIFF.map((d,i)=>diffOpen(i)?`<button class="df d${i} e${i}" data-d="${i}" aria-pressed="${i===save.diff}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas></span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${d.n} batailles</small></button>`:`<div class="df d${i} e${i} locked"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas>${LOCK}</span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small>${diffOpen(i-1)?`<button class="trial" data-pass="${i}">Épreuve de passage</button>`:''}</div>`).join('');
+ $('diffs').querySelectorAll('.thumb').forEach(k=>thumb(k,+k.dataset.e));
  const P=prog();selLevel=Math.min(selLevel,P.unlocked,D().n);
  $('levels').innerHTML=Array.from({length:D().n},(_,i)=>i+1).map(n=>{const b=P.best[n]||0;return `<button class="lv" data-l="${n}" aria-pressed="${n===selLevel}" ${n>P.unlocked?'disabled':''}>Bataille ${n}${n>P.unlocked?LOCK:`<span>${'★'.repeat(b)}${'☆'.repeat(3-b)}</span>`}</button>`}).join('');
  const left=D().n-wins(save.diff);
