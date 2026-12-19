@@ -256,8 +256,8 @@ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}
 const DIFF=[
  {name:'Facile',lo:2,b0:2,b1:10,t:5,n:3,info:'Ennemis lents, 3 réponses proposées',spd:.7,spawn:1.35,hp:.8,opts:3,timer:0,trap:0,maxB:10},
  {name:'Moyen',lo:3,b0:2,b1:10,t:7,n:4,info:'Ennemis normaux, 4 réponses proposées',spd:1,spawn:1,hp:1,opts:4,timer:0,trap:1,maxB:10},
- {name:'Difficile',lo:4,b0:3,b1:10,t:10,n:5,info:'Ennemis rapides, réponses piégeuses',spd:1.3,spawn:.75,hp:1.2,opts:4,timer:0,trap:2,maxB:10},
- {name:'Expert',lo:6,b0:4,b1:12,t:12,n:6,info:'Chrono de 10 s par réponse, ennemis nombreux',spd:1.45,spawn:.7,hp:1.35,opts:4,timer:10,trap:2,maxB:10},
+ {name:'Difficile',lo:4,b0:3,b1:10,t:10,n:5,info:'Ennemis rapides, réponses piégeuses',spd:1.4,spawn:.68,hp:1.3,opts:4,timer:0,trap:2,maxB:10},
+ {name:'Expert',lo:6,b0:4,b1:12,t:12,n:6,info:'Chrono de 10 s par réponse, ennemis nombreux',spd:1.55,spawn:.64,hp:1.45,opts:4,timer:10,trap:2,maxB:10},
  {name:'Légende',lo:7,b0:5,b1:15,t:15,n:7,info:'Chrono de 6 s, ennemis très rapides',spd:1.8,spawn:.52,hp:1.5,opts:4,timer:6,trap:2,maxB:12}];
 const UNLOCK=[0,3,6];
 const D=()=>DIFF[save.diff]||DIFF[1];
