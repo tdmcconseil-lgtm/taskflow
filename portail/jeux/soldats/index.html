@@ -496,7 +496,7 @@ function choose(i){
  const ans=c.a*c.b,set=new Set([ans]);
  const nb=[c.a*(c.b+1),c.a*(c.b-1),(c.a+1)*c.b,(c.a-1)*c.b].filter(v=>v>0&&v!==ans);
  const same=shuffle([-30,-20,-10,10,20,30].map(d=>ans+d).filter(v=>v>Math.max(3,ans*.4)));
- const sw=+String(ans).split('').reverse().join('');
+ const sw0=+String(ans).split('').reverse().join(''),sw=sw0>=ans*.4&&String(ans).slice(-1)!=='0'?sw0:ans;
  const no=D().opts,tr=D().trap;
  let cand;
  if(tr===0)cand=shuffle([...nb,ans+1,ans-1,c.a+c.b,ans+10,ans-10,ans+2].filter(v=>v>0));
@@ -586,6 +586,9 @@ function puff(x,y,col){for(let i=0;i<14;i++)G.parts.push({x,y,vx:(Math.random()-
 function update(dt){
  G.t+=dt;G.spawn-=dt;
  if(G.qt>0&&G.sel!==null&&!G.lock){G.qt-=dt;$('tfill').style.width=Math.max(0,G.qt/D().timer*100)+'%';if(G.qt<=0)answer(null)}
+ // filet de sécurité : si aucune question n'est affichée depuis trop longtemps, on en redonne une
+ G.wd=(G.lock||G.sel===null||$('ask').hidden)?(G.wd||0)+dt:0;
+ if(G.wd>2.5&&!G.over){G.wd=0;deal()}
  if(G.spawn<=0){spawnFoe(false);G.spawn=Math.max(3.2,9.5-G.level*.55)*D().spawn/G.hard/(1+Math.min(.35,G.t/240))*(.8+Math.random()*.4)}
  for(const e of G.units)step(e,dt);
  for(const e of G.foes)step(e,dt);
