@@ -107,6 +107,7 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 #menu .big{margin-bottom:8px;font-family:"MedievalSharp",Georgia,serif;background:radial-gradient(circle at 30% 25%,#e3574d,#9c1f1a 75%);border:2px solid #5e120e;box-shadow:0 5px 0 #5e120e,inset 0 0 12px #00000055;border-radius:14px;font-size:30px}
 .trial{background:#6b1f0e;color:#ffe9b0;font-weight:800;padding:4px 12px;margin-top:6px;border-radius:8px;min-height:40px;border:2px solid #3f1006}
 .mast{margin:0 0 6px}.mbar{height:12px;border-radius:999px;background:#d9c08f;overflow:hidden;margin-bottom:12px;border:1px solid #8a5a2b}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#2f9e44,#7bd36b)}
+.end .btns .nextlock{display:inline-flex;align-items:center;gap:6px;background:#e6d2a3;color:#7a6a50;cursor:default}.nextlock .lock{width:18px;height:20px;margin:0}
 .trial:hover{background:#86290f}
 .big2{display:block;width:100%;text-align:left;padding:12px 16px;margin:-6px 0 18px;background:linear-gradient(#7a2412,#4f150a);border-radius:12px}
 .big2 b{display:block;font-family:"MedievalSharp",Georgia,serif;font-weight:400;font-size:22px;color:#ffd35a}
@@ -169,11 +170,11 @@ const save={stats:{},sound:true,diff:1,prog:{}};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const DIFF=[
- {name:'Facile',t:5,n:3,info:'Ennemis lents, 3 réponses proposées',spd:.7,spawn:1.35,hp:.8,opts:3,timer:0,trap:0,maxB:10},
- {name:'Moyen',t:7,n:4,info:'Ennemis normaux, 4 réponses proposées',spd:1,spawn:1,hp:1,opts:4,timer:0,trap:0,maxB:10},
- {name:'Difficile',t:10,n:5,info:'Ennemis rapides, réponses piégeuses',spd:1.3,spawn:.75,hp:1.2,opts:4,timer:0,trap:1,maxB:10},
- {name:'Expert',t:12,n:6,info:'Chrono de 10 s par réponse, ennemis nombreux',spd:1.55,spawn:.62,hp:1.35,opts:4,timer:10,trap:1,maxB:10},
- {name:'Légende',t:15,n:7,info:'Chrono de 6 s, ennemis très rapides',spd:1.8,spawn:.52,hp:1.5,opts:4,timer:6,trap:1,maxB:12}];
+ {name:'Facile',lo:2,b0:2,b1:10,t:5,n:3,info:'Ennemis lents, 3 réponses proposées',spd:.7,spawn:1.35,hp:.8,opts:3,timer:0,trap:0,maxB:10},
+ {name:'Moyen',lo:3,b0:2,b1:10,t:7,n:4,info:'Ennemis normaux, 4 réponses proposées',spd:1,spawn:1,hp:1,opts:4,timer:0,trap:1,maxB:10},
+ {name:'Difficile',lo:4,b0:3,b1:10,t:10,n:5,info:'Ennemis rapides, réponses piégeuses',spd:1.3,spawn:.75,hp:1.2,opts:4,timer:0,trap:2,maxB:10},
+ {name:'Expert',lo:6,b0:4,b1:12,t:12,n:6,info:'Chrono de 10 s par réponse, ennemis nombreux',spd:1.55,spawn:.62,hp:1.35,opts:4,timer:10,trap:2,maxB:10},
+ {name:'Légende',lo:7,b0:5,b1:15,t:15,n:7,info:'Chrono de 6 s, ennemis très rapides',spd:1.8,spawn:.52,hp:1.5,opts:4,timer:6,trap:2,maxB:12}];
 const UNLOCK=[0,3,6];
 const D=()=>DIFF[save.diff]||DIFF[1];
 const wins=i=>Object.keys(save.prog[i]?.best||{}).filter(k=>+k<=DIFF[i].n).length;
@@ -199,13 +200,13 @@ const sHit=()=>snd(120+Math.random()*60,.06,'triangle',.04);
 
 /* ---------- menu ---------- */
 function renderMenu(){
- $('diffs').innerHTML=DIFF.map((d,i)=>diffOpen(i)?`<button class="df d${i}" data-d="${i}" aria-pressed="${i===save.diff}"><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables 2 à ${d.t} · ${d.n} batailles</small></button>`:`<div class="df d${i} locked">${LOCK}<b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables 2 à ${d.t} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small>${diffOpen(i-1)?`<button class="trial" data-pass="${i}">Épreuve de passage</button>`:''}</div>`).join('');
+ $('diffs').innerHTML=DIFF.map((d,i)=>diffOpen(i)?`<button class="df d${i}" data-d="${i}" aria-pressed="${i===save.diff}"><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${d.n} batailles</small></button>`:`<div class="df d${i} locked">${LOCK}<b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small>${diffOpen(i-1)?`<button class="trial" data-pass="${i}">Épreuve de passage</button>`:''}</div>`).join('');
  const P=prog();selLevel=Math.min(selLevel,P.unlocked,D().n);
  $('levels').innerHTML=Array.from({length:D().n},(_,i)=>i+1).map(n=>{const b=P.best[n]||0;return `<button class="lv" data-l="${n}" aria-pressed="${n===selLevel}" ${n>P.unlocked?'disabled':''}>Bataille ${n}${n>P.unlocked?LOCK:`<span>${'★'.repeat(b)}${'☆'.repeat(3-b)}</span>`}</button>`}).join('');
  const left=D().n-wins(save.diff);
  $('trials').innerHTML=left>0&&save.diff<DIFF.length-1?`<button class="trial big2" data-ult="1"><b>Épreuve ultime</b><small>Valide tout le niveau en une bataille sans erreur</small></button>`:'';
  const weak=Object.entries(save.stats).filter(([k])=>k.split('x').every(n=>+n>=2)).filter(([k,s])=>s.ko>0&&s.ko>=s.ok/2).sort((a,b)=>(b[1].ko-b[1].ok/2)-(a[1].ko-a[1].ok/2)).slice(0,10);
- const all=new Set();for(let a=2;a<=D().t;a++)for(let b=2;b<=10;b++)all.add(Math.min(a,b)+'x'+Math.max(a,b));
+ const all=new Set();for(let a=D().lo;a<=D().t;a++)for(let b=D().b0;b<=D().b1;b++)all.add(Math.min(a,b)+'x'+Math.max(a,b));
  const mast=[...all].filter(k=>(save.run?.[k]||0)>=3).length;
  $('review').innerHTML=`<p class="mast"><b>Maîtrisées :</b> ${mast}/${all.size}</p><div class="mbar"><i style="width:${Math.round(mast/all.size*100)}%"></i></div>`+(weak.length?'<b>À revoir :</b> '+weak.map(([k])=>{const[a,b]=k.split('x').map(Number);return `<span>${a} × ${b} = ${a*b}</span>`}).join(''):'');
 }
@@ -233,7 +234,8 @@ function startLevel(level,mode){
 }
 function spawn(team,type){
  const d=(team==='p'?UNITS:FOES)[type];
- const e={team,type,x:team==='p'?90:W-90,hp:d.hp,max:d.hp,cd:.3,phase:Math.random()*6,lane:Math.random()*26,hit:0,atk:0,moving:true};
+ const pw=team==='e'?(1+.05*(G.level-1))*(1+Math.min(1.5,G.t/40*.25)):1,hp=Math.round(d.hp*pw);
+ const e={team,type,pw,x:team==='p'?90:W-90,hp,max:hp,cd:.3,phase:Math.random()*6,lane:Math.random()*26,hit:0,atk:0,moving:true};
  (team==='p'?G.units:G.foes).push(e);
  return e;
 }
@@ -249,7 +251,7 @@ function hud(){$('hStreak').textContent='Série '+G.streak;$('pause').textConten
 /* ---------- questions ---------- */
 const key=(a,b)=>a+'x'+b;
 function deal(){
- let p=[];for(let a=2;a<=D().t;a++)for(let b=2;b<=10;b++)p.push({a,b,s:wt(a)+wt(b)});
+ let p=[];for(let a=D().lo;a<=D().t;a++)for(let b=D().b0;b<=D().b1;b++)p.push({a,b,s:wt(a)+wt(b)});
  const NK=f=>Math.min(f.a,f.b)+'x'+Math.max(f.a,f.b);save.run=save.run||{};
  const live=p.filter(f=>(save.run[NK(f)]||0)<3);
  if(!live.length&&!G.allDone){G.allDone=1;setTimeout(()=>toast('Tu maîtrises toutes les tables de ce niveau !','ok'),900)}
@@ -287,9 +289,14 @@ function choose(i){
  if(c.tier>tierOpen()){toast(`Mission bloquée : encore ${UNLOCK[c.tier]-G.good} bonne(s) réponse(s)`);return}
  G.sel=i;G.qt=D().timer;$('tbar').hidden=!G.qt;$('back').hidden=true;$('tfill').style.width='100%';
  const ans=c.a*c.b,set=new Set([ans]);
- const cand=[c.a*(c.b+1),c.a*(c.b-1),(c.a+1)*c.b,(c.a-1)*c.b,ans+1,ans-1,c.a+c.b,ans+10,ans-10,ans+2].filter(v=>v>0);
- const no=D().opts;
- if(D().trap)cand.sort((x,y)=>Math.abs(x-ans)-Math.abs(y-ans)+(Math.random()-.5)*4);else shuffle(cand);
+ const nb=[c.a*(c.b+1),c.a*(c.b-1),(c.a+1)*c.b,(c.a-1)*c.b].filter(v=>v>0&&v!==ans);
+ const same=shuffle([-30,-20,-10,10,20,30].map(d=>ans+d).filter(v=>v>Math.max(3,ans*.4)));
+ const sw=+String(ans).split('').reverse().join('');
+ const no=D().opts,tr=D().trap;
+ let cand;
+ if(tr===0)cand=shuffle([...nb,ans+1,ans-1,c.a+c.b,ans+10,ans-10,ans+2].filter(v=>v>0));
+ else if(tr===1)cand=[...shuffle(nb).slice(0,2),...same,...(sw!==ans&&sw>9?[sw]:[])];
+ else cand=[...same.slice(0,2),...shuffle([...same.slice(2),...nb.filter(v=>v%10===ans%10),...(sw!==ans&&sw>9?[sw]:[])])];
  for(const v of cand){if(set.size>=no)break;set.add(v)}
  let x=ans+3;while(set.size<no)set.add(x++);
  const opts=shuffle([...set]);
@@ -356,12 +363,12 @@ function step(e,dt){
  const toCastle=e.team==='p'?(W-95)-e.x:e.x-95;
  if(tgt&&best<=d.range){e.moving=false;if(e.cd<=0){e.cd=d.rate;attack(e,tgt,d)}}
  else if(toCastle<=d.range){e.moving=false;if(e.cd<=0){e.cd=d.rate;attack(e,null,d)}}
- else{const v=d.spd*(e.team==='e'?D().spd:1);e.moving=true;e.x+=dir*v*dt;e.phase+=dt*v*.22}
+ else{const v=d.spd*(e.team==='e'?D().spd*Math.min(1.4,1+(e.pw-1)*.4):1);e.moving=true;e.x+=dir*v*dt;e.phase+=dt*v*.22}
 }
 function attack(e,tgt,d){
  e.atk=.25;
- if(e.type==='a')G.shots.push({x:e.x+12,y:GY-40+e.lane,tgt,castle:!tgt,dmg:d.dmg,team:e.team,tx:tgt?tgt.x:W-60});
- else hit(tgt,d.dmg,e.team);
+ if(e.type==='a')G.shots.push({x:e.x+12,y:GY-40+e.lane,tgt,castle:!tgt,dmg:Math.round(d.dmg*e.pw),team:e.team,tx:tgt?tgt.x:W-60});
+ else hit(tgt,Math.round(d.dmg*e.pw),e.team);
 }
 function hit(tgt,dmg,team){
  sHit();
@@ -373,7 +380,7 @@ function puff(x,y,col){for(let i=0;i<14;i++)G.parts.push({x,y,vx:(Math.random()-
 function update(dt){
  G.t+=dt;G.spawn-=dt;
  if(G.qt>0&&G.sel!==null&&!G.lock){G.qt-=dt;$('tfill').style.width=Math.max(0,G.qt/D().timer*100)+'%';if(G.qt<=0)answer(null)}
- if(G.spawn<=0){spawnFoe(false);G.spawn=Math.max(3.2,9.5-G.level*.55)*D().spawn/G.hard*(.8+Math.random()*.4)}
+ if(G.spawn<=0){spawnFoe(false);G.spawn=Math.max(3.2,9.5-G.level*.55)*D().spawn/G.hard/(1+Math.min(.6,G.t/150))*(.8+Math.random()*.4)}
  for(const e of G.units)step(e,dt);
  for(const e of G.foes)step(e,dt);
  for(const s of G.shots){
@@ -433,7 +440,7 @@ function finish(win){
  ${win&&!perfect?'<p><b>Presque !</b> Rejoue sans aucune erreur pour débloquer la bataille suivante.</p>':''}
  ${win&&nd<DIFF.length&&!wasOpen&&diffOpen(nd)?`<p><b>Nouveau niveau débloqué : ${DIFF[nd].name} !</b></p>`:''}
  ${perfect&&G.level===D().n?`<p>Tu as fini toutes les batailles en ${D().name} !</p>`:''}
- <div class="btns">${perfect&&G.level===D().n&&nd<DIFF.length&&diffOpen(nd)?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''}${perfect&&G.level<D().n?'<button class="main" data-a="next">Bataille suivante</button>':''}<button ${perfect&&G.level<D().n?'':'class="main"'} data-a="again">Rejouer</button><button data-a="menu">Menu</button></div>`;
+ <div class="btns">${perfect&&G.level===D().n&&nd<DIFF.length&&diffOpen(nd)?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''}${perfect&&G.level<D().n?'<button class="main" data-a="next">Bataille suivante</button>':''}${win&&!perfect&&G.level<D().n?`<button class="nextlock" disabled>${LOCK}Bataille suivante</button>`:''}<button ${perfect&&G.level<D().n?'':'class="main"'} data-a="again">Rejouer</button><button data-a="menu">Menu</button></div>`;
  $('end').hidden=false;$('pick').hidden=true;$('ask').hidden=true;
  selLevel=perfect?Math.min(D().n,G.level+1):G.level;
  autoNext();
