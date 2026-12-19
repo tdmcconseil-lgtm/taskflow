@@ -532,11 +532,12 @@ function answer(v){
   st.ko++;G.errors++;G.streak=0;sBad();
   save.run=save.run||{};save.run[Math.min(c.a,c.b)+'x'+Math.max(c.a,c.b)]=0;
   G.missed.push(k);
-  spawnFoe(true);text(W-90,GY-100,'Ennemi en plus !','#ff8a80');
   toast(`${v===null?'Temps écoulé':'Oups'} ! ${c.a} × ${c.b} = ${ans}`,'bad');
+  G.lock=true;G.failMsg=`${v===null?'Temps écoulé…':'Mauvaise réponse…'} ${c.a} × ${c.b} = ${ans}`;
+  const g=G;setTimeout(()=>{if(G===g&&!G.over)finish(false)},1300);
  }
  persist();hud();
- setTimeout(()=>{if(G&&!G.over)deal()},v===ans?550:1500);
+ {const g=G;setTimeout(()=>{if(G===g&&!G.over)deal()},v===ans?550:1500)}
 }
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)choose(+b.dataset.i)});
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.v)});
@@ -621,7 +622,7 @@ function finishTrial(win){
  }else[392,330,262].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.06),i*180));
  const nd=d+1,name=G.mode==='pass'?'Épreuve de passage':'Épreuve ultime';
  $('endBox').innerHTML=`<h2>${perfect?name+' réussie !':win?'Presque !':'Épreuve ratée…'}</h2>
- ${perfect?`<div class="stars">★★★</div><p><b>${G.mode==='pass'?`Le niveau ${D().name} est débloqué !`:`Toutes les batailles du niveau ${D().name} sont validées${nd<DIFF.length?`, et le niveau ${DIFF[nd].name} est débloqué`:''} !`}</b></p>`:`<p>${win?'Tu as gagné, mais':'Les ennemis ont gagné, et'} il faut réussir l'épreuve <b>sans aucune erreur</b>.</p>`}
+ ${perfect?`<div class="stars">★★★</div><p><b>${G.mode==='pass'?`Le niveau ${D().name} est débloqué !`:`Toutes les batailles du niveau ${D().name} sont validées${nd<DIFF.length?`, et le niveau ${DIFF[nd].name} est débloqué`:''} !`}</b></p>`:G.failMsg?`<p><b>${G.failMsg}</b></p><p>Il faut`:`<p>${win?'Tu as gagné, mais':'Les ennemis ont gagné, et'} il faut réussir l'épreuve <b>sans aucune erreur</b>.</p>`}
  <p><b>${G.good}</b> bonne${G.good>1?'s':''} réponse${G.good>1?'s':''} · <b>${G.errors}</b> erreur${G.errors>1?'s':''}</p>
  ${miss.length?`<p>À revoir : ${miss.map(k=>{const[a,b]=k.split('x').map(Number);return `<b>${a} × ${b} = ${a*b}</b>`}).join(', ')}</p>`:''}
  <div class="btns">${perfect?(G.mode==='pass'?`<button class="main" data-a="play">Jouer en ${D().name}</button>`:nd<DIFF.length?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''):'<button class="main" data-a="retry">Retenter l\'épreuve</button>'}<button data-a="menu">Menu</button></div>`;
@@ -639,10 +640,10 @@ function finish(win){
   [523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,'square',.05),i*130))}
  else[392,330,262].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.06),i*180));
  const box=$('endBox');
- box.innerHTML=`<h2>${perfect?'Victoire parfaite !':win?'Victoire !':'Ton château est tombé…'}</h2>
+ box.innerHTML=`<h2>${perfect?'Victoire parfaite !':win?'Victoire !':G.failMsg?'Bataille perdue !':'Ton château est tombé…'}</h2>
  ${win?`<div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div>`:''}
  <p><b>${G.good}</b> bonne${G.good>1?'s':''} réponse${G.good>1?'s':''} · <b>${G.errors}</b> erreur${G.errors>1?'s':''}</p>
- ${miss.length?`<p>À revoir : ${miss.map(k=>{const[a,b]=k.split('x').map(Number);return `<b>${a} × ${b} = ${a*b}</b>`}).join(', ')}</p>`:(win?'<p>Aucune erreur, champion !</p>':'')}
+ ${G.failMsg?`<p><b>${G.failMsg}</b></p>`:''}${miss.length&&!G.failMsg?`<p>À revoir : ${miss.map(k=>{const[a,b]=k.split('x').map(Number);return `<b>${a} × ${b} = ${a*b}</b>`}).join(', ')}</p>`:(win?'<p>Aucune erreur, champion !</p>':'')}
  ${win&&!perfect?'<p><b>Presque !</b> Rejoue sans aucune erreur pour débloquer la bataille suivante.</p>':''}
  ${win&&nd<DIFF.length&&!wasOpen&&diffOpen(nd)?`<p><b>Nouveau niveau débloqué : ${DIFF[nd].name} !</b></p>`:''}
  ${perfect&&G.level===D().n?`<p>Tu as fini toutes les batailles en ${D().name} !</p>`:''}
