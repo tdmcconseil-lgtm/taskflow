@@ -231,7 +231,8 @@ function renderMenu(){
  $('levels').innerHTML=Array.from({length:D().n},(_,i)=>i+1).map(n=>{const b=P.best[n]||0;return `<button class="lv" data-l="${n}" aria-pressed="${n===selLevel}" ${n>P.unlocked?'disabled':''}>Bataille ${n}${n>P.unlocked?LOCK:`<span>${'★'.repeat(b)}${'☆'.repeat(3-b)}</span>`}</button>`}).join('');
  const left=D().n-wins(save.diff);
  $('trials').innerHTML=left>0&&save.diff<DIFF.length-1?`<button class="trial big2" data-ult="1"><b>Épreuve ultime</b><small>Valide tout le niveau en une bataille sans erreur</small></button>`:'';
- const weak=Object.entries(save.stats).filter(([k])=>k.split('x').every(n=>+n>=2)).filter(([k,s])=>s.ko>0&&s.ko>=s.ok/2).sort((a,b)=>(b[1].ko-b[1].ok/2)-(a[1].ko-a[1].ok/2)).slice(0,10);
+ const agg={};for(const[k,v]of Object.entries(save.stats)){const[a,b]=k.split('x').map(Number);if(a<2||b<2)continue;const n=Math.min(a,b)+'x'+Math.max(a,b);agg[n]=agg[n]||{ok:0,ko:0};agg[n].ok+=v.ok;agg[n].ko+=v.ko}
+ const weak=Object.entries(agg).filter(([k,s])=>s.ko>0&&(save.run?.[k]||0)<3).sort((a,b)=>b[1].ko-a[1].ko||a[1].ok-b[1].ok).slice(0,3);
  const all=new Set();for(let a=D().lo;a<=D().t;a++)for(let b=D().b0;b<=D().b1;b++)all.add(Math.min(a,b)+'x'+Math.max(a,b));
  const mast=[...all].filter(k=>(save.run?.[k]||0)>=3).length;
  $('review').innerHTML=`<p class="mast"><b>Maîtrisées :</b> ${mast}/${all.size}</p><div class="mbar"><i style="width:${Math.round(mast/all.size*100)}%"></i></div>`+(weak.length?'<b>À revoir :</b> '+weak.map(([k])=>{const[a,b]=k.split('x').map(Number);return `<span>${a} × ${b} = ${a*b}</span>`}).join(''):'');
