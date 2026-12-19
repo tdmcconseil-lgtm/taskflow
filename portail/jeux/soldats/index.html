@@ -147,19 +147,21 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 header.top{position:relative}
 .coin{width:1em;height:1em;vertical-align:-.15em}
 .gain{font-family:"Luckiest Guy",sans-serif;font-size:32px;color:#b07800;line-height:1.1;margin:4px 0}.gain small{display:block;font-family:Nunito,sans-serif;font-size:13px;color:#7a6a50;font-weight:800}.gain.none{color:#9a8a70}
-.pname{display:block;text-align:center;font-weight:800;margin-bottom:10px}.pname input{display:block;margin:6px auto 0;font:inherit;font-size:20px;padding:8px 12px;border:2px solid #8a5a2b;border-radius:10px;background:#fffaf0;width:min(320px,100%);text-align:center;color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--ink);color-scheme:light;font-weight:900;opacity:1}.pname input::placeholder{color:#9a7b55;-webkit-text-fill-color:#9a7b55;opacity:1}
+.pname{display:block;text-align:center;font-weight:800;margin-bottom:10px}.pnrow{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}.pnrow[hidden]{display:none}#pNameTxt{font-size:24px;font-family:'Luckiest Guy',sans-serif;color:var(--ink);letter-spacing:.5px}.pname input{display:block;margin:0;flex:1 1 160px;max-width:260px;font:inherit;font-size:20px;padding:8px 12px;border:2px solid #8a5a2b;border-radius:10px;background:#fffaf0;width:min(320px,100%);text-align:center;color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--ink);color-scheme:light;font-weight:900;opacity:1}.pname input::placeholder{color:#9a7b55;-webkit-text-fill-color:#9a7b55;opacity:1}
 .pcoins{text-align:center;font-family:"Luckiest Guy",sans-serif;font-size:56px;color:#b07800;line-height:1}
 .pnote{text-align:center;font-size:14px;margin:6px auto 14px;max-width:52ch}
 .pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
 .pstats div{background:#fbf1d6cc;border:2px solid #8a5a2b;border-radius:10px;padding:8px;text-align:center}.pstats b{display:block;font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:28px;color:#6b1f0e}.pstats span{font-size:13px;font-weight:800}
 .prates{border-collapse:collapse;margin:0 auto;font-weight:800}.prates th,.prates td{border:1px solid #8a5a2b66;padding:6px 10px;text-align:center}.prates th{background:#6b4423;color:#ffe9b0;font-size:13px}.prates td:first-child{text-align:left}
 
-.profbtn{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.profbox{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px}.profbox[hidden]{display:none}
+.pnamebtn{background:#3d2a1c;border:2px solid #c9a46a;border-radius:12px;padding:6px 12px;min-height:0;color:#ffe9b0;font:900 18px Nunito,sans-serif;display:flex;align-items:center;gap:6px;max-width:180px;cursor:pointer;box-shadow:0 3px 0 #1a110b}.pnamebtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pnamebtn i{font-style:normal;font-size:14px}.pnamebtn.empty span{color:#c9a46a;font-style:italic}
+.profbtn{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;min-height:0;cursor:pointer}
 .pav{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden;border:4px solid #ffd35a;box-shadow:0 4px 0 #5a3a1a,0 0 16px #ffb84a77;transition:transform .15s;background:#f5e2b0}
 .profbtn:hover .pav{transform:scale(1.06)}
 #profCoins{position:relative;margin-top:-14px;background:#3d2a1c;border:2px solid #c9a46a;border-radius:999px;padding:1px 10px;color:#ffd35a;font-weight:900;font-size:16px;display:flex;align-items:center;gap:4px}
 header.top{min-height:116px}
-@media(max-width:600px){header.top{justify-content:flex-end;padding-left:88px;min-height:100px;text-align:right}.pav{width:76px;height:76px}header.top h1{font-size:28px}}.pav svg,.pav-big svg,.sitem svg{display:block;width:100%;height:100%}
+@media(max-width:600px){header.top{justify-content:flex-end;padding-left:88px;min-height:100px;text-align:right}.pav{width:76px;height:76px}header.top h1{font-size:28px}.profbox{gap:6px}.pnamebtn{font-size:15px;padding:5px 8px;max-width:120px}}header.top.named{padding-left:300px}@media(max-width:600px){header.top.named{padding-left:210px}header.top.named h1{font-size:20px}}.pav svg,.pav-big svg,.sitem svg{display:block;width:100%;height:100%}
 .pav-big{width:150px;height:150px;margin:6px auto 8px;border-radius:50%;border:5px solid #8a5a2b;box-shadow:0 4px 0 #5a3a1a,0 0 0 4px #ffd35a;overflow:hidden}
 .stabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}
 .stab{background:#e9d3a4;color:#3a2410;font-weight:900;padding:0 16px;border:2px solid #8a5a2b}.stab[aria-pressed=true]{background:#6b1f0e;color:#ffe9b0}
@@ -179,7 +181,7 @@ header.top{min-height:116px}
 <body>
 <div class="wrap">
 <header class="top">
- <button id="profBtn" class="profbtn" aria-label="Profil"><span id="profBtnAv" class="pav"></span><span id="profCoins">0</span></button>
+ <div id="profBox" class="profbox"><button id="profBtn" class="profbtn" aria-label="Profil"><span id="profBtnAv" class="pav"></span><span id="profCoins">0</span></button><button id="profNameBtn" class="pnamebtn" aria-label="Modifier le pseudo"><span id="profName"></span><i>✏️</i></button></div>
  <div>
   <h1>Soldats multiplicateurs</h1>
  </div>
@@ -199,7 +201,10 @@ header.top{min-height:116px}
  <div id="profView" hidden>
   <button class="small back" id="profBack">Retour</button>
   <h2>Profil</h2>
-  <label class="pname">Ton nom de chef d'armée <input id="pName" maxlength="20" autocomplete="off" placeholder="Écris ton nom"></label>
+  <div class="pname">Ton pseudo de chef d'armée
+   <div id="pNameShow" class="pnrow"><b id="pNameTxt"></b><button id="pNameEdit" class="small">✏️ Modifier</button></div>
+   <form id="pNameForm" class="pnrow" hidden><input id="pName" maxlength="20" autocomplete="off" placeholder="Écris ton pseudo"><button class="small main" id="pNameOk">Valider</button></form>
+  </div>
   <div class="pav-big" id="pAvatar"></div>
   <div class="pcoins" id="pCoins"></div>
   <h2>Boutique</h2>
@@ -396,7 +401,7 @@ function renderProfile(){
  const stars=Object.values(save.prog||{}).reduce((t,p)=>t+Object.values(p.best||{}).reduce((a,b)=>a+b,0),0);
  const mast=Object.values(save.run||{}).filter(v=>v>=3).length;
  const open=DIFF.filter((d,i)=>diffOpen(i)).length;
- $('pName').value=save.name||'';
+ nameEdit(!save.name);
  $('pCoins').innerHTML=`${save.coins||0} ${COIN}`;
  $('pStats').innerHTML=[['Batailles gagnées',save.won||0],['Batailles perdues',save.lost||0],['Bonnes réponses',save.answers||0],['Étoiles',stars],['Multiplications maîtrisées',mast],['Niveaux débloqués',open+' / '+DIFF.length]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
  renderShop();$('shopMsg').textContent='';
@@ -428,7 +433,7 @@ let G=null;
 
 function startLevel(level,mode){
  clearTimeout(autoT);
- $('menu').hidden=true;$('game').hidden=false;$('end').hidden=true;$('profBtn').hidden=true;
+ $('menu').hidden=true;$('game').hidden=false;$('end').hidden=true;$('profBox').hidden=true;
  W=cv.clientWidth<620?700:1000;resize();
  const hard=mode==='pass'?1.15:mode==='ult'?1.08:1;
  const em=Math.round((100+level*25)*D().hp*hard);
@@ -544,7 +549,7 @@ $('back').onclick=()=>{if(G&&!G.lock){$('ask').hidden=true;$('pick').hidden=fals
 $('pause').onclick=()=>{if(G&&!G.over){G.paused=!G.paused;hud();toast(G.paused?'Pause':'C\'est reparti !')}};
 $('sound').onclick=()=>{save.sound=!save.sound;persist();if(G)hud()};
 $('quit').onclick=toMenu;
-function toMenu(){clearTimeout(autoT);G=null;while(save.diff>0&&!diffOpen(save.diff))save.diff--;$('game').hidden=true;$('menu').hidden=false;$('profBtn').hidden=false;view('home');renderMenu()}
+function toMenu(){clearTimeout(autoT);G=null;while(save.diff>0&&!diffOpen(save.diff))save.diff--;$('game').hidden=true;$('menu').hidden=false;$('profBox').hidden=false;view('home');renderMenu()}
 addEventListener('keydown',e=>{
  if(!G||G.over)return;
  const n=+e.key;
@@ -978,7 +983,12 @@ $('profBtn').onclick=()=>{if(G)return;renderProfile();view('profView')};
 $('profBack').onclick=()=>view('home');
 $('shopTabs').addEventListener('click',e=>{const b=e.target.closest('.stab');if(b){shopSlot=b.dataset.s;$('shopMsg').textContent='';renderShop()}});
 $('shopItems').addEventListener('click',e=>{const b=e.target.closest('.sitem');if(b)shopClick(b.dataset.i)});
-$('pName').addEventListener('input',e=>{save.name=e.target.value.slice(0,20);persist()});
+function nameHud(){const n=(save.name||'').trim();$('profName').textContent=n||'Ton pseudo';$('profNameBtn').classList.toggle('empty',!n);document.querySelector('header.top').classList.add('named')}
+function nameEdit(on){$('pNameTxt').textContent=save.name||'';$('pNameShow').hidden=on;$('pNameForm').hidden=!on;if(on){$('pName').value=save.name||'';setTimeout(()=>$('pName').focus(),50)}}
+$('pNameEdit').onclick=()=>nameEdit(true);
+$('pNameForm').addEventListener('submit',e=>{e.preventDefault();const n=$('pName').value.trim().slice(0,20);if(!n){$('pName').focus();return}save.name=n;persist();nameHud();nameEdit(false)});
+$('profNameBtn').onclick=()=>{if(G)return;renderProfile();view('profView');nameEdit(true)};
+nameHud();
 coinsHud();
 $('pyth').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;const a=+td.dataset.a,b=+td.dataset.b,l=factLevel(a,b);
  $('pyth').querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
