@@ -143,6 +143,19 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 .pyth td.hl{filter:brightness(1.12);box-shadow:inset 0 0 0 2px #fff8}
 .pyth td.sel{outline:3px solid #6b1f0e;outline-offset:-3px;font-size:16px}
 .pyth td.m{background-image:linear-gradient(135deg,transparent 70%,#2f9e44 70%)}
+
+header.top{position:relative}
+.profbtn{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;background:#3d2a1c;border:2px solid #c9a46a;border-radius:999px;padding:3px 12px 3px 3px;color:#ffd35a;font-weight:900;font-size:17px;min-height:48px}
+.profbtn svg{width:40px;height:40px}.profbtn::after{content:"";width:16px;height:16px;border-radius:50%;background:#f5b700;border:2px solid #9a6a00;order:-1;display:none}
+@media(max-width:560px){header.top{padding-top:56px}.profbtn{top:0;transform:none}}
+.coin{width:1em;height:1em;vertical-align:-.15em}
+.gain{font-family:"Luckiest Guy",sans-serif;font-size:32px;color:#b07800;line-height:1.1;margin:4px 0}.gain small{display:block;font-family:Nunito,sans-serif;font-size:13px;color:#7a6a50;font-weight:800}.gain.none{color:#9a8a70}
+.pname{display:block;text-align:center;font-weight:800;margin-bottom:10px}.pname input{display:block;margin:6px auto 0;font:inherit;font-size:20px;padding:8px 12px;border:2px solid #8a5a2b;border-radius:10px;background:#fffaf0;width:min(320px,100%);text-align:center}
+.pcoins{text-align:center;font-family:"Luckiest Guy",sans-serif;font-size:56px;color:#b07800;line-height:1}
+.pnote{text-align:center;font-size:14px;margin:6px auto 14px;max-width:52ch}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
+.pstats div{background:#fbf1d6cc;border:2px solid #8a5a2b;border-radius:10px;padding:8px;text-align:center}.pstats b{display:block;font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:28px;color:#6b1f0e}.pstats span{font-size:13px;font-weight:800}
+.prates{border-collapse:collapse;margin:0 auto;font-weight:800}.prates th,.prates td{border:1px solid #8a5a2b66;padding:6px 10px;text-align:center}.prates th{background:#6b4423;color:#ffe9b0;font-size:13px}.prates td:first-child{text-align:left}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card,.big{transition:none}}
 </style>
@@ -150,6 +163,7 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 <body>
 <div class="wrap">
 <header class="top">
+ <button id="profBtn" class="profbtn" aria-label="Profil"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f7e9c6" stroke="#c9a46a" stroke-width="2"/><circle cx="16" cy="13" r="5.5" fill="#6b4423"/><path d="M6.5 26c1.8-5 5.4-7.5 9.5-7.5s7.7 2.5 9.5 7.5" fill="#6b4423"/></svg><span id="profCoins">0</span></button>
  <div>
   <h1>Soldats multiplicateurs</h1>
  </div>
@@ -165,6 +179,16 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
  <div id="trials"></div>
  <div id="review" class="review"></div>
  <button class="trainbtn" id="trainBtn">Entraînement</button>
+ </div>
+ <div id="profView" hidden>
+  <button class="small back" id="profBack">Retour</button>
+  <h2>Profil</h2>
+  <label class="pname">Ton nom de chef d'armée <input id="pName" maxlength="20" autocomplete="off" placeholder="Écris ton nom"></label>
+  <div class="pcoins" id="pCoins"></div>
+  <p class="pnote">Les pièces se gagnent en remportant des batailles. Plus la bataille est dure, plus elle rapporte, et on peut rejouer une bataille pour en regagner.</p>
+  <div class="pstats" id="pStats"></div>
+  <h2>Pièces par victoire sans faute</h2>
+  <div class="scroll"><table class="prates" id="pRates"></table></div>
  </div>
  <div id="trainView" hidden>
   <button class="small back" id="trainBack">Retour</button>
@@ -247,6 +271,26 @@ function thumb(k,i){
   c.save();c.translate(640,GY+10);c.scale(-2.6,2.6);sprite(c,'e','o',0,0);c.restore();}
  finally{save.diff=sd;W=sW}
 }
+const COIN='<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f5b700" stroke="#9a6a00" stroke-width="2"/><circle cx="12" cy="12" r="7" fill="none" stroke="#ffe27a" stroke-width="2"/><path d="M12 7v10" stroke="#9a6a00" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function coinsFor(d,level,mode,perfect){return Math.round(((d+1)*10+level*3)*(mode==='pass'?2:mode==='ult'?3:1)*(perfect?1.5:1))}
+function payout(win,perfect){
+ save.won=(save.won||0)+(win?1:0);save.lost=(save.lost||0)+(win?0:1);save.answers=(save.answers||0)+G.good;
+ let html;
+ if(win){const n=coinsFor(save.diff,G.level,G.mode,perfect);save.coins=(save.coins||0)+n;html=`<div class="gain">+${n} ${COIN}<small>${perfect?'bonus sans faute compris':'sans faute = 50 % de pièces en plus'}</small></div>`}
+ else html=`<div class="gain none">0 ${COIN}<small>gagne la bataille pour remporter des pièces</small></div>`;
+ persist();$('endBox').querySelector('h2').insertAdjacentHTML('afterend',html);coinsHud();
+}
+function coinsHud(){$('profCoins').textContent=save.coins||0}
+function renderProfile(){
+ const stars=Object.values(save.prog||{}).reduce((t,p)=>t+Object.values(p.best||{}).reduce((a,b)=>a+b,0),0);
+ const mast=Object.values(save.run||{}).filter(v=>v>=3).length;
+ const open=DIFF.filter((d,i)=>diffOpen(i)).length;
+ $('pName').value=save.name||'';
+ $('pCoins').innerHTML=`${save.coins||0} ${COIN}`;
+ $('pStats').innerHTML=[['Batailles gagnées',save.won||0],['Batailles perdues',save.lost||0],['Bonnes réponses',save.answers||0],['Étoiles',stars],['Multiplications maîtrisées',mast],['Niveaux débloqués',open+' / '+DIFF.length]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+ $('pRates').innerHTML='<tr><th>Niveau</th><th>Bataille 1</th><th>Dernière bataille</th><th>Épreuve de passage</th><th>Épreuve ultime</th></tr>'+DIFF.map((d,i)=>`<tr><td>${d.name}</td><td>${coinsFor(i,1,null,true)}</td><td>${coinsFor(i,d.n,null,true)}</td><td>${coinsFor(i,4,'pass',true)}</td><td>${i<DIFF.length-1?coinsFor(i,d.n,'ult',true):'–'}</td></tr>`).join('');
+}
+function view(v){for(const x of['home','trainView','profView'])$(x).hidden=x!==v;scrollTo(0,0)}
 function renderMenu(){
  $('diffs').innerHTML=DIFF.map((d,i)=>diffOpen(i)?`<button class="df d${i} e${i}" data-d="${i}" aria-pressed="${i===save.diff}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas></span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${d.n} batailles</small></button>`:`<div class="df d${i} e${i} locked"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas>${LOCK}</span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small>${diffOpen(i-1)?`<button class="trial" data-pass="${i}">Épreuve de passage</button>`:''}</div>`).join('');
  $('diffs').querySelectorAll('.thumb').forEach(k=>thumb(k,+k.dataset.e));
@@ -273,7 +317,7 @@ let G=null;
 
 function startLevel(level,mode){
  clearTimeout(autoT);
- $('menu').hidden=true;$('game').hidden=false;$('end').hidden=true;
+ $('menu').hidden=true;$('game').hidden=false;$('end').hidden=true;$('profBtn').hidden=true;
  W=cv.clientWidth<620?700:1000;resize();
  const hard=mode==='pass'?1.15:mode==='ult'?1.08:1;
  const em=Math.round((100+level*25)*D().hp*hard);
@@ -389,7 +433,7 @@ $('back').onclick=()=>{if(G&&!G.lock){$('ask').hidden=true;$('pick').hidden=fals
 $('pause').onclick=()=>{if(G&&!G.over){G.paused=!G.paused;hud();toast(G.paused?'Pause':'C\'est reparti !')}};
 $('sound').onclick=()=>{save.sound=!save.sound;persist();if(G)hud()};
 $('quit').onclick=toMenu;
-function toMenu(){clearTimeout(autoT);G=null;while(save.diff>0&&!diffOpen(save.diff))save.diff--;$('game').hidden=true;$('menu').hidden=false;renderMenu()}
+function toMenu(){clearTimeout(autoT);G=null;while(save.diff>0&&!diffOpen(save.diff))save.diff--;$('game').hidden=true;$('menu').hidden=false;$('profBtn').hidden=false;view('home');renderMenu()}
 addEventListener('keydown',e=>{
  if(!G||G.over)return;
  const n=+e.key;
@@ -471,6 +515,7 @@ function finishTrial(win){
  ${miss.length?`<p>À revoir : ${miss.map(k=>{const[a,b]=k.split('x').map(Number);return `<b>${a} × ${b} = ${a*b}</b>`}).join(', ')}</p>`:''}
  <div class="btns">${perfect?(G.mode==='pass'?`<button class="main" data-a="play">Jouer en ${D().name}</button>`:nd<DIFF.length?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''):'<button class="main" data-a="retry">Retenter l\'épreuve</button>'}<button data-a="menu">Menu</button></div>`;
  $('end').hidden=false;$('pick').hidden=true;$('ask').hidden=true;
+ payout(win,perfect);
  autoNext();
 }
 function finish(win){
@@ -493,6 +538,7 @@ function finish(win){
  <div class="btns">${perfect&&G.level===D().n&&nd<DIFF.length&&diffOpen(nd)?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''}${perfect&&G.level<D().n?'<button class="main" data-a="next">Bataille suivante</button>':''}${win&&!perfect&&G.level<D().n?`<button class="nextlock" disabled>${LOCK}Bataille suivante</button>`:''}<button ${perfect&&G.level<D().n?'':'class="main"'} data-a="again">Rejouer</button><button data-a="menu">Menu</button></div>`;
  $('end').hidden=false;$('pick').hidden=true;$('ask').hidden=true;
  selLevel=perfect?Math.min(D().n,G.level+1):G.level;
+ payout(win,perfect);
  autoNext();
 }
 $('endBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,L=G.level;
@@ -799,8 +845,12 @@ function renderTrain(){
  const R=Array.from({length:16},(_,i)=>i);
  $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th>${a}</th>`+R.map(b=>{const l=factLevel(a,b),m=(save.run?.[Math.min(a,b)+'x'+Math.max(a,b)]||0)>=3;return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#e9dcc0':TCOL[l]}"${m?' class="m"':''}>${a*b}</td>`}).join('')+'</tr>').join('');
 }
-$('trainBtn').onclick=()=>{renderTrain();$('home').hidden=true;$('trainView').hidden=false;scrollTo(0,0)};
-$('trainBack').onclick=()=>{$('trainView').hidden=true;$('home').hidden=false};
+$('trainBtn').onclick=()=>{renderTrain();view('trainView')};
+$('trainBack').onclick=()=>view('home');
+$('profBtn').onclick=()=>{if(G)return;renderProfile();view('profView')};
+$('profBack').onclick=()=>view('home');
+$('pName').addEventListener('input',e=>{save.name=e.target.value.slice(0,20);persist()});
+coinsHud();
 $('pyth').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;const a=+td.dataset.a,b=+td.dataset.b,l=factLevel(a,b);
  $('pyth').querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
  $('pyth').querySelectorAll(`td[data-a="${a}"],td[data-b="${b}"]`).forEach(x=>x.classList.add('hl'));td.classList.add('sel');
