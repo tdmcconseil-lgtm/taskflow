@@ -156,7 +156,7 @@ header.top{position:relative}
 .prates{border-collapse:collapse;margin:0 auto;font-weight:800}.prates th,.prates td{border:1px solid #8a5a2b66;padding:6px 10px;text-align:center}.prates th{background:#6b4423;color:#ffe9b0;font-size:13px}.prates td:first-child{text-align:left}
 
 .profbox{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px}.profbox[hidden]{display:none}
-.pnamebtn{background:#3d2a1c;border:2px solid #c9a46a;border-radius:12px;padding:6px 12px;min-height:0;color:#ffe9b0;font:900 18px Nunito,sans-serif;display:flex;align-items:center;gap:6px;max-width:180px;cursor:pointer;box-shadow:0 3px 0 #1a110b}.pnamebtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pnamebtn i{font-style:normal;font-size:14px}.pnamebtn.empty span{color:#c9a46a;font-style:italic}
+.pnamebtn{background:#3d2a1c;border:2px solid #c9a46a;border-radius:12px;padding:6px 12px;min-height:0;color:#ffe9b0;font:900 18px Nunito,sans-serif;display:flex;align-items:center;gap:6px;max-width:180px;cursor:default;user-select:none;box-shadow:0 3px 0 #1a110b}.pnamebtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pnamebtn i{font-style:normal;font-size:14px}.pnamebtn.empty span{color:#c9a46a;font-style:italic}
 .profbtn{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;min-height:0;cursor:pointer}
 .pav{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden;border:4px solid #ffd35a;box-shadow:0 4px 0 #5a3a1a,0 0 16px #ffb84a77;transition:transform .15s;background:#f5e2b0}
 .profbtn:hover .pav{transform:scale(1.06)}
@@ -182,7 +182,7 @@ header.top{min-height:116px}
 <body>
 <div class="wrap">
 <header class="top">
- <div id="profBox" class="profbox"><button id="profBtn" class="profbtn" aria-label="Profil"><span id="profBtnAv" class="pav"></span><span id="profCoins">0</span></button><button id="profNameBtn" class="pnamebtn" aria-label="Modifier le pseudo"><span id="profName"></span></button></div>
+ <div id="profBox" class="profbox"><button id="profBtn" class="profbtn" aria-label="Profil"><span id="profBtnAv" class="pav"></span><span id="profCoins">0</span></button><div id="profNameBtn" class="pnamebtn"><span id="profName"></span></div></div>
  <div>
   <h1>Soldats multiplicateurs</h1>
  </div>
@@ -988,7 +988,6 @@ function nameHud(){const n=(save.name||'').trim();$('profName').textContent=n||'
 function nameEdit(on){$('pNameTxt').textContent=save.name||'';$('pNameShow').hidden=on;$('pNameForm').hidden=!on;if(on){$('pName').value=save.name||'';setTimeout(()=>$('pName').focus(),50)}}
 $('pNameEdit').onclick=()=>nameEdit(true);
 $('pNameForm').addEventListener('submit',e=>{e.preventDefault();const n=$('pName').value.trim().slice(0,20);if(!n){$('pName').focus();return}save.name=n;persist();nameHud();nameEdit(false)});
-$('profNameBtn').onclick=()=>{if(G)return;renderProfile();view('profView');nameEdit(true)};
 nameHud();
 coinsHud();
 $('pyth').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;const a=+td.dataset.a,b=+td.dataset.b,l=factLevel(a,b);
