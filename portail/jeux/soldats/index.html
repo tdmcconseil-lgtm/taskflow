@@ -279,7 +279,6 @@ header.top{min-height:116px}
   <span class="pill" id="hLevel">Bataille 1</span>
   <span class="pill" id="hStreak">Série 0</span>
   <span class="sp"></span>
-  <button id="pause">Pause</button>
   <button id="sound">Son : oui</button>
   <button id="quit">Menu</button>
  </div>
@@ -517,7 +516,7 @@ function spawnFoe(extra){
  if(extra)t=L>=3&&Math.random()<.4?'o':'g';
  spawn('e',t);
 }
-function hud(){$('hStreak').textContent='Série '+G.streak;$('pause').textContent=G.paused?'Reprendre':'Pause';$('sound').textContent='Son : '+(save.sound?'oui':'non')}
+function hud(){$('hStreak').textContent='Série '+G.streak;$('sound').textContent='Son : '+(save.sound?'oui':'non')}
 
 /* ---------- questions ---------- */
 const key=(a,b)=>a+'x'+b;
@@ -607,7 +606,7 @@ function answer(v){
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)choose(+b.dataset.i)});
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.v)});
 $('back').onclick=()=>{if(G&&!G.lock){$('ask').hidden=true;$('pick').hidden=false;G.sel=null}};
-$('pause').onclick=()=>{if(G&&!G.over){G.paused=!G.paused;hud();toast(G.paused?'Pause':'C\'est reparti !')}};
+
 $('sound').onclick=()=>{save.sound=!save.sound;persist();if(G)hud()};
 $('quit').onclick=toMenu;
 function toMenu(){clearTimeout(autoT);G=null;while(save.diff>0&&!diffOpen(save.diff))save.diff--;$('game').hidden=true;$('menu').hidden=false;$('profBox').hidden=false;view('home');renderMenu()}
@@ -618,7 +617,7 @@ addEventListener('keydown',e=>{
  else if(!$('pick').hidden&&n===1)choose(tierOpen());
  else if(e.key==='Escape')$('back').click();
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.over&&!G.paused){G.paused=true;hud()}});
+
 
 let tt=null;
 function toast(m,cls=''){const t=$('toast');t.textContent=m;t.className='on '+cls;clearTimeout(tt);tt=setTimeout(()=>t.className='',1600)}
