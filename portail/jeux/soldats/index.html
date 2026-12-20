@@ -494,7 +494,6 @@ function deal(){
  const NK=f=>Math.min(f.a,f.b)+'x'+Math.max(f.a,f.b);save.run=save.run||{};
  const live=p.filter(f=>!acq(NK(f)));
  if(!live.length&&!G.allDone){G.allDone=1;setTimeout(()=>toast('Tu maîtrises toutes les tables de ce niveau !','ok'),900)}
- p=live.length>=2?live:p;
  p.sort((x,y)=>x.s-y.s);
  const n=p.length,c1=Math.ceil(n/3),c2=Math.ceil(2*n/3);
  const tiers=[p.slice(0,c1),p.slice(c1,c2),p.slice(c2)];
@@ -504,7 +503,7 @@ function deal(){
   let src=(t.length?t:p).filter(f=>!used.has(key(f.a,f.b))&&!G.recent.includes(nk(f)));
   if(!src.length)src=(t.length?t:p).filter(f=>nk(f)!==last);
   if(!src.length)src=p.filter(f=>nk(f)!==last);
-  const w=src.map(f=>{const s=save.stats[key(f.a,f.b)];return (s?Math.max(.6,1+2*s.ko-.3*s.ok):1.2)});
+  const w=src.map(f=>{const s=save.stats[key(f.a,f.b)];return (s?Math.max(.6,1+2*s.ko-.3*s.ok):1.2)*(acq(nk(f))?.3:1)});
   let r=Math.random()*w.reduce((x,y)=>x+y,0),k=0;while(r>w[k]&&k<src.length-1){r-=w[k];k++}
   const f=src[k];used.add(key(f.a,f.b));
   const sw=Math.random()<.5;
@@ -560,7 +559,7 @@ function answer(v){
   const type=REWARD[c.tier];const u=spawn('p',type);
   text(u.x,GY-90,'+1 '+uname(type),'#ffe066');
   if(G.streak%5===0){setTimeout(()=>{if(G&&!G.over){spawn('p','f');text(90,GY-120,'Renfort !','#ffe066')}},400);toast('Série de '+G.streak+' ! Renfort gratuit','ok')}
-  else if(mastered)toast(`${c.a} × ${c.b} acquise ! Elle ne reviendra plus`,'ok');
+  else if(mastered)toast(`${c.a} × ${c.b} acquise ! Elle reviendra moins souvent`,'ok');
   else toast(['Bravo !','Super !','Exact !','Bien joué !'][Math.random()*4|0],'ok');
  }else{
   st.ko++;G.errors++;G.streak=0;sBad();
@@ -1016,7 +1015,7 @@ function loop(now){
 const TCOL=['#c8edbf','#fff1ae','#ffd9b3','#f8c2c3','#dccbf6'];
 function factLevel(a,b){for(let i=0;i<DIFF.length;i++){const d=DIFF[i];if((a>=d.lo&&a<=d.t&&b>=d.b0&&b<=d.b1)||(b>=d.lo&&b<=d.t&&a>=d.b0&&a<=d.b1))return i}return -1}
 function renderTrain(){
- $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#f4ecdc"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><b style="color:#c98a00">★</b> Acquise : ne revient plus</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
+ $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#f4ecdc"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><b style="color:#c98a00">★</b> Acquise : revient moins souvent</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
  const R=Array.from({length:16},(_,i)=>i);
  $('tDetail').hidden=true;
  $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th data-row="${a}">${a}</th>`+R.map(b=>{const l=factLevel(a,b),K=Math.min(a,b)+'x'+Math.max(a,b),n=Math.min(need(K),save.run?.[K]||0),cl=(a===b?'dg':'')+(n>=need(K)?' ok':'');return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#f4ecdc':TCOL[l]}"${cl.trim()?` class="${cl.trim()}"`:''}>${a*b}${n?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</td>`}).join('')+'</tr>').join('');
