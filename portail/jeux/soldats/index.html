@@ -314,13 +314,13 @@ const DIFF=[
  {name:'Difficile',lo:4,b0:3,b1:10,t:10,n:5,info:'Ennemis rapides, réponses piégeuses',spd:1.4,spawn:.68,hp:1.3,opts:4,timer:0,trap:2,maxB:10},
  {name:'Expert',lo:6,b0:4,b1:12,t:12,n:6,info:'Chrono de 10 s par réponse, ennemis nombreux',spd:1.55,spawn:.64,hp:1.45,opts:4,timer:10,trap:2,maxB:10},
  {name:'Légende',lo:7,b0:5,b1:15,t:15,n:7,info:'Chrono de 6 s, ennemis très rapides',spd:1.8,spawn:.52,hp:1.5,opts:4,timer:6,trap:2,maxB:12},
- {name:'Secret',lo:3,b0:3,b1:17,t:17,n:1,info:'Le boss final',spd:1.8,spawn:.65,hp:24,opts:4,timer:7,trap:2,maxB:17}];
+ {name:'Secret',lo:3,b0:3,b1:17,t:17,n:1,info:'Le boss final',spd:1.8,spawn:.65,hp:24,opts:4,timer:5,trap:2,maxB:17}];
 const LAST=4,SECRET=5;
 const UNLOCK=[0,3,6];
 const D=()=>DIFF[save.diff]||DIFF[1];
 const wins=i=>Object.keys(save.prog[i]?.best||{}).filter(k=>+k<=DIFF[i].n).length;
 const LOCK='<svg class="lock" viewBox="0 0 30 34" aria-label="Bloqué"><path d="M8 15V10a7 7 0 0 1 14 0v5" fill="none" stroke="#6b5a45" stroke-width="4" stroke-linecap="round"/><rect x="2" y="14" width="26" height="19" rx="4" fill="#e0a100" stroke="#8a5a00" stroke-width="2"/><circle cx="15" cy="22" r="3" fill="#5a3a10"/><rect x="13.6" y="23" width="2.8" height="6" rx="1.2" fill="#5a3a10"/></svg>';
-const diffOpen=i=>i===SECRET?secretOpen():i===0||!!(save.pass&&save.pass[i])||wins(i-1)>=DIFF[i-1].n;
+const diffOpen=i=>{if(i===SECRET)return secretOpen();for(let j=0;j<i;j++)if(wins(j)<DIFF[j].n)return false;return true};
 while(save.diff>0&&!diffOpen(save.diff))save.diff--;
 const prog=()=>save.prog[save.diff]||(save.prog[save.diff]={unlocked:1,best:{}});
 let selLevel=Math.min(prog().unlocked,D().n);
@@ -468,7 +468,7 @@ function renderProfile(){
 }
 function view(v){for(const x of['home','trainView','profView'])$(x).hidden=x!==v;scrollTo(0,0)}
 function renderMenu(){
- $('diffs').innerHTML=DIFF.map((d,i)=>i===SECRET&&!secretOpen()?'':i===SECRET?`<button class="df d5 e5 secret" data-d="5" aria-pressed="${save.diff===5}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="5"></canvas></span><b>Secret</b><em>Le boss final</em><small>Tables 3 à 17 · 1 bataille</small></button>`:diffOpen(i)?`<button class="df d${i} e${i}" data-d="${i}" aria-pressed="${i===save.diff}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas></span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${d.n} batailles</small></button>`:`<div class="df d${i} e${i} locked"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas>${LOCK}</span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small>${diffOpen(i-1)?`<button class="trial" data-pass="${i}">Épreuve de passage</button>`:''}</div>`).join('');
+ $('diffs').innerHTML=DIFF.map((d,i)=>i===SECRET&&!secretOpen()?'':i===SECRET?`<button class="df d5 e5 secret" data-d="5" aria-pressed="${save.diff===5}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="5"></canvas></span><b>Secret</b><em>Le boss final</em><small>Tables 3 à 17 · 1 bataille</small></button>`:diffOpen(i)?`<button class="df d${i} e${i}" data-d="${i}" aria-pressed="${i===save.diff}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas></span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${d.n} batailles</small></button>`:`<div class="df d${i} e${i} locked"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas>${LOCK}</span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small></div>`).join('');
  $('diffs').querySelectorAll('.thumb').forEach(k=>thumb(k,+k.dataset.e));
  const P=prog();selLevel=Math.min(selLevel,P.unlocked,D().n);
  $('levels').innerHTML=Array.from({length:D().n},(_,i)=>i+1).map(n=>{const b=P.best[n]||0;return `<button class="lv" data-l="${n}" aria-pressed="${n===selLevel}" ${n>P.unlocked?'disabled':''}>Bataille ${n}${n>P.unlocked?LOCK:`<span>${'★'.repeat(b)}${'☆'.repeat(3-b)}</span>`}</button>`}).join('');
@@ -1187,6 +1187,7 @@ $('pyth').addEventListener('click',e=>{const th=e.target.closest('th[data-row]')
  $('pyth').querySelectorAll(`td[data-a="${a}"],td[data-b="${b}"]`).forEach(x=>x.classList.add('hl'));td.classList.add('sel');
  $('pyth').querySelectorAll('.sel').forEach(x=>{if(x!==td)x.classList.remove('sel')});
  $('tPick').innerHTML=`<b>${a} × ${b} = ${a*b}</b> <span>${l<0?'pas dans le jeu':'niveau '+DIFF[l].name}</span>`;tDetail(a,b)});
+while(save.diff>0&&!diffOpen(save.diff))save.diff--;
 renderMenu();
 requestAnimationFrame(loop);
 window.claude?.hot?.snapshot?.(()=>({level:selLevel}));
