@@ -420,7 +420,7 @@ function shopClick(id){
  }else $('shopMsg').textContent='';
  e[shopSlot]=id;persist();coinsHud();renderShop();$('pCoins').innerHTML=`${save.coins||0} ${COIN}`;
 }
-function coinsFor(d,level,mode,perfect){return Math.round(((d+1)*10+level*3)*(mode==='pass'?2:mode==='ult'?3:1)*(perfect?1.5:1))}
+function coinsFor(d,level,mode,perfect){return Math.round(((d+1)*5+level*1.5)*(mode==='pass'?2:mode==='ult'?3:1)*(perfect?1.5:1))}
 function payout(win,perfect){
  save.won=(save.won||0)+(win?1:0);save.lost=(save.lost||0)+(win?0:1);save.answers=(save.answers||0)+G.good;
  let html;
