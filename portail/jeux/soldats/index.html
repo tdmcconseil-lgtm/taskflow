@@ -1009,13 +1009,13 @@ function loop(now){
  requestAnimationFrame(loop);
 }
 
-const TCOL=['#7bd36b','#ffd84a','#ff9a3c','#e5484d','#9b5de5'];
+const TCOL=['#c8edbf','#fff1ae','#ffd9b3','#f8c2c3','#dccbf6'];
 function factLevel(a,b){for(let i=0;i<DIFF.length;i++){const d=DIFF[i];if((a>=d.lo&&a<=d.t&&b>=d.b0&&b<=d.b1)||(b>=d.lo&&b<=d.t&&a>=d.b0&&a<=d.b1))return i}return -1}
 function renderTrain(){
- $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#e9dcc0"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
+ $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#f4ecdc"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
  const R=Array.from({length:16},(_,i)=>i);
  $('tDetail').hidden=true;
- $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th data-row="${a}">${a}</th>`+R.map(b=>{const l=factLevel(a,b),n=Math.min(5,save.run?.[Math.min(a,b)+'x'+Math.max(a,b)]||0),cl=(a===b?'dg':'');return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#e9dcc0':TCOL[l]}"${cl?` class="${cl}"`:''}>${a*b}${n?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</td>`}).join('')+'</tr>').join('');
+ $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th data-row="${a}">${a}</th>`+R.map(b=>{const l=factLevel(a,b),n=Math.min(5,save.run?.[Math.min(a,b)+'x'+Math.max(a,b)]||0),cl=(a===b?'dg':'');return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#f4ecdc':TCOL[l]}"${cl?` class="${cl}"`:''}>${a*b}${n?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</td>`}).join('')+'</tr>').join('');
 }
 $('trainBtn').onclick=()=>{renderTrain();view('trainView')};
 $('trainBack').onclick=()=>view('home');
@@ -1034,7 +1034,7 @@ $('rstYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.rel
 coinsHud();
 function tDetail(a,b){
  const rows=Array.from({length:16},(_,k)=>{const l=factLevel(a,k),n=Math.min(5,save.run?.[Math.min(a,k)+'x'+Math.max(a,k)]||0);
-  return `<div class="trow${k===b?' on':''}${k===a?' dg':''}" style="background:${l<0?'#e9dcc0':TCOL[l]}"><span>${a} × ${k} = <b>${a*k}</b></span><em>${'<i></i>'.repeat(n)}</em></div>`}).join('');
+  return `<div class="trow${k===b?' on':''}${k===a?' dg':''}" style="background:${l<0?'#f4ecdc':TCOL[l]}"><span>${a} × ${k} = <b>${a*k}</b></span><em>${'<i></i>'.repeat(n)}</em></div>`}).join('');
  $('tDetail').innerHTML=`<h3>Table de ${a}</h3><div class="trows">${rows}</div>`;$('tDetail').hidden=false;
  if(innerWidth<=600)$('tDetail').scrollIntoView({behavior:'smooth',block:'start'});
 }
