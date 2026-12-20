@@ -190,6 +190,7 @@ header.top{min-height:116px}
 @media(prefers-reduced-motion:reduce){.card,.big{transition:none}}
 @media(max-width:600px){#trainView .scroll{overflow:visible}.pyth{width:100%;table-layout:fixed;font-size:9px;letter-spacing:-.3px}.pyth th,.pyth td{width:auto;min-width:0;height:22px}.pyth th{font-size:10px}.pyth td.sel{font-size:10px}.pyth .dots{bottom:0;gap:0}.pyth .dots i{width:3px;height:3px;box-shadow:none}.pyth td.dg{box-shadow:inset 0 0 0 2px #6b1f0e}.tlegend{font-size:12px;gap:4px 10px}.pick b{font-size:22px}.trows{grid-template-columns:1fr 1fr}.trow{font-size:15px;padding:5px 8px}.trow b{font-size:18px}}
 @media(max-width:420px){header.top.named h1{font-size:16px}}.trow span{white-space:nowrap}@media(max-width:600px){.trow em i{width:6px;height:6px}.trow{padding:5px 6px}}
+.pyth td.ok::after{content:'★';position:absolute;top:0;right:2px;font-size:10px;color:#c98a00;line-height:1}.trow em i.e{background:transparent;box-shadow:inset 0 0 0 1.5px #1f8a3388}.trow em .star{color:#c98a00;font-size:16px;margin-left:3px;line-height:8px}@media(max-width:600px){.pyth td.ok::after{font-size:7px;right:1px}}
 </style>
 </head>
 <body>
@@ -338,6 +339,8 @@ const SHOP={
 };
 const EQ0={bg:'parch',outfit:'bleu',hat:'none',item:'none'};
 function eq(){save.eq=Object.assign({},EQ0,save.eq||{});return save.eq}
+function need(k){const[a,b]=k.split('x').map(Number);return a>12&&b>12?5:[1,2,3,5,10].some(v=>v===a||v===b)?2:a>=7&&b>=7?4:3}
+function acq(k){return (save.run?.[k]||0)>=need(k)}
 function gameDone(){const L=DIFF.length-1,P=save.prog&&save.prog[L];return !!save.done||(!!P&&(P.best[DIFF[L].n]||0)>=3)}
 function owned(slot,id){const it=SHOP[slot].items.find(x=>x.id===id);return !!it&&(it.p===0||gameDone()||(it.p>0&&(save.owned||[]).includes(slot+':'+id)))}
 let avN=0;
@@ -425,7 +428,7 @@ function coinsHud(){$('profCoins').innerHTML=COIN+(save.coins||0);$('profBtnAv')
 function renderProfile(){
  $('rstAsk').hidden=true;$('rstBtn').hidden=false;
  const stars=Object.values(save.prog||{}).reduce((t,p)=>t+Object.values(p.best||{}).reduce((a,b)=>a+b,0),0);
- const mast=Object.values(save.run||{}).filter(v=>v>=3).length;
+ const mast=Object.keys(save.run||{}).filter(acq).length;
  const open=DIFF.filter((d,i)=>diffOpen(i)).length;
  nameEdit(!save.name);
  $('pCoins').innerHTML=`${save.coins||0} ${COIN}`;
@@ -441,9 +444,9 @@ function renderMenu(){
  const left=D().n-wins(save.diff);
  $('trials').innerHTML=left>0&&save.diff<DIFF.length-1?`<button class="trial big2" data-ult="1"><b>Épreuve ultime</b><small>Valide tout le niveau en une bataille sans erreur</small></button>`:'';
  const agg={};for(const[k,v]of Object.entries(save.stats)){const[a,b]=k.split('x').map(Number);if(a<2||b<2)continue;const n=Math.min(a,b)+'x'+Math.max(a,b);agg[n]=agg[n]||{ok:0,ko:0};agg[n].ok+=v.ok;agg[n].ko+=v.ko}
- const weak=Object.entries(agg).filter(([k,s])=>s.ko>0&&(save.run?.[k]||0)<3).sort((a,b)=>b[1].ko-a[1].ko||a[1].ok-b[1].ok).slice(0,3);
+ const weak=Object.entries(agg).filter(([k,s])=>s.ko>0&&!acq(k)).sort((a,b)=>b[1].ko-a[1].ko||a[1].ok-b[1].ok).slice(0,3);
  const all=new Set();for(let a=D().lo;a<=D().t;a++)for(let b=D().b0;b<=D().b1;b++)all.add(Math.min(a,b)+'x'+Math.max(a,b));
- const mast=[...all].filter(k=>(save.run?.[k]||0)>=3).length;
+ const mast=[...all].filter(acq).length;
  $('review').innerHTML=`<p class="mast"><b>Maîtrisées :</b> ${mast}/${all.size}</p><div class="mbar"><i style="width:${Math.round(mast/all.size*100)}%"></i></div>`+(weak.length?'<b>À revoir :</b> '+weak.map(([k])=>{const[a,b]=k.split('x').map(Number);return `<span>${a} × ${b} = ${a*b}</span>`}).join(''):'');
 }
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;selLevel=+b.dataset.l;renderMenu()});
@@ -489,8 +492,9 @@ const key=(a,b)=>a+'x'+b;
 function deal(){
  let p=[];for(let a=D().lo;a<=D().t;a++)for(let b=D().b0;b<=D().b1;b++)p.push({a,b,s:wt(a)+wt(b)});
  const NK=f=>Math.min(f.a,f.b)+'x'+Math.max(f.a,f.b);save.run=save.run||{};
- const live=p.filter(f=>(save.run[NK(f)]||0)<3);
+ const live=p.filter(f=>!acq(NK(f)));
  if(!live.length&&!G.allDone){G.allDone=1;setTimeout(()=>toast('Tu maîtrises toutes les tables de ce niveau !','ok'),900)}
+ p=live.length>=2?live:p;
  p.sort((x,y)=>x.s-y.s);
  const n=p.length,c1=Math.ceil(n/3),c2=Math.ceil(2*n/3);
  const tiers=[p.slice(0,c1),p.slice(c1,c2),p.slice(c2)];
@@ -500,7 +504,7 @@ function deal(){
   let src=(t.length?t:p).filter(f=>!used.has(key(f.a,f.b))&&!G.recent.includes(nk(f)));
   if(!src.length)src=(t.length?t:p).filter(f=>nk(f)!==last);
   if(!src.length)src=p.filter(f=>nk(f)!==last);
-  const w=src.map(f=>{const s=save.stats[key(f.a,f.b)];return (s?Math.max(.6,1+2*s.ko-.3*s.ok):1.2)*((save.run[nk(f)]||0)>=3?.3:1)});
+  const w=src.map(f=>{const s=save.stats[key(f.a,f.b)];return (s?Math.max(.6,1+2*s.ko-.3*s.ok):1.2)});
   let r=Math.random()*w.reduce((x,y)=>x+y,0),k=0;while(r>w[k]&&k<src.length-1){r-=w[k];k++}
   const f=src[k];used.add(key(f.a,f.b));
   const sw=Math.random()<.5;
@@ -551,12 +555,12 @@ function answer(v){
  if(v===ans){
   const before=tierOpen();
   st.ok++;G.good++;G.streak++;sGood();
-  const nk=Math.min(c.a,c.b)+'x'+Math.max(c.a,c.b);save.run=save.run||{};save.run[nk]=(save.run[nk]||0)+1;const mastered=save.run[nk]===3;
+  const nk=Math.min(c.a,c.b)+'x'+Math.max(c.a,c.b);save.run=save.run||{};save.run[nk]=(save.run[nk]||0)+1;const mastered=save.run[nk]===need(nk);
   if(tierOpen()>before)setTimeout(()=>{if(G&&!G.over){toast('Nouvelle mission débloquée : '+uname(REWARD[tierOpen()])+' !','ok');snd(1200,.2)}},700);
   const type=REWARD[c.tier];const u=spawn('p',type);
   text(u.x,GY-90,'+1 '+uname(type),'#ffe066');
   if(G.streak%5===0){setTimeout(()=>{if(G&&!G.over){spawn('p','f');text(90,GY-120,'Renfort !','#ffe066')}},400);toast('Série de '+G.streak+' ! Renfort gratuit','ok')}
-  else if(mastered)toast(`${c.a} × ${c.b} maîtrisée ! Elle reviendra moins souvent`,'ok');
+  else if(mastered)toast(`${c.a} × ${c.b} acquise ! Elle ne reviendra plus`,'ok');
   else toast(['Bravo !','Super !','Exact !','Bien joué !'][Math.random()*4|0],'ok');
  }else{
   st.ko++;G.errors++;G.streak=0;sBad();
@@ -1012,10 +1016,10 @@ function loop(now){
 const TCOL=['#c8edbf','#fff1ae','#ffd9b3','#f8c2c3','#dccbf6'];
 function factLevel(a,b){for(let i=0;i<DIFF.length;i++){const d=DIFF[i];if((a>=d.lo&&a<=d.t&&b>=d.b0&&b<=d.b1)||(b>=d.lo&&b<=d.t&&a>=d.b0&&a<=d.b1))return i}return -1}
 function renderTrain(){
- $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#f4ecdc"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
+ $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#f4ecdc"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><b style="color:#c98a00">★</b> Acquise : ne revient plus</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
  const R=Array.from({length:16},(_,i)=>i);
  $('tDetail').hidden=true;
- $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th data-row="${a}">${a}</th>`+R.map(b=>{const l=factLevel(a,b),n=Math.min(5,save.run?.[Math.min(a,b)+'x'+Math.max(a,b)]||0),cl=(a===b?'dg':'');return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#f4ecdc':TCOL[l]}"${cl?` class="${cl}"`:''}>${a*b}${n?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</td>`}).join('')+'</tr>').join('');
+ $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th data-row="${a}">${a}</th>`+R.map(b=>{const l=factLevel(a,b),K=Math.min(a,b)+'x'+Math.max(a,b),n=Math.min(need(K),save.run?.[K]||0),cl=(a===b?'dg':'')+(n>=need(K)?' ok':'');return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#f4ecdc':TCOL[l]}"${cl.trim()?` class="${cl.trim()}"`:''}>${a*b}${n?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</td>`}).join('')+'</tr>').join('');
 }
 $('trainBtn').onclick=()=>{renderTrain();view('trainView')};
 $('trainBack').onclick=()=>view('home');
@@ -1033,8 +1037,8 @@ $('rstNo').onclick=()=>{$('rstAsk').hidden=true;$('rstBtn').hidden=false};
 $('rstYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 coinsHud();
 function tDetail(a,b){
- const rows=Array.from({length:16},(_,k)=>{const l=factLevel(a,k),n=Math.min(5,save.run?.[Math.min(a,k)+'x'+Math.max(a,k)]||0);
-  return `<div class="trow${k===b?' on':''}${k===a?' dg':''}" style="background:${l<0?'#f4ecdc':TCOL[l]}"><span>${a} × ${k} = <b>${a*k}</b></span><em>${'<i></i>'.repeat(n)}</em></div>`}).join('');
+ const rows=Array.from({length:16},(_,k)=>{const l=factLevel(a,k),K=Math.min(a,k)+'x'+Math.max(a,k),N=need(K),n=Math.min(N,save.run?.[K]||0);
+  return `<div class="trow${k===b?' on':''}${k===a?' dg':''}" style="background:${l<0?'#f4ecdc':TCOL[l]}"><span>${a} × ${k} = <b>${a*k}</b></span><em title="${n}/${N}">${'<i></i>'.repeat(n)}${l<0?'':'<i class="e"></i>'.repeat(N-n)}${n>=N?'<b class="star">★</b>':''}</em></div>`}).join('');
  $('tDetail').innerHTML=`<h3>Table de ${a}</h3><div class="trows">${rows}</div>`;$('tDetail').hidden=false;
  if(innerWidth<=600)$('tDetail').scrollIntoView({behavior:'smooth',block:'start'});
 }
