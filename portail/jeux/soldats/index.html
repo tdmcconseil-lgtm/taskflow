@@ -142,6 +142,12 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 .pick{text-align:center;font-size:18px;min-height:32px;margin-bottom:8px}.pick b{font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:28px;color:#6b1f0e;margin-right:8px}
 .tlegend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-bottom:10px;font-weight:800;font-size:14px}
 .tlegend i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:5px;vertical-align:-3px;border:1px solid #0004}
+.tdetail{margin-top:14px}.tdetail h3{text-align:center;font-family:"Luckiest Guy",sans-serif;font-weight:400;color:#6b1f0e;font-size:26px;margin:4px 0 8px}
+.trows{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.trow{display:flex;justify-content:space-between;align-items:center;border:2px solid #8a5a2b66;border-radius:10px;padding:6px 10px;font-weight:800;font-size:18px;color:#2a1b10}
+.trow b{font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:22px;color:#4a1606}.trow.on{outline:3px solid #6b1f0e;outline-offset:1px}.trow.dg{box-shadow:inset 0 0 0 3px #6b1f0e}
+.trow em{display:flex;gap:2px}.trow em i{width:8px;height:8px;border-radius:50%;background:#1f8a33;box-shadow:0 0 0 1.5px #fff}
+.pyth th[data-row]{cursor:pointer}
 .pyth{border-collapse:collapse;margin:0 auto;font-weight:800;font-size:14px}
 .pyth th,.pyth td{width:38px;height:34px;min-width:34px;text-align:center;border:1px solid #8a5a2b55;padding:0}
 .pyth th{background:#6b4423;color:#ffe9b0;font-family:"Luckiest Guy",sans-serif;font-weight:400}
@@ -182,6 +188,8 @@ header.top{min-height:116px}
 .sitem.poor{opacity:.6}.sitem .st.no{background:#ddd0b5;color:#7a6a50}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card,.big{transition:none}}
+@media(max-width:600px){#trainView .scroll{overflow:visible}.pyth{width:100%;table-layout:fixed;font-size:9px;letter-spacing:-.3px}.pyth th,.pyth td{width:auto;min-width:0;height:22px}.pyth th{font-size:10px}.pyth td.sel{font-size:10px}.pyth .dots{bottom:0;gap:0}.pyth .dots i{width:3px;height:3px;box-shadow:none}.pyth td.dg{box-shadow:inset 0 0 0 2px #6b1f0e}.tlegend{font-size:12px;gap:4px 10px}.pick b{font-size:22px}.trows{grid-template-columns:1fr 1fr}.trow{font-size:15px;padding:5px 8px}.trow b{font-size:18px}}
+@media(max-width:420px){header.top.named h1{font-size:16px}}.trow span{white-space:nowrap}@media(max-width:600px){.trow em i{width:6px;height:6px}.trow{padding:5px 6px}}
 </style>
 </head>
 <body>
@@ -230,9 +238,10 @@ header.top{min-height:116px}
  <div id="trainView" hidden>
   <button class="small back" id="trainBack">Retour</button>
   <h2>Entraînement</h2>
-  <div class="pick" id="tPick">Touche une case pour voir le calcul</div>
+  <div class="pick" id="tPick">Touche une case pour voir le calcul et sa table</div>
   <div class="tlegend" id="tLegend"></div>
   <div class="scroll"><table class="pyth" id="pyth"></table></div>
+  <div id="tDetail" class="tdetail" hidden></div>
  </div>
 </section>
 
@@ -1005,7 +1014,8 @@ function factLevel(a,b){for(let i=0;i<DIFF.length;i++){const d=DIFF[i];if((a>=d.
 function renderTrain(){
  $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#e9dcc0"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
  const R=Array.from({length:16},(_,i)=>i);
- $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th>${a}</th>`+R.map(b=>{const l=factLevel(a,b),n=Math.min(5,save.run?.[Math.min(a,b)+'x'+Math.max(a,b)]||0),cl=(a===b?'dg':'');return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#e9dcc0':TCOL[l]}"${cl?` class="${cl}"`:''}>${a*b}${n?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</td>`}).join('')+'</tr>').join('');
+ $('tDetail').hidden=true;
+ $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th data-row="${a}">${a}</th>`+R.map(b=>{const l=factLevel(a,b),n=Math.min(5,save.run?.[Math.min(a,b)+'x'+Math.max(a,b)]||0),cl=(a===b?'dg':'');return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#e9dcc0':TCOL[l]}"${cl?` class="${cl}"`:''}>${a*b}${n?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</td>`}).join('')+'</tr>').join('');
 }
 $('trainBtn').onclick=()=>{renderTrain();view('trainView')};
 $('trainBack').onclick=()=>view('home');
@@ -1022,11 +1032,17 @@ $('rstBtn').onclick=()=>{$('rstBtn').hidden=true;$('rstAsk').hidden=false;$('rst
 $('rstNo').onclick=()=>{$('rstAsk').hidden=true;$('rstBtn').hidden=false};
 $('rstYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 coinsHud();
-$('pyth').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;const a=+td.dataset.a,b=+td.dataset.b,l=factLevel(a,b);
+function tDetail(a,b){
+ const rows=Array.from({length:16},(_,k)=>{const l=factLevel(a,k),n=Math.min(5,save.run?.[Math.min(a,k)+'x'+Math.max(a,k)]||0);
+  return `<div class="trow${k===b?' on':''}${k===a?' dg':''}" style="background:${l<0?'#e9dcc0':TCOL[l]}"><span>${a} × ${k} = <b>${a*k}</b></span><em>${'<i></i>'.repeat(n)}</em></div>`}).join('');
+ $('tDetail').innerHTML=`<h3>Table de ${a}</h3><div class="trows">${rows}</div>`;$('tDetail').hidden=false;
+ if(innerWidth<=600)$('tDetail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('pyth').addEventListener('click',e=>{const th=e.target.closest('th[data-row]');if(th){tDetail(+th.dataset.row,-1);return}const td=e.target.closest('td');if(!td)return;const a=+td.dataset.a,b=+td.dataset.b,l=factLevel(a,b);
  $('pyth').querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
  $('pyth').querySelectorAll(`td[data-a="${a}"],td[data-b="${b}"]`).forEach(x=>x.classList.add('hl'));td.classList.add('sel');
  $('pyth').querySelectorAll('.sel').forEach(x=>{if(x!==td)x.classList.remove('sel')});
- $('tPick').innerHTML=`<b>${a} × ${b} = ${a*b}</b> <span>${l<0?'pas dans le jeu':'niveau '+DIFF[l].name}</span>`});
+ $('tPick').innerHTML=`<b>${a} × ${b} = ${a*b}</b> <span>${l<0?'pas dans le jeu':'niveau '+DIFF[l].name}</span>`;tDetail(a,b)});
 renderMenu();
 requestAnimationFrame(loop);
 window.claude?.hot?.snapshot?.(()=>({level:selLevel}));
