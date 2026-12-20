@@ -132,6 +132,7 @@ header.top{justify-content:center;text-align:center}header.top p{margin-inline:a
 #menu .df.e2 b{font-family:"MedievalSharp",Georgia,serif;color:#3a2a6e}#menu .df.e2 em{color:#7a1f12}
 #menu .df.e3{background:linear-gradient(#dff2ff,#f3dca8);border-color:#1d5f8a;color:#1d2a3a}
 #menu .df.e3 b{font-family:"Pirata One",Georgia,serif;font-weight:400;font-size:26px;color:#0f3d5e}#menu .df.e3 em{color:#a0281a}
+#menu .df.e5{background:linear-gradient(#2a0610,#5a1410);border-color:#ffc83a;color:#ffe9c0;box-shadow:0 0 16px #ff5a1f88;animation:sglow 2s ease-in-out infinite}@keyframes sglow{50%{box-shadow:0 0 26px #ff5a1fcc}}#menu .df.e5 b{font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:22px;color:#ffc83a;letter-spacing:1px}#menu .df.e5 em{color:#ff8a6a}#menu .df.e5 small{color:#ffd9c0}.secret-hint{color:#7a1010;font-style:italic}
 #menu .df.e4{background:linear-gradient(#1d1450,#3d2a85);border-color:#3ff0ff;color:#e8e4ff;box-shadow:0 0 12px #3ff0ff55}
 #menu .df.e4 b{font-family:"Orbitron",sans-serif;font-weight:700;font-size:19px;color:#3ff0ff}#menu .df.e4 em{color:#ff9a5a}#menu .df.e4 small{color:#cfc8ff}
 #menu .df.locked{opacity:.92}
@@ -229,10 +230,10 @@ header.top{min-height:116px}
   <h2>Statistiques</h2>
   <div class="pstats" id="pStats"></div>
   <div class="reset">
-   <button id="rstBtn" class="rstbtn">Effacer mes données et recommencer</button>
+   <button id="rstBtn" class="rstbtn">Se déconnecter</button>
    <div id="rstAsk" class="rstask" hidden>
-    <p><b>Tout effacer ?</b><br>Ta progression, tes pièces, tes achats, ton pseudo et tes statistiques seront perdus pour toujours.</p>
-    <div class="btns"><button id="rstYes" class="rstyes">Oui, tout effacer</button><button id="rstNo">Annuler</button></div>
+    <p><b>Êtes-vous sûr de vouloir recommencer ?</b><br>Ta progression, tes pièces, tes achats, ton pseudo et tes statistiques seront effacés.</p>
+    <div class="btns"><button id="rstYes" class="rstyes">Oui, recommencer</button><button id="rstNo">Annuler</button></div>
    </div>
   </div>
  </div>
@@ -286,12 +287,14 @@ const DIFF=[
  {name:'Moyen',lo:3,b0:2,b1:10,t:7,n:4,info:'Ennemis normaux, 4 réponses proposées',spd:1,spawn:1,hp:1,opts:4,timer:0,trap:1,maxB:10},
  {name:'Difficile',lo:4,b0:3,b1:10,t:10,n:5,info:'Ennemis rapides, réponses piégeuses',spd:1.4,spawn:.68,hp:1.3,opts:4,timer:0,trap:2,maxB:10},
  {name:'Expert',lo:6,b0:4,b1:12,t:12,n:6,info:'Chrono de 10 s par réponse, ennemis nombreux',spd:1.55,spawn:.64,hp:1.45,opts:4,timer:10,trap:2,maxB:10},
- {name:'Légende',lo:7,b0:5,b1:15,t:15,n:7,info:'Chrono de 6 s, ennemis très rapides',spd:1.8,spawn:.52,hp:1.5,opts:4,timer:6,trap:2,maxB:12}];
+ {name:'Légende',lo:7,b0:5,b1:15,t:15,n:7,info:'Chrono de 6 s, ennemis très rapides',spd:1.8,spawn:.52,hp:1.5,opts:4,timer:6,trap:2,maxB:12},
+ {name:'Secret',lo:3,b0:3,b1:17,t:17,n:1,info:'Le boss final',spd:1.9,spawn:.5,hp:32,opts:4,timer:6,trap:2,maxB:17}];
+const LAST=4,SECRET=5;
 const UNLOCK=[0,3,6];
 const D=()=>DIFF[save.diff]||DIFF[1];
 const wins=i=>Object.keys(save.prog[i]?.best||{}).filter(k=>+k<=DIFF[i].n).length;
 const LOCK='<svg class="lock" viewBox="0 0 30 34" aria-label="Bloqué"><path d="M8 15V10a7 7 0 0 1 14 0v5" fill="none" stroke="#6b5a45" stroke-width="4" stroke-linecap="round"/><rect x="2" y="14" width="26" height="19" rx="4" fill="#e0a100" stroke="#8a5a00" stroke-width="2"/><circle cx="15" cy="22" r="3" fill="#5a3a10"/><rect x="13.6" y="23" width="2.8" height="6" rx="1.2" fill="#5a3a10"/></svg>';
-const diffOpen=i=>i===0||!!(save.pass&&save.pass[i])||wins(i-1)>=DIFF[i-1].n;
+const diffOpen=i=>i===SECRET?secretOpen():i===0||!!(save.pass&&save.pass[i])||wins(i-1)>=DIFF[i-1].n;
 while(save.diff>0&&!diffOpen(save.diff))save.diff--;
 const prog=()=>save.prog[save.diff]||(save.prog[save.diff]={unlocked:1,best:{}});
 let selLevel=Math.min(prog().unlocked,D().n);
@@ -341,7 +344,8 @@ const EQ0={bg:'parch',outfit:'bleu',hat:'none',item:'none'};
 function eq(){save.eq=Object.assign({},EQ0,save.eq||{});return save.eq}
 function need(k){const[a,b]=k.split('x').map(Number);return a>12&&b>12?5:[1,2,3,5,10].some(v=>v===a||v===b)?2:a>=7&&b>=7?4:3}
 function acq(k){return (save.run?.[k]||0)>=need(k)}
-function gameDone(){const L=DIFF.length-1,P=save.prog&&save.prog[L];return !!save.done||(!!P&&(P.best[DIFF[L].n]||0)>=3)}
+function secretOpen(){for(let i=0;i<=LAST;i++)if(wins(i)<DIFF[i].n)return false;return true}
+function gameDone(){const L=LAST,P=save.prog&&save.prog[L];return !!save.done||(!!P&&(P.best[DIFF[L].n]||0)>=3)}
 function owned(slot,id){const it=SHOP[slot].items.find(x=>x.id===id);return !!it&&(it.p===0||gameDone()||(it.p>0&&(save.owned||[]).includes(slot+':'+id)))}
 let avN=0;
 function avatarSVG(e){
@@ -429,20 +433,20 @@ function renderProfile(){
  $('rstAsk').hidden=true;$('rstBtn').hidden=false;
  const stars=Object.values(save.prog||{}).reduce((t,p)=>t+Object.values(p.best||{}).reduce((a,b)=>a+b,0),0);
  const mast=Object.keys(save.run||{}).filter(acq).length;
- const open=DIFF.filter((d,i)=>diffOpen(i)).length;
+ const open=DIFF.filter((d,i)=>i<=LAST&&diffOpen(i)).length;
  nameEdit(!save.name);
  $('pCoins').innerHTML=`${save.coins||0} ${COIN}`;
- $('pStats').innerHTML=[['Batailles gagnées',save.won||0],['Batailles perdues',save.lost||0],['Bonnes réponses',save.answers||0],['Étoiles',stars],['Multiplications maîtrisées',mast],['Niveaux débloqués',open+' / '+DIFF.length]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+ $('pStats').innerHTML=[['Batailles gagnées',save.won||0],['Batailles perdues',save.lost||0],['Bonnes réponses',save.answers||0],['Étoiles',stars],['Multiplications maîtrisées',mast],['Niveaux débloqués',open+' / '+(LAST+1)]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
  renderShop();$('shopMsg').textContent='';
 }
 function view(v){for(const x of['home','trainView','profView'])$(x).hidden=x!==v;scrollTo(0,0)}
 function renderMenu(){
- $('diffs').innerHTML=DIFF.map((d,i)=>diffOpen(i)?`<button class="df d${i} e${i}" data-d="${i}" aria-pressed="${i===save.diff}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas></span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${d.n} batailles</small></button>`:`<div class="df d${i} e${i} locked"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas>${LOCK}</span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small>${diffOpen(i-1)?`<button class="trial" data-pass="${i}">Épreuve de passage</button>`:''}</div>`).join('');
+ $('diffs').innerHTML=DIFF.map((d,i)=>i===SECRET&&!secretOpen()?'':i===SECRET?`<button class="df d5 e5 secret" data-d="5" aria-pressed="${save.diff===5}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="5"></canvas></span><b>Secret</b><em>Le boss final</em><small>Tables 3 à 17 · 1 bataille</small></button>`:diffOpen(i)?`<button class="df d${i} e${i}" data-d="${i}" aria-pressed="${i===save.diff}"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas></span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${d.n} batailles</small></button>`:`<div class="df d${i} e${i} locked"><span class="th"><canvas class="thumb" width="320" height="128" data-e="${i}"></canvas>${LOCK}</span><b>${d.name}</b><em>${ERAS[i].name}</em><small>Tables ${d.lo} à ${d.t} × ${d.b0} à ${d.b1} · ${wins(i-1)}/${DIFF[i-1].n} en ${DIFF[i-1].name}</small>${diffOpen(i-1)?`<button class="trial" data-pass="${i}">Épreuve de passage</button>`:''}</div>`).join('');
  $('diffs').querySelectorAll('.thumb').forEach(k=>thumb(k,+k.dataset.e));
  const P=prog();selLevel=Math.min(selLevel,P.unlocked,D().n);
  $('levels').innerHTML=Array.from({length:D().n},(_,i)=>i+1).map(n=>{const b=P.best[n]||0;return `<button class="lv" data-l="${n}" aria-pressed="${n===selLevel}" ${n>P.unlocked?'disabled':''}>Bataille ${n}${n>P.unlocked?LOCK:`<span>${'★'.repeat(b)}${'☆'.repeat(3-b)}</span>`}</button>`}).join('');
  const left=D().n-wins(save.diff);
- $('trials').innerHTML=left>0&&save.diff<DIFF.length-1?`<button class="trial big2" data-ult="1"><b>Épreuve ultime</b><small>Valide tout le niveau en une bataille sans erreur</small></button>`:'';
+ $('trials').innerHTML=left>0&&save.diff<LAST?`<button class="trial big2" data-ult="1"><b>Épreuve ultime</b><small>Valide tout le niveau en une bataille sans erreur</small></button>`:'';
  const agg={};for(const[k,v]of Object.entries(save.stats)){const[a,b]=k.split('x').map(Number);if(a<2||b<2)continue;const n=Math.min(a,b)+'x'+Math.max(a,b);agg[n]=agg[n]||{ok:0,ko:0};agg[n].ok+=v.ok;agg[n].ko+=v.ko}
  const weak=Object.entries(agg).filter(([k,s])=>s.ko>0&&!acq(k)).sort((a,b)=>b[1].ko-a[1].ko||a[1].ok-b[1].ok).slice(0,3);
  const all=new Set();for(let a=D().lo;a<=D().t;a++)for(let b=D().b0;b<=D().b1;b++)all.add(Math.min(a,b)+'x'+Math.max(a,b));
@@ -467,13 +471,13 @@ function startLevel(level,mode){
  const hard=mode==='pass'?1.15:mode==='ult'?1.08:1;
  const em=Math.round((100+level*25)*D().hp*hard);
  G={level,t:0,units:[],foes:[],shots:[],parts:[],texts:[],castle:{p:{hp:150,max:150,sh:0},e:{hp:em,max:em,sh:0}},spawn:5,streak:0,errors:0,good:0,missed:[],paused:false,over:false,cards:[],sel:null,recent:[],lock:false,mode,hard};
- $('hLevel').textContent=(mode==='pass'?'Épreuve de passage':mode==='ult'?'Épreuve ultime':'Bataille '+level)+' · '+D().name;
+ $('hLevel').textContent=(mode==='pass'?'Épreuve de passage':mode==='ult'?'Épreuve ultime':save.diff===SECRET?'Boss final':'Bataille '+level)+' · '+D().name;
  spawn('p','f');
  deal();hud();
 }
 function spawn(team,type){
  const d=(team==='p'?UNITS:FOES)[type];
- const pw=team==='e'?(1+.03*(G.level-1))*(1+Math.min(.6,G.t/60*.15)):1+.2*save.diff,hp=Math.round(d.hp*pw);
+ const pw=team==='e'?(1+.03*(G.level-1))*(1+Math.min(.6,G.t/60*.15)):1+.2*Math.min(save.diff,LAST),hp=Math.round(d.hp*pw);
  const e={team,type,pw,x:team==='p'?90:W-90,hp,max:hp,cd:.3,phase:Math.random()*6,lane:Math.random()*26,hit:0,atk:0,moving:true};
  (team==='p'?G.units:G.foes).push(e);
  return e;
@@ -599,14 +603,14 @@ function step(e,dt){
  e.cd-=dt;e.hit=Math.max(0,e.hit-dt);e.atk=Math.max(0,e.atk-dt);
  let tgt=null,best=Infinity;
  for(const o of opp){if(o.hp<=0)continue;const dd=(o.x-e.x)*dir;if(dd>-10&&dd<best){best=dd;tgt=o}}
- const toCastle=e.team==='p'?(W-95)-e.x:e.x-95;
+ const toCastle=e.team==='p'?(save.diff===SECRET?W-185:W-95)-e.x:e.x-95;
  if(tgt&&best<=d.range){e.moving=false;if(e.cd<=0){e.cd=d.rate;attack(e,tgt,d)}}
  else if(toCastle<=d.range){e.moving=false;if(e.cd<=0){e.cd=d.rate;attack(e,null,d)}}
  else{const v=d.spd*(e.team==='e'?D().spd*Math.min(1.4,1+(e.pw-1)*.4):1);e.moving=true;e.x+=dir*v*dt;e.phase+=dt*v*.22}
 }
 function attack(e,tgt,d){
  e.atk=.25;
- if(e.type==='a')G.shots.push({x:e.x+12,y:GY-40+e.lane,tgt,castle:!tgt,dmg:Math.round(d.dmg*e.pw),team:e.team,tx:tgt?tgt.x:W-60});
+ if(e.type==='a')G.shots.push({x:e.x+12,y:GY-40+e.lane,tgt,castle:!tgt,dmg:Math.round(d.dmg*e.pw),team:e.team,tx:tgt?tgt.x:(save.diff===SECRET&&e.team==='p'?W-150:W-60)});
  else hit(tgt,Math.round(d.dmg*e.pw),e.team);
 }
 function hit(tgt,dmg,team){
@@ -623,6 +627,7 @@ function update(dt){
  G.wd=(G.lock||G.sel===null||$('ask').hidden)?(G.wd||0)+dt:0;
  if(G.wd>2.5&&!G.over){G.wd=0;deal()}
  if(G.spawn<=0){spawnFoe(false);G.spawn=Math.max(3.2,9.5-G.level*.55)*D().spawn/G.hard/(1+Math.min(.35,G.t/240))*(.8+Math.random()*.4)}
+ if(save.diff===SECRET)bossAI(dt);
  for(const e of G.units)step(e,dt);
  for(const e of G.foes)step(e,dt);
  for(const s of G.shots){
@@ -656,7 +661,7 @@ function celebrate(){
  const conf=Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffd24a','#e8343b','#2e7cf6','#2f9e44','#9b5de5'][i%5]};animation-delay:${(i%7)*.25}s;animation-duration:${2.2+(i%5)*.35}s"></i>`).join('');
  $('endBox').innerHTML=`<div class="confetti">${conf}</div><div class="trophy">🏆</div><h2>Félicitations !</h2><p class="fin">Tu as terminé le jeu, champion des multiplications !</p>
  <div class="reward"><div class="ravatar">${avatarSVG(pv)}</div><div><b>Nouvelle tenue débloquée :</b><br>Guerrier légendaire</div></div>
- <p><b>Tous les articles de la boutique sont maintenant à toi !</b></p>
+ <p><b>Tous les articles de la boutique sont maintenant à toi !</b></p>${secretOpen()?'<p class="secret-hint">… et un niveau <b>secret</b> vient d\'apparaître sur la page d\'accueil.</p>':''}
  <div class="btns"><button class="main" data-a="wear">Porter ma nouvelle tenue</button><button data-a="menu">Menu</button></div>`;
  [523,659,784,1046,784,1046,1318].forEach((f,i)=>setTimeout(()=>snd(f,.2,'square',.05),i*150));
 }
@@ -669,13 +674,13 @@ function finishTrial(win){
  }else[392,330,262].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.06),i*180));
  const nd=d+1,name=G.mode==='pass'?'Épreuve de passage':'Épreuve ultime';
  $('endBox').innerHTML=`<h2>${perfect?name+' réussie !':win?'Presque !':'Épreuve ratée…'}</h2>
- ${perfect?`<div class="stars">★★★</div><p><b>${G.mode==='pass'?`Le niveau ${D().name} est débloqué !`:`Toutes les batailles du niveau ${D().name} sont validées${nd<DIFF.length?`, et le niveau ${DIFF[nd].name} est débloqué`:''} !`}</b></p>`:G.failMsg?`<p><b>${G.failMsg}</b></p><p>Il faut`:`<p>${win?'Tu as gagné, mais':'Les ennemis ont gagné, et'} il faut réussir l'épreuve <b>sans aucune erreur</b>.</p>`}
+ ${perfect?`<div class="stars">★★★</div><p><b>${G.mode==='pass'?`Le niveau ${D().name} est débloqué !`:`Toutes les batailles du niveau ${D().name} sont validées${nd<=LAST?`, et le niveau ${DIFF[nd].name} est débloqué`:''} !`}</b></p>`:G.failMsg?`<p><b>${G.failMsg}</b></p><p>Il faut`:`<p>${win?'Tu as gagné, mais':'Les ennemis ont gagné, et'} il faut réussir l'épreuve <b>sans aucune erreur</b>.</p>`}
  <p><b>${G.good}</b> bonne${G.good>1?'s':''} réponse${G.good>1?'s':''} · <b>${G.errors}</b> erreur${G.errors>1?'s':''}</p>
  ${miss.length?`<p>À revoir : ${miss.map(k=>{const[a,b]=k.split('x').map(Number);return `<b>${a} × ${b} = ${a*b}</b>`}).join(', ')}</p>`:''}
- <div class="btns">${perfect?(G.mode==='pass'?`<button class="main" data-a="play">Jouer en ${D().name}</button>`:nd<DIFF.length?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''):'<button class="main" data-a="retry">Retenter l\'épreuve</button>'}<button data-a="menu">Menu</button></div>`;
+ <div class="btns">${perfect?(G.mode==='pass'?`<button class="main" data-a="play">Jouer en ${D().name}</button>`:nd<=LAST?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''):'<button class="main" data-a="retry">Retenter l\'épreuve</button>'}<button data-a="menu">Menu</button></div>`;
  $('end').hidden=false;$('pick').hidden=true;$('ask').hidden=true;
  payout(win,perfect);
- if(perfect&&G.mode==='ult'&&d===DIFF.length-1)return celebrate();
+ if(perfect&&G.mode==='ult'&&d===LAST)return celebrate();
  autoNext();
 }
 function finish(win){
@@ -683,23 +688,23 @@ function finish(win){
  if(G.mode)return finishTrial(win);
  const miss=[...new Set(G.missed)];
  let stars=0;
- const perfect=win&&G.errors===0,P=prog(),nd=save.diff+1,wasOpen=nd<DIFF.length&&diffOpen(nd);
+ const perfect=win&&G.errors===0,P=prog(),nd=save.diff+1,wasOpen=nd<=LAST&&diffOpen(nd);
  if(win){stars=G.errors===0?3:G.errors<=2?2:1;P.best[G.level]=Math.max(P.best[G.level]||0,stars);if(perfect)P.unlocked=Math.max(P.unlocked,Math.min(D().n,G.level+1));persist();
   [523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,'square',.05),i*130))}
  else[392,330,262].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.06),i*180));
  const box=$('endBox');
- box.innerHTML=`<h2>${perfect?'Victoire parfaite !':win?'Victoire !':G.failMsg?'Bataille perdue !':'Ton château est tombé…'}</h2>
+ box.innerHTML=`<h2>${save.diff===SECRET&&win?'Boss final vaincu !':perfect?'Victoire parfaite !':win?'Victoire !':G.failMsg?'Bataille perdue !':save.diff===SECRET?'Le boss a gagné…':'Ton château est tombé…'}</h2>
  ${win?`<div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div>`:''}
  <p><b>${G.good}</b> bonne${G.good>1?'s':''} réponse${G.good>1?'s':''} · <b>${G.errors}</b> erreur${G.errors>1?'s':''}</p>
  ${G.failMsg?`<p><b>${G.failMsg}</b></p>`:''}${miss.length&&!G.failMsg?`<p>À revoir : ${miss.map(k=>{const[a,b]=k.split('x').map(Number);return `<b>${a} × ${b} = ${a*b}</b>`}).join(', ')}</p>`:(win?'<p>Aucune erreur, champion !</p>':'')}
  ${win&&!perfect?'<p><b>Presque !</b> Rejoue sans aucune erreur pour débloquer la bataille suivante.</p>':''}
- ${win&&nd<DIFF.length&&!wasOpen&&diffOpen(nd)?`<p><b>Nouveau niveau débloqué : ${DIFF[nd].name} !</b></p>`:''}
- ${perfect&&G.level===D().n?`<p>Tu as fini toutes les batailles en ${D().name} !</p>`:''}
- <div class="btns">${perfect&&G.level===D().n&&nd<DIFF.length&&diffOpen(nd)?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''}${perfect&&G.level<D().n?'<button class="main" data-a="next">Bataille suivante</button>':''}${win&&!perfect&&G.level<D().n?`<button class="nextlock" disabled>${LOCK}Bataille suivante</button>`:''}<button ${perfect&&G.level<D().n?'':'class="main"'} data-a="again">Rejouer</button><button data-a="menu">Menu</button></div>`;
+ ${win&&nd<=LAST&&!wasOpen&&diffOpen(nd)?`<p><b>Nouveau niveau débloqué : ${DIFF[nd].name} !</b></p>`:''}
+ ${save.diff===SECRET&&win?'<p><b>Tu es le plus grand champion des multiplications !</b></p>':perfect&&G.level===D().n?`<p>Tu as fini toutes les batailles en ${D().name} !</p>`:''}
+ <div class="btns">${perfect&&G.level===D().n&&nd<=LAST&&diffOpen(nd)?`<button class="main" data-a="nextdiff">Niveau ${DIFF[nd].name}</button>`:''}${perfect&&G.level<D().n?'<button class="main" data-a="next">Bataille suivante</button>':''}${win&&!perfect&&G.level<D().n?`<button class="nextlock" disabled>${LOCK}Bataille suivante</button>`:''}<button ${perfect&&G.level<D().n?'':'class="main"'} data-a="again">Rejouer</button><button data-a="menu">Menu</button></div>`;
  $('end').hidden=false;$('pick').hidden=true;$('ask').hidden=true;
  selLevel=perfect?Math.min(D().n,G.level+1):G.level;
  payout(win,perfect);
- if(perfect&&save.diff===DIFF.length-1&&G.level===D().n)return celebrate();
+ if(perfect&&save.diff===LAST&&G.level===D().n)return celebrate();
  autoNext();
 }
 $('endBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,L=G.level;
@@ -747,8 +752,15 @@ const ERAS=[
   e:{g:{skin:'#8ef06a',body:'#6a2fb5',leg:'#4a1f85',head:'antenna',weapon:'laser',lc:'#ff3b6b'},
      o:{skin:'#5bd6a0',body:'#3a1f7a',leg:'#2a155a',head:'antenna',weapon:'laser',lc:'#ff3b6b'},
      t:{skin:'#b06ad6',body:'#2a1550',leg:'#1d0e3a',head:'antenna',weapon:'claw'}},
-  shot:'laser',base:'tower'}
+  shot:'laser',base:'tower'},
+ {name:'Antre du boss',units:['Robot soldat','Tireur laser','Méca géant'],
+  p:null,
+  e:{g:{skin:'#d0503a',body:'#2a0d0d',leg:'#1a0808',head:'horns',eye:'#ffe14a',weapon:'claw'},
+     o:{skin:'#8a2a2a',body:'#1a0a1a',leg:'#120612',head:'horns',eye:'#ff4d3d',weapon:'axe'},
+     t:{skin:'#5a1a3a',body:'#200a20',leg:'#140614',head:'ear1',eye:'#ff4d3d',weapon:'bigclub'}},
+  shot:'laser',base:'boss'}
 ];
+ERAS[5].p=ERAS[4].p;
 const ERA=()=>ERAS[save.diff]||ERAS[0];
 const uname=t=>ERA().units[{f:0,a:1,c:2}[t]];
 
@@ -803,6 +815,8 @@ function bg(c,t){
   for(let x=0;x<W;x+=48){const h=40+((x*7)%60);for(let y=GY-14-h;y<GY-28;y+=12)for(let k=0;k<3;k++)if((x+y+k)%5){c.fillStyle=(x+k)%3?'#ffd84a55':'#5ff2ff66';c.fillRect(x+5+k*12,y,6,5)}}
   ground(c,'#3a3f52','#5d6378','#2a2e3d','#4a4f63');
   c.fillStyle='#3ff0ff';c.fillRect(0,GY-14,W,2);c.fillRect(0,GY+30,W,2);
+ }else if(e===5){
+  bgBoss(c,t);
  }else{
   sky(c,'#5db5ec','#cdeeff');sun(c,W*.5,70,30,'#fff3b0');cloudsDraw(c,t,'#ffffffd9');
   hills(c,'#b8d4e0',GY-120,34,.006,1);hills(c,'#93cf7c',GY-70,30,.011,0);hills(c,'#6fb85c',GY-30,14,.02,1);
@@ -810,8 +824,83 @@ function bg(c,t){
  }
 }
 
+function bgBoss(c,t){
+ sky(c,'#12030a','#6a1810');
+ sun(c,W*.22,86,38,'#ff5a3c');c.fillStyle='#c22a1e55';circ(c,W*.22-10,80,30);
+ c.fillStyle='#1c0708';c.beginPath();c.moveTo(0,GY-20);for(let x=0;x<=W;x+=40)c.lineTo(x,GY-60-((x*13)%70)-(x%80===0?50:0));c.lineTo(W,GY-20);c.fill();
+ c.fillStyle='#2c0c0a';c.beginPath();c.moveTo(0,GY-20);for(let x=0;x<=W;x+=30)c.lineTo(x,GY-34-((x*7)%36));c.lineTo(W,GY-20);c.fill();
+ ground(c,'#3a1712','#5a2a1e','#1d0a07','#7a3a22');
+ c.strokeStyle='#ff7a2a';c.lineWidth=2;c.shadowColor='#ff5a1f';c.shadowBlur=8;
+ for(let i=0;i<9;i++){const x=(i*131)%W;c.beginPath();c.moveTo(x,GY+36);c.lineTo(x+14,GY+46);c.lineTo(x+8,GY+58);c.lineTo(x+26,GY+66);c.stroke()}
+ c.shadowBlur=0;
+ for(let i=0;i<26;i++){const k=(t*.12+i*.137)%1,x=(i*97+Math.sin(t+i)*20)%W,y=GY-k*GY;c.fillStyle=`rgba(255,${120+(i%3)*40},40,${(1-k)*.8})`;c.fillRect(x,y,3,3)}
+}
+function boss(c,cs){
+ const t=performance.now()/1000,rage=cs.hp<cs.max*.5,f=(typeof G!=='undefined'&&G&&G.fire)||0;
+ const bx=W-115+(cs.sh>0?(Math.random()-.5)*8:0),by=GY+4,br=Math.sin(t*2)*3;
+ c.save();c.lineJoin='round';c.lineCap='round';
+ const K='#14040c';
+ // wings
+ for(const s of[-1,1]){const a=Math.sin(t*2.2+(s>0?.4:0))*.18;c.save();c.translate(bx+s*26,by-170+br);c.rotate(s*(-.35+a));
+  c.fillStyle=rage?'#5a0d1a':'#3a0f45';c.strokeStyle=K;c.lineWidth=4;c.beginPath();c.moveTo(0,0);c.lineTo(s*40,-70);c.lineTo(s*110,-60);c.quadraticCurveTo(s*96,-30,s*104,-6);c.quadraticCurveTo(s*78,-14,s*72,6);c.quadraticCurveTo(s*50,-4,s*42,18);c.quadraticCurveTo(s*20,4,0,22);c.closePath();c.fill();c.stroke();
+  c.strokeStyle='#ffffff22';c.lineWidth=2;c.beginPath();c.moveTo(s*40,-70);c.lineTo(s*72,6);c.moveTo(s*40,-70);c.lineTo(s*104,-6);c.stroke();c.restore()}
+ // tail
+ c.strokeStyle=K;c.lineWidth=20;c.beginPath();c.moveTo(bx+40,by-30);c.quadraticCurveTo(bx+110,by-20,bx+100,by-90);c.stroke();
+ c.strokeStyle='#4a1658';c.lineWidth=13;c.stroke();c.fillStyle='#ffc83a';c.beginPath();c.moveTo(bx+92,by-92);c.lineTo(bx+102,by-118);c.lineTo(bx+110,by-90);c.fill();
+ // legs
+ for(const s of[-1,1]){c.fillStyle='#3a0f45';c.strokeStyle=K;c.lineWidth=4;c.beginPath();c.ellipse(bx+s*34,by-26,22,30,0,0,7);c.fill();c.stroke();
+  c.fillStyle='#f4efe2';for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(bx+s*34+k*10-4,by-2);c.lineTo(bx+s*34+k*10,by+8);c.lineTo(bx+s*34+k*10+4,by-2);c.fill()}}
+ // body
+ const g=c.createLinearGradient(bx-70,0,bx+70,0);g.addColorStop(0,rage?'#8a1a3a':'#6a2a8a');g.addColorStop(1,rage?'#3a0818':'#2a0a3a');
+ c.fillStyle=g;c.strokeStyle=K;c.lineWidth=5;c.beginPath();c.moveTo(bx-62,by-30);c.quadraticCurveTo(bx-80,by-150+br,bx-30,by-185+br);c.quadraticCurveTo(bx+20,by-200+br,bx+50,by-160+br);c.quadraticCurveTo(bx+76,by-90,bx+60,by-30);c.quadraticCurveTo(bx,by-10,bx-62,by-30);c.fill();c.stroke();
+ c.fillStyle='#d9955a';c.beginPath();c.ellipse(bx-14,by-88+br/2,30,56,.08,0,7);c.fill();c.strokeStyle='#8a4a22';c.lineWidth=2;for(let k=0;k<6;k++){c.beginPath();c.moveTo(bx-40,by-128+k*16+br/2);c.quadraticCurveTo(bx-14,by-122+k*16+br/2,bx+12,by-128+k*16+br/2);c.stroke()}
+ // spikes on back
+ c.fillStyle='#ffc83a';c.strokeStyle=K;c.lineWidth=2.5;for(let k=0;k<4;k++){const x=bx+28+k*8,y=by-170+k*30+br;c.beginPath();c.moveTo(x,y);c.lineTo(x+22,y+6);c.lineTo(x+4,y+16);c.fill();c.stroke()}
+ // arm with claws reaching left
+ c.strokeStyle=K;c.lineWidth=18;c.beginPath();c.moveTo(bx-46,by-120+br);c.quadraticCurveTo(bx-96,by-110,bx-104,by-80);c.stroke();c.strokeStyle='#5a1e72';c.lineWidth=12;c.stroke();
+ c.fillStyle='#f4efe2';for(let k=0;k<3;k++){c.beginPath();c.moveTo(bx-112+k*7,by-78);c.lineTo(bx-118+k*7,by-62);c.lineTo(bx-106+k*7,by-74);c.fill()}
+ // head
+ const hx=bx-42,hy=by-196+br;
+ c.fillStyle='#fff4d6';c.strokeStyle=K;c.lineWidth=3;
+ for(const s of[-1,1]){c.beginPath();c.moveTo(hx+s*20,hy-22);c.quadraticCurveTo(hx+s*44,hy-46,hx+s*30,hy-78);c.quadraticCurveTo(hx+s*30,hy-46,hx+s*8,hy-30);c.closePath();c.fill();c.stroke()}
+ const hg=c.createRadialGradient(hx-10,hy-10,6,hx,hy,46);hg.addColorStop(0,rage?'#b0284a':'#8a3aa8');hg.addColorStop(1,rage?'#4a0818':'#3a0f45');
+ c.fillStyle=hg;c.lineWidth=5;c.beginPath();c.ellipse(hx,hy,44,38,0,0,7);c.fill();c.stroke();
+ // snout
+ c.fillStyle=rage?'#7a1a32':'#5a1e72';c.beginPath();c.ellipse(hx-36,hy+12,26,18,0,0,7);c.fill();c.stroke();
+ c.fillStyle=K;circ(c,hx-52,hy+6,3);circ(c,hx-40,hy+4,3);
+ // mouth
+ const mo=f>0?14:4;c.fillStyle='#2a0006';c.beginPath();c.moveTo(hx-60,hy+20);c.quadraticCurveTo(hx-30,hy+24+mo,hx-4,hy+20);c.quadraticCurveTo(hx-30,hy+22,hx-60,hy+20);c.fill();
+ c.fillStyle='#fff';for(let k=0;k<4;k++){c.beginPath();c.moveTo(hx-54+k*13,hy+21);c.lineTo(hx-50+k*13,hy+29);c.lineTo(hx-46+k*13,hy+21);c.fill()}
+ // eyes
+ const ec=rage?'#ff3b3b':'#ffe14a';c.shadowColor=ec;c.shadowBlur=14;c.fillStyle=ec;
+ for(const ex of[hx-18,hx+10]){c.beginPath();c.ellipse(ex,hy-6,9,6,ex<hx?.3:-.3,0,7);c.fill()}
+ c.shadowBlur=0;c.fillStyle=K;for(const ex of[hx-18,hx+10])c.fillRect(ex-1.5,hy-11,3,10);
+ c.strokeStyle=K;c.lineWidth=4;c.beginPath();c.moveTo(hx-32,hy-20);c.lineTo(hx-8,hy-12);c.moveTo(hx+24,hy-20);c.lineTo(hx+2,hy-12);c.stroke();
+ // crown
+ c.fillStyle='#ffc83a';c.strokeStyle=K;c.lineWidth=2.5;c.beginPath();c.moveTo(hx-22,hy-34);c.lineTo(hx-24,hy-58);c.lineTo(hx-12,hy-46);c.lineTo(hx,hy-64);c.lineTo(hx+12,hy-46);c.lineTo(hx+24,hy-58);c.lineTo(hx+22,hy-34);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#e8343b';circ(c,hx,hy-42,3.5);
+ // fire breath
+ if(f>0){const a=Math.min(1,f*1.6),x0=hx-60,y0=hy+22,len=W-520-x0;
+  const fg=c.createLinearGradient(x0,0,x0+len,0);fg.addColorStop(0,`rgba(255,240,150,${a})`);fg.addColorStop(.4,`rgba(255,140,30,${a*.9})`);fg.addColorStop(1,'rgba(200,30,10,0)');
+  c.fillStyle=fg;c.beginPath();c.moveTo(x0,y0-6);c.quadraticCurveTo(x0+len*.5,y0-30+Math.sin(t*30)*6,x0+len,GY-70);c.lineTo(x0+len,GY+10);c.quadraticCurveTo(x0+len*.5,GY,x0,y0+8);c.closePath();c.fill()}
+ c.restore();
+ // big boss bar
+ const bw=Math.min(420,W*.5),bx2=(W-bw)/2,by2=16,r=cs.hp/cs.max;
+ c.fillStyle='#14040c';rr(c,bx2-4,by2-4,bw+8,22,11);c.fillStyle='#3a0a12';rr(c,bx2,by2,bw,14,7);
+ if(r>0){const hg2=c.createLinearGradient(0,by2,0,by2+14);hg2.addColorStop(0,'#ff6a5a');hg2.addColorStop(1,'#a0101a');c.fillStyle=hg2;rr(c,bx2,by2,Math.max(10,bw*r),14,7)}
+ c.font='16px "Luckiest Guy", sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='#14040c';c.strokeText('BOSS FINAL',W/2,by2+36);c.fillStyle='#ffc83a';c.fillText('BOSS FINAL',W/2,by2+36);
+}
+function bossAI(dt){
+ const cs=G.castle.e,rage=cs.hp<cs.max*.5;
+ if(rage&&!G.rage){G.rage=1;toast('Le boss est en colère !','bad');text(W-200,GY-240,'RAGE !','#ff3b3b')}
+ G.fire=Math.max(0,(G.fire||0)-dt);G.bt=(G.bt===undefined?6:G.bt)-dt;
+ if(G.bt<=0){G.bt=(rage?3.6:5)*(.85+Math.random()*.3);G.fire=.9;
+  const dmg=rage?78:60;for(const u of G.units)if(u.x>W-380){u.hp-=dmg;u.hit=.25;if(u.hp<=0)puff(u.x,GY-25+u.lane,'#ff9a3c')}
+  text(W-300,GY-150,rage?'Souffle de rage !':'Souffle de feu !','#ff9a3c');snd(110,.5,'sawtooth',.06)}
+}
 /* ---------- bases ---------- */
 function castle(c,x0,team,cs){
+ if(team==='e'&&ERA().base==='boss')return boss(c,cs);
  x0+=cs.sh>0?(Math.random()-.5)*6:0;
  const col=team==='p'?'#2e7cf6':'#d8433b',b=ERA().base,R=team==='p';
  let fx=R?x0+14:x0+76,fy=GY-168;
@@ -1013,9 +1102,9 @@ function loop(now){
 }
 
 const TCOL=['#c8edbf','#fff1ae','#ffd9b3','#f8c2c3','#dccbf6'];
-function factLevel(a,b){for(let i=0;i<DIFF.length;i++){const d=DIFF[i];if((a>=d.lo&&a<=d.t&&b>=d.b0&&b<=d.b1)||(b>=d.lo&&b<=d.t&&a>=d.b0&&a<=d.b1))return i}return -1}
+function factLevel(a,b){for(let i=0;i<=LAST;i++){const d=DIFF[i];if((a>=d.lo&&a<=d.t&&b>=d.b0&&b<=d.b1)||(b>=d.lo&&b<=d.t&&a>=d.b0&&a<=d.b1))return i}return -1}
 function renderTrain(){
- $('tLegend').innerHTML=DIFF.map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#f4ecdc"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><b style="color:#c98a00">★</b> Acquise : revient moins souvent</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
+ $('tLegend').innerHTML=DIFF.slice(0,LAST+1).map((d,i)=>`<span><i style="background:${TCOL[i]}"></i>${d.name}</span>`).join('')+'<span><i style="background:#f4ecdc"></i>Pas dans le jeu</span><span><b class="ldot"></b>Bonne réponse (effacé après une erreur)</span><span><b style="color:#c98a00">★</b> Acquise : revient moins souvent</span><span><i class="ldg"></i>Carrés (4 × 4…)</span>';
  const R=Array.from({length:16},(_,i)=>i);
  $('tDetail').hidden=true;
  $('pyth').innerHTML='<tr><th>×</th>'+R.map(b=>`<th>${b}</th>`).join('')+'</tr>'+R.map(a=>`<tr><th data-row="${a}">${a}</th>`+R.map(b=>{const l=factLevel(a,b),K=Math.min(a,b)+'x'+Math.max(a,b),n=Math.min(need(K),save.run?.[K]||0),cl=(a===b?'dg':'')+(n>=need(K)?' ok':'');return `<td data-a="${a}" data-b="${b}" style="background:${l<0?'#f4ecdc':TCOL[l]}"${cl.trim()?` class="${cl.trim()}"`:''}>${a*b}${n?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</td>`}).join('')+'</tr>').join('');
