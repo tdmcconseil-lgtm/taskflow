@@ -140,7 +140,7 @@ cat sauvegarde-AAAA-MM-JJ.sql | docker compose -f docker-compose.prod.yml exec -
 | Adresse | Rôle |
 | --- | --- |
 | `project.getrida.com` | getRIDA Project (cette application) |
-| `getrida.com` | portail des applis (`portail/index.html`) et jeux éducatifs statiques (`portail/jeux/`, ex. `/jeux/soldats/`) ; toute autre adresse redirige (301) vers la même page sur `project.getrida.com` |
+| `getrida.com` | portail des applis (`portail/index.html`) et jeux éducatifs statiques (`portail/jeux/`, ex. `/jeux/soldats/`, `/jeux/sans-faute/`) ; toute autre adresse redirige (301) vers la même page sur `project.getrida.com` |
 | `compte.getrida.com` | compte commun (connexion unique), servi par Ma Copro |
 | `macopro.getrida.com` | Ma Copro |
 | `staging.getrida.com` | préproduction |
