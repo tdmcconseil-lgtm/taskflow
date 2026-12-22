@@ -8,10 +8,10 @@ var LV=['Échauffement','Mise en jambes','Réflexes','Brouillon','Méthode','End
 var BOSS_COURS=[['alg','eq'],['num'],['geom'],['pct'],['eq'],['fun','var'],['pro'],['alg','eq'],['vec','geo'],['fun','var']];
 var BADGES=[
  ['premier','Premier pas','Terminer une partie'],
- ['sansfaute','Sans faute','10 sur 10 à un niveau'],
+ ['sansfaute','Sans faute','15 sur 15 à un niveau'],
  ['enfeu','En feu','6 bonnes réponses d\'affilée'],
- ['eclair','Éclair','8 sur 10 ou mieux en moins de 2 minutes'],
- ['prudent','Tête froide','6 sur 10 ou mieux sans aucune mauvaise réponse'],
+ ['eclair','Éclair','12 sur 15 ou mieux en moins de 3 minutes'],
+ ['prudent','Tête froide','9 sur 15 ou mieux sans aucune mauvaise réponse'],
  ['assidu','Assidu','Jouer 3 jours de suite'],
  ['marathon','Marathon','Jouer 7 jours de suite'],
  ['revanche','Revanche prise','Corriger 10 erreurs en mode Revanche'],
@@ -22,6 +22,7 @@ var BADGES=[
  ['boss1','Premier boss','Gagner une médaille de boss'],
  ['boss5','Chasseur de boss','Gagner 5 médailles de boss'],
  ['boss10','Dix sur dix','Gagner les 10 médailles de boss']];
+var NQ=D.length,ST=[9,12,15]; /* une question par domaine ; seuils des étoiles */
 var S=null,G=null,cur=null,boss=null,t0=0;
 
 /* ---------- sauvegarde locale ---------- */
@@ -143,9 +144,9 @@ function choicesHtml(q){var h='<div class="choices" role="group" aria-label="Ré
 
 /* ---------- accueil ---------- */
 function goal(){
-  if(!S.games)return'Commence par le niveau 1 : dix questions à faire de tête.';
+  if(!S.games)return'Commence par le niveau 1 : quinze questions à faire de tête, une par domaine.';
   var u=S.unlocked,l;
-  if(!(S.stars[u]>=1))return'Objectif : 6 bonnes réponses sur 10 au niveau '+u+(u<10?' pour débloquer le niveau '+(u+1)+'.':' pour atteindre le sommet.');
+  if(!(S.stars[u]>=1))return'Objectif : '+ST[0]+' bonnes réponses sur '+NQ+' au niveau '+u+(u<10?' pour débloquer le niveau '+(u+1)+'.':' pour atteindre le sommet.');
   for(l=1;l<=10;l++)if((S.stars[l]||0)>=1&&!S.medals[l])return'Le boss du niveau '+l+' t\'attend : un problème complet, sans chrono, pour gagner sa médaille.';
   for(l=1;l<=10;l++){var s=S.stars[l]||0;if(l<=u&&s<3)return'Il te manque '+pl(3-s,'étoile','étoiles')+' au niveau '+l+'. Record à battre : '+fmt(S.best[l]||0)+' points.';}
   return'Trente étoiles et dix médailles. Il reste tes records à battre.';
@@ -162,7 +163,7 @@ function home(){
   for(var l=1;l<=10;l++){
     var open=l<=S.unlocked,st=S.stars[l]||0,rec=S.best[l],bossOpen=st>=1,med=!!S.medals[l];
     h+='<li class="lv'+(open?'':' locked')+'"><span class="n">'+l+'</span>'+
-       '<div class="nm"><b>'+LV[l-1]+'</b><small>'+(open?tier(l):'6 sur 10 au niveau '+(l-1)+' pour débloquer')+'</small></div>'+
+       '<div class="nm"><b>'+LV[l-1]+'</b><small>'+(open?tier(l):ST[0]+' sur '+NQ+' au niveau '+(l-1)+' pour débloquer')+'</small></div>'+
        '<div class="sc">'+stars(st)+'<small class="num">'+(rec!==undefined?'Record '+fmt(rec):open?'Pas encore joué':'')+'</small></div>'+
        '<div class="bt"><button class="btn'+(l===S.unlocked?' primary':'')+'" data-act="play" data-l="'+l+'"'+(open?'':' disabled')+'>'+(open?(rec!==undefined?'Rejouer':'Jouer'):'Verrouillé')+'</button>'+
        '<button class="btn bossbtn'+(med?' won':'')+'" data-act="boss" data-l="'+l+'"'+(bossOpen?'':' disabled')+' title="'+(bossOpen?'Problème de fin de niveau':'Une étoile au niveau '+l+' pour affronter le boss')+'">'+(med?'Boss ◆':'Boss')+'</button></div></li>';
@@ -175,12 +176,12 @@ function home(){
   D.forEach(function(d){h+='<button class="btn fiche" data-act="cours" data-d="'+d.id+'">'+d.name+'</button>';});
   h+='</div></section>';
   h+='<section><h2>Règles du jeu</h2><ul class="rules">'+
-     '<li>Une partie compte 10 questions, tirées parmi les '+D.length+' domaines, en priorité dans ceux que tu maîtrises le moins. Aux niveaux 1 à 3, tout se fait de tête.</li>'+
+     '<li>Une partie compte '+NQ+' questions : une par domaine, dans un ordre tiré au hasard. Aux niveaux 1 à 3, tout se fait de tête.</li>'+
      '<li><b>Bonne réponse</b> : tu gagnes la valeur de la question, plus un bonus de vitesse.</li>'+
      '<li><b>Série</b> : 3 bonnes réponses d\'affilée doublent les points, 6 les triplent.</li>'+
      '<li><b>Mauvaise réponse</b> : tu perds la moitié de la valeur de la question et la série repart de zéro.</li>'+
      '<li><b>En cas de doute</b> : ouvre le cours, ou passe la question (0 point).</li>'+
-     '<li><b>Étoiles</b> : 6 sur 10 débloquent le niveau suivant, 8 sur 10 donnent deux étoiles, 10 sur 10 en donnent trois.</li>'+
+     '<li><b>Étoiles</b> : '+ST[0]+' sur '+NQ+' débloquent le niveau suivant, '+ST[1]+' sur '+NQ+' donnent deux étoiles, '+ST[2]+' sur '+NQ+' en donnent trois.</li>'+
      '<li><b>Boss</b> : avec une étoile, tu peux affronter le boss du niveau, un problème en plusieurs questions, sans chrono. Chaque question vaut double. La médaille demande un sans-faute.</li></ul></section>';
   h+='<section><h2>Profil par domaine</h2><ul class="prof">';
   D.forEach(function(d){var a=S.dom[d.id]||[0,0],rt=a[1]?Math.round(a[0]/a[1]*100):0;
@@ -194,13 +195,8 @@ function home(){
 }
 
 /* ---------- partie ---------- */
-function pickDomains(){
-  var arr=D.map(function(d){var a=S.dom[d.id]||[0,0],rate=a[1]?a[0]/a[1]:.5;return[d.id,(1-rate)+(a[1]<5?.6:0)+Math.random()*.7];});
-  arr.sort(function(x,y){return y[1]-x[1];});
-  return arr.slice(0,10).map(function(x){return x[0];});
-}
 function startLevel(l){
-  var items=shuffle(pickDomains().map(function(id){return{d:id,l:l,seed:seed()};}));
+  var items=shuffle(D.map(function(d){return{d:d.id,l:l,seed:seed()};}));
   G={mode:'level',level:l,items:items,i:0,score:0,streak:0,maxStreak:0,good:0,res:[],ans:null,time:0};showQ();
 }
 function startRev(){
@@ -314,7 +310,7 @@ function finishBoss(){
 /* ---------- fin de partie ---------- */
 function touchDay(){var t=day(0);if(S.last!==t){S.days=S.last===day(1)?S.days+1:1;S.last=t;}}
 function newBadges(isLv){
-  var md=medalsTotal(),c={premier:G.mode!=='boss',sansfaute:isLv&&G.good===10,enfeu:G.maxStreak>=6,eclair:isLv&&G.good>=8&&G.time<120,prudent:G.mode!=='boss'&&G.good>=6&&G.res.indexOf(-1)<0,
+  var md=medalsTotal(),c={premier:G.mode!=='boss',sansfaute:isLv&&G.good>=ST[2],enfeu:G.maxStreak>=6,eclair:isLv&&G.good>=ST[1]&&G.time<180,prudent:G.mode!=='boss'&&G.good>=(isLv?ST[0]:6)&&G.res.indexOf(-1)<0,
     assidu:S.days>=3,marathon:S.days>=7,revanche:S.revOK>=10,mi:(S.stars[5]||0)>=1,sommet:(S.stars[10]||0)>=1,constellation:starsTotal()>=20,
     terrain:D.every(function(d){return S.dom[d.id]&&S.dom[d.id][0]>=10;}),boss1:md>=1,boss5:md>=5,boss10:md>=10},out=[];
   BADGES.forEach(function(b){if(c[b[0]]&&!S.badges[b[0]]){S.badges[b[0]]=day(0);out.push(b);}});
@@ -323,7 +319,7 @@ function newBadges(isLv){
 function finish(){
   var l=G.level,isLv=G.mode==='level',n=G.items.length,st=0,prev,rec=false,unlock=false,bossNew=false,r0=rank(S.xp);
   if(isLv){
-    st=G.good>=10?3:G.good>=8?2:G.good>=6?1:0;prev=S.best[l];
+    st=G.good>=ST[2]?3:G.good>=ST[1]?2:G.good>=ST[0]?1:0;prev=S.best[l];
     if(prev===undefined||G.score>prev){S.best[l]=G.score;rec=prev!==undefined;}
     bossNew=st>=1&&!(S.stars[l]>=1);
     if(st>(S.stars[l]||0))S.stars[l]=st;
@@ -341,8 +337,8 @@ function finish(){
     else h+='<li>Record à battre : '+fmt(prev)+' points. Il t\'en a manqué '+fmt(prev-G.score)+'.</li>';
     if(unlock)h+='<li class="hlrow">Niveau '+(l+1)+' débloqué.</li>';
     if(bossNew)h+='<li class="hlrow">Boss du niveau '+l+' débloqué.</li>';
-    if(st===0)h+='<li>Il faut 6 bonnes réponses pour réussir ce niveau : encore '+(6-G.good)+'.</li>';
-    else if(st<3)h+='<li>Prochaine étoile à '+(st===1?8:10)+' bonnes réponses sur 10.</li>';
+    if(st===0)h+='<li>Il faut '+ST[0]+' bonnes réponses pour réussir ce niveau : encore '+(ST[0]-G.good)+'.</li>';
+    else if(st<3)h+='<li>Prochaine étoile à '+ST[st]+' bonnes réponses sur '+NQ+'.</li>';
   }
   h+='<li>'+(gain?'+'+fmt(gain)+' XP':'Pas d\'XP cette fois : le score n\'est pas positif')+(r1>r0?' · nouveau rang : <b>'+RANKS[r1][1]+'</b>':'')+'</li>';
   nb.forEach(function(b){h+='<li class="hlrow">Badge gagné : <b>'+b[1]+'</b></li>';});
