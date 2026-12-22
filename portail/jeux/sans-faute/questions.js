@@ -375,24 +375,42 @@ var DOMAINS=[
   {id:'var',name:'Variations et signes'},{id:'geo',name:'Repérage et droites'},{id:'vec',name:'Vecteurs'},
   {id:'sta',name:'Stats et probabilités'}];
 
+function finalize(q){
+  if(!q)return null;
+  var ch=[q.good];
+  for(var i=0;i<q.bads.length&&ch.length<4;i++){var b=q.bads[i];if(b&&ch.indexOf(b)<0)ch.push(b);}
+  if(ch.length<4)return null;
+  var order=shuf(ch);
+  return{q:q.q,choices:order,answer:order.indexOf(q.good),expl:q.e,chk:q.chk,fig:q.fig||'',code:q.code||''};
+}
 function make(d,l,seed){
   for(var k=0;k<60;k++){
-    var s=(seed+k*7919)>>>0,q=null;
+    var s=(seed+k*7919)>>>0,q=null,out=null;
     rnd=rngFrom(s);
-    try{q=GEN[d][l-1]();}catch(err){q=null;}
-    if(!q)continue;
-    var ch=[q.good];
-    for(var i=0;i<q.bads.length&&ch.length<4;i++){var b=q.bads[i];if(b&&ch.indexOf(b)<0)ch.push(b);}
-    if(ch.length<4)continue;
-    var order=shuf(ch);
+    try{q=GEN[d][l-1]();out=finalize(q);}catch(err){out=null;}
+    if(!out)continue;
     rnd=Math.random;
-    return{d:d,l:l,seed:s,q:q.q,choices:order,answer:order.indexOf(q.good),expl:q.e,chk:q.chk};
+    out.d=d;out.l=l;out.seed=s;
+    return out;
   }
   rnd=Math.random;
   return null;
 }
-
-var api={DOMAINS:DOMAINS,make:make};
+/* Problèmes « boss » : une liste d'étapes liées, tirées avec la même graine. */
+var BOSS=[];
+function makeBoss(l,seed){
+  for(var k=0;k<60;k++){
+    var s=(seed+k*7919)>>>0,b=null,steps=[],ok=true;
+    rnd=rngFrom(s);
+    try{b=BOSS[l-1]();for(var i=0;i<b.steps.length;i++){var f=finalize(b.steps[i]);if(!f){ok=false;break;}steps.push(f);}}catch(err){ok=false;}
+    if(!ok||!b)continue;
+    rnd=Math.random;
+    return{l:l,seed:s,title:b.title,format:b.format,intro:b.intro,lines:b.lines||[],steps:steps};
+  }
+  rnd=Math.random;
+  return null;
+}
+var api={DOMAINS:DOMAINS,make:make,makeBoss:makeBoss,BOSS:BOSS,GEN:GEN,_:{rand:function(){return rnd();},seed:function(x){rnd=rngFrom(x);},finalize:finalize,R:R,P:P,NZ:NZ,shuf:shuf,gcd:gcd,F:F,I:I,fadd:fadd,fsub:fsub,fmul:fmul,fdiv:fdiv,fval:fval,num:num,fl:fl,fr:fr,par:par,sg:sg,mono:mono,st:st,lin:lin,poly:poly,pt:pt,ptF:ptF,vec:vec,V:V,setF:setF,pc:pc,pcu:pcu,eur:eur,Q:Q,numQ:numQ,frQ:frQ,vQ:vQ,vcol:vcol,ivs:ivs,isPrime:isPrime}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.QCM=api;
 })(typeof window!=='undefined'?window:globalThis);
