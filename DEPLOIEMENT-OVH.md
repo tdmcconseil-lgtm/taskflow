@@ -145,6 +145,8 @@ cat sauvegarde-AAAA-MM-JJ.sql | docker compose -f docker-compose.prod.yml exec -
 | `macopro.getrida.com` | Ma Copro |
 | `staging.getrida.com` | préproduction |
 
+**Progression des jeux.** Les jeux restent des pages statiques, jouables sans compte (la progression est alors gardée dans le navigateur). Le jeu Sans faute propose de se connecter avec le compte getRIDA : la progression est alors enregistrée dans la base de cette application (table `GameProgress`, une ligne par personne et par jeu) et suit le joueur d'un appareil à l'autre. Le jeu (sur `getrida.com`) appelle `project.getrida.com/api/jeux/progress` ; la connexion passe par `project.getrida.com/jeux/connexion`, la déconnexion par `/jeux/deconnexion`. Rien à configurer : l'adresse du portail est déduite d'`APP_URL` (`GAMES_ORIGIN` pour la fixer autrement). Un compte créé depuis un jeu est un compte getRIDA ordinaire, sans espace de travail ni abonnement.
+
 Passage de `getrida.com` à `project.getrida.com` (une fois) :
 
 1. DNS OVH : enregistrements **A** `project` et `compte` → IP du VPS (comme `macopro`).
