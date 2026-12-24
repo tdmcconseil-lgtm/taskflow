@@ -2,63 +2,30 @@
 //  - GET ?game=<jeu>                 → { user: { id, firstName }, data, updatedAt }
 //  - PUT ?game=<jeu> { data, base }  → { updatedAt }
 //
-// La page du jeu est servie par le portail (getrida.com) et appelle cette API sur
-// project.getrida.com : même site, autre origine. Le cookie de session (SameSite=Lax)
-// accompagne donc la requête, à condition que la réponse l'autorise (CORS avec
-// identifiants, limité à l'origine du portail).
+// Appelée par portail/jeux/compte.js, chargé par chaque jeu. Sans session : 401,
+// et la page du jeu reste masquée derrière « Se connecter ».
 //
-// Sans session : 401. Le jeu continue alors à enregistrer dans le navigateur.
+// `data` est l'état du jeu tel qu'il le garde dans le navigateur : il est stocké
+// sans être interprété (un objet JSON, de taille bornée).
 //
 // Écritures concurrentes (deux appareils) : `base` est le `updatedAt` que l'appareil
 // a lu en dernier. S'il ne correspond plus à la ligne en base, l'écriture est
-// refusée (409) avec la progression actuelle : le jeu fusionne puis réessaie.
+// refusée (409) avec la progression actuelle : le jeu fusionne ou reprend celle
+// de la base, puis réessaie.
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth/session";
-import { appUrl } from "@/lib/urls";
-import { gamesOrigin, parseGame, type GameSlug } from "@/lib/jeux";
+import { parseGame, type GameSlug } from "@/lib/jeux";
+import {
+  currentPlayer,
+  gamesJson as json,
+  gamesOriginAllowed,
+  gamesPreflight,
+} from "@/lib/jeux-http";
 import type { Prisma } from "@/generated/prisma/client";
 
 export const dynamic = "force-dynamic";
 
 // L'état d'un jeu pèse quelques kilo-octets ; au-delà, ce n'est pas un jeu qui écrit.
-const MAX_BODY_CHARS = 32 * 1024;
-
-function responseHeaders(request: Request): Record<string, string> {
-  const headers: Record<string, string> = { "cache-control": "no-store", vary: "Origin" };
-  const origin = request.headers.get("origin");
-  if (origin && origin === gamesOrigin()) {
-    headers["access-control-allow-origin"] = origin;
-    headers["access-control-allow-credentials"] = "true";
-  }
-  return headers;
-}
-
-function json(request: Request, body: unknown, status = 200): Response {
-  return Response.json(body, { status, headers: responseHeaders(request) });
-}
-
-// Une écriture venant d'un navigateur porte l'en-tête Origin : on n'accepte que
-// le portail des jeux et l'application elle-même.
-function originAllowed(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  let app = "";
-  try {
-    app = new URL(appUrl()).origin;
-  } catch {
-    app = "";
-  }
-  return origin === gamesOrigin() || origin === app;
-}
-
-async function currentPlayer() {
-  const session = await getSession();
-  if (!session) return null;
-  return prisma.user.findUnique({
-    where: { id: session.userId },
-    select: { id: true, firstName: true },
-  });
-}
+const MAX_BODY_CHARS = 60 * 1024;
 
 function progressOf(userId: string, game: GameSlug) {
   return prisma.gameProgress.findUnique({
@@ -73,15 +40,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 
 // Pré-vérification CORS (le PUT en JSON n'est pas une requête « simple »).
 export function OPTIONS(request: Request) {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      ...responseHeaders(request),
-      "access-control-allow-methods": "GET, PUT, OPTIONS",
-      "access-control-allow-headers": "content-type, accept",
-      "access-control-max-age": "600",
-    },
-  });
+  return gamesPreflight(request, "GET, PUT, OPTIONS");
 }
 
 export async function GET(request: Request) {
@@ -100,7 +59,7 @@ export async function GET(request: Request) {
 }
 
 export async function PUT(request: Request) {
-  if (!originAllowed(request)) return json(request, { error: "origin" }, 403);
+  if (!gamesOriginAllowed(request)) return json(request, { error: "origin" }, 403);
 
   const game = parseGame(new URL(request.url).searchParams.get("game"));
   if (!game) return json(request, { error: "game" }, 400);
@@ -116,7 +75,7 @@ export async function PUT(request: Request) {
   } catch {
     return json(request, { error: "body" }, 400);
   }
-  if (!isPlainObject(payload) || !isPlainObject(payload.data) || payload.data.v !== 1) {
+  if (!isPlainObject(payload) || !isPlainObject(payload.data)) {
     return json(request, { error: "body" }, 400);
   }
   const data = payload.data as Prisma.InputJsonObject;

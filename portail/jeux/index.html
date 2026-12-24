@@ -7,6 +7,8 @@
 <meta name="description" content="Les jeux éducatifs getRIDA : Soldats multiplicateurs et Sans faute.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/portail/getrida-logo.svg" type="image/svg+xml">
+<script src="/jeux/compte.js?v=1"></script>
+<script>JeuxCompte.init({page:'accueil'})</script>
 <style>
   :root { --ink:#18181b; --muted:#52525b; --line:#e4e4e7; --bg:#fafafa; --brand:#4f46e5; }
   @media (prefers-color-scheme: dark) { :root { --ink:#f4f4f5; --muted:#a1a1aa; --line:#27272a; --bg:#09090b; } .card { background:#18181b !important; } .logo { filter: invert(1) hue-rotate(180deg); } }
@@ -23,6 +25,8 @@
   .card p { margin:0; color:var(--muted); line-height:1.5; }
   .go { margin-top:auto; color:var(--brand); font-weight:600; }
   .mark { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; }
+  .compte { margin-top: 28px; color: var(--muted); font-size: .95rem; }
+  .compte a { color: var(--brand); font-weight: 600; margin-left: 6px; }
   footer { margin-top: 40px; color: var(--muted); font-size: .9rem; }
 </style>
 </head>
@@ -30,7 +34,7 @@
 <main>
   <img class="logo" src="/portail/getrida-logo.svg" alt="getRIDA">
   <h1>Les jeux getRIDA</h1>
-  <p class="lead">Des jeux gratuits pour s’entraîner en maths, sans compte ni inscription.</p>
+  <p class="lead">Des jeux gratuits pour s’entraîner en maths. Ta progression est enregistrée dans ton compte getRIDA.</p>
   <div class="grid">
     <a class="card" href="/jeux/soldats/">
       <span class="mark" style="background:#B45309" aria-hidden="true">
@@ -49,6 +53,7 @@
       <span class="go">Jouer →</span>
     </a>
   </div>
+  <p class="compte" data-jc-compte></p>
   <footer>getRIDA · <a href="mailto:contact@getrida.com" style="color:inherit">contact@getrida.com</a></footer>
 </main>
 </body>
