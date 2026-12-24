@@ -3,23 +3,36 @@
 // Les jeux sont des pages statiques servies par Caddy depuis le dossier portail/
 // (voir Caddyfile) : ils ne font pas partie de cette application. Elle leur rend
 // un seul service, l'enregistrement de la progression dans le compte getRIDA :
+//   - /api/jeux/session    qui est connecté (page des jeux) ;
 //   - /api/jeux/progress   lecture et écriture de la progression (appelée par le jeu) ;
 //   - /jeux/connexion      connexion par le compte commun, puis retour au jeu ;
 //   - /jeux/deconnexion    déconnexion, puis retour au jeu.
-// Le jeu reste jouable sans compte : il enregistre alors dans le navigateur.
+// La connexion est exigée par les pages elles-mêmes (portail/jeux/compte.js),
+// qui restent masquées tant que /api/jeux/… répond 401.
 
 import { appUrl } from "@/lib/urls";
 
-// Liste fermée des jeux qui enregistrent leur progression : identifiant → chemin
-// de la page du jeu sur le portail.
+// Jeux qui enregistrent leur progression en base (liste fermée) : identifiant →
+// chemin de la page du jeu sur le portail.
 const GAMES = {
   "sans-faute": "/jeux/sans-faute/",
+  soldats: "/jeux/soldats/",
 } as const;
 
 export type GameSlug = keyof typeof GAMES;
 
 export function parseGame(value: string | null | undefined): GameSlug | null {
   return value && Object.hasOwn(GAMES, value) ? (value as GameSlug) : null;
+}
+
+// Pages du portail vers lesquelles la connexion et la déconnexion savent revenir :
+// la page qui liste les jeux (« accueil ») et chaque jeu. Jamais une adresse libre.
+const PAGES = { accueil: "/jeux/", ...GAMES } as const;
+
+export type GamePage = keyof typeof PAGES;
+
+export function parsePage(value: string | null | undefined): GamePage | null {
+  return value && Object.hasOwn(PAGES, value) ? (value as GamePage) : null;
 }
 
 // Origine du portail qui héberge les jeux. En production l'application est sur
@@ -39,12 +52,12 @@ export function gamesOrigin(): string {
   return "https://getrida.com";
 }
 
-/** Adresse publique de la page d'un jeu. */
-export function gameUrl(game: GameSlug): string {
-  return `${gamesOrigin()}${GAMES[game]}`;
+/** Adresse publique d'une page des jeux (accueil ou jeu). */
+export function pageUrl(page: GamePage): string {
+  return `${gamesOrigin()}${PAGES[page]}`;
 }
 
-/** Page qui liste les jeux (repli quand le jeu demandé est inconnu). */
+/** Page qui liste les jeux (repli quand la page demandée est inconnue). */
 export function gamesHomeUrl(): string {
-  return `${gamesOrigin()}/jeux/`;
+  return pageUrl("accueil");
 }

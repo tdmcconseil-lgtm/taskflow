@@ -26,8 +26,11 @@ project.{$DOMAIN} {
 		root * /srv
 		file_server
 	}
-	# Jeux éducatifs (pages statiques, dossier portail/jeux/), accessibles sans
-	# connexion. Ils ne sont pas liés depuis le portail : on y accède par
+	# Jeux éducatifs (pages statiques, dossier portail/jeux/). La connexion au
+	# compte getRIDA est exigée par les pages elles-mêmes (portail/jeux/compte.js),
+	# pas par Caddy : les fichiers restent servis à tous, mais les pages restent
+	# masquées tant que la personne n'est pas connectée.
+	# Ils ne sont pas liés depuis le portail : on y accède par
 	# getrida.com/jeux/ (page qui liste les jeux), puis getrida.com/jeux/soldats/
 	# et getrida.com/jeux/sans-faute/ (sans « / » final → redirigé).
 	redir /jeux /jeux/ permanent

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { gamesHomeUrl, parseGame } from "@/lib/jeux";
+import { gamesHomeUrl, parsePage } from "@/lib/jeux";
 
 // Déconnexion depuis un jeu du portail : même déconnexion que partout ailleurs
 // (/logout : session de l'application et compte commun), puis retour au jeu par
@@ -9,7 +9,7 @@ import { gamesHomeUrl, parseGame } from "@/lib/jeux";
 export const dynamic = "force-dynamic";
 
 export function GET(request: NextRequest) {
-  const game = parseGame(request.nextUrl.searchParams.get("jeu"));
+  const game = parsePage(request.nextUrl.searchParams.get("jeu"));
   const location = game
     ? `/logout?next=${encodeURIComponent(`/jeux/retour?jeu=${game}`)}`
     : gamesHomeUrl();

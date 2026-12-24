@@ -28,7 +28,7 @@ var S=null,G=null,cur=null,boss=null,t0=0;
 /* ---------- sauvegarde locale ---------- */
 function fresh(){return{v:1,xp:0,best:{},stars:{},medals:{},unlocked:1,dom:{},badges:{},misses:[],days:0,last:'',games:0,revOK:0};}
 function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1)return Object.assign(fresh(),r);}catch(e){}return null;}
-function persist(){saveLocal();Sync.push();}
+function persist(){saveLocal();}
 
 /* ---------- compte getRIDA : la progression suit le joueur d'un appareil à l'autre ---------- */
 function mergeMax(a,b){var o={},k;a=a||{};b=b||{};for(k in a)o[k]=a[k];for(k in b)if(o[k]===undefined||b[k]>o[k])o[k]=b[k];return o;}
@@ -45,76 +45,26 @@ function merge(a,b){
   o.misses=(a.misses||[]).slice();
   (b.misses||[]).forEach(function(x){if(!o.misses.some(function(y){return y[0]===x[0]&&y[1]===x[1]&&y[2]===x[2];}))o.misses.push(x);});
   if(o.misses.length>40)o.misses=o.misses.slice(o.misses.length-40);
-  if(a.owner)o.owner=a.owner;
   return o;
 }
-function stable(o){
-  if(o===null||typeof o!=='object')return JSON.stringify(o===undefined?null:o);
-  if(Array.isArray(o))return'['+o.map(stable).join(',')+']';
-  return'{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+stable(o[k]);}).join(',')+'}';
-}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-var Sync={api:null,state:'off',user:null,base:null,timer:0,busy:false,again:false,
-  init:function(){
-    var h=location.hostname;
-    if(h==='getrida.com'||h==='www.getrida.com')this.api='https://project.getrida.com';
-    else if(h==='project.getrida.com'||h==='staging.getrida.com')this.api='';
-    if(this.api===null)return;
-    this.pull();
-  },
-  url:function(){return this.api+'/api/jeux/progress?game='+GAME;},
-  pull:function(){
-    var self=this;
-    fetch(this.url(),{credentials:'include',headers:{Accept:'application/json'}}).then(function(r){
-      if(r.status===401){self.state='guest';refreshAccount();return;}
-      if(!r.ok)throw new Error('http');
-      return r.json().then(function(j){
-        self.state='user';self.user=j.user||{};self.base=j.updatedAt||null;
-        var uid=self.user.id||'',before=stable(S);
-        if(S.owner&&uid&&S.owner!==uid){
-          // Un autre compte a joué sur cet appareil : sa progression est rangée à part.
-          try{localStorage.setItem(KEY+':'+S.owner,JSON.stringify(S));}catch(e){}
-          var mine=null;try{mine=JSON.parse(localStorage.getItem(KEY+':'+uid));}catch(e){}
-          S=mine&&mine.v===1?Object.assign(fresh(),mine):fresh();
-        }
-        S=merge(S,j.data);if(uid)S.owner=uid;
-        saveLocal();
-        if(!j.data||stable(j.data)!==stable(S))self.push();
-        if(!G&&stable(S)!==before)home();else refreshAccount();
-      });
-    }).catch(function(){self.state='off';refreshAccount();});
-  },
-  push:function(){
-    if(this.state!=='user')return;
-    var self=this;clearTimeout(this.timer);
-    this.timer=setTimeout(function(){self.send(0);},1500);
-  },
-  send:function(tries){
-    var self=this,conflict=false;
-    if(this.state!=='user')return;
-    if(this.busy){this.again=true;return;}
-    this.busy=true;
-    fetch(this.url(),{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({data:S,base:this.base})}).then(function(r){
-      if(r.status===401){self.state='guest';refreshAccount();return null;}
-      if(r.status===409)return r.json().then(function(j){
-        // Un autre appareil a enregistré entre-temps : on réunit les deux progressions, puis on renvoie.
-        var o=S.owner;S=merge(S,j.data);if(o)S.owner=o;self.base=j.updatedAt||null;saveLocal();conflict=true;
-      });
-      if(r.ok)return r.json().then(function(j){if(j&&j.updatedAt)self.base=j.updatedAt;});
-      return null;
-    }).catch(function(){}).then(function(){
-      self.busy=false;
-      if(conflict&&tries<2)self.send(tries+1);
-      else if(self.again){self.again=false;self.send(0);}
-    });
-  },
-  loginUrl:function(){return this.api+'/jeux/connexion?jeu='+GAME;},
-  logoutUrl:function(){return this.api+'/jeux/deconnexion?jeu='+GAME;}
-};
-function accountHtml(){
-  if(Sync.state==='user')return'<span>Connecté'+(Sync.user&&Sync.user.firstName?' : <b>'+esc(Sync.user.firstName)+'</b>':'')+'. Ta progression est enregistrée dans ton compte getRIDA.</span><a class="link" href="'+Sync.logoutUrl()+'">Se déconnecter</a>';
-  if(Sync.state==='guest')return'<span>Connecte-toi pour retrouver ta progression sur tous tes appareils.</span><a class="btn" href="'+Sync.loginUrl()+'">Se connecter</a>';
-  return'<span>Progression enregistrée dans ce navigateur, sur cet appareil.</span>';
+/* ---------- compte getRIDA ----------
+   Sur getrida.com, compte.js (chargé avant le jeu) impose la connexion et tient la clé locale du jeu
+   à l'image de la base : voir portail/jeux/compte.js. Ailleurs (aperçu, essais), le jeu enregistre
+   simplement dans le navigateur. */
+var JC=window.JeuxCompte&&window.JeuxCompte.active?window.JeuxCompte:null;
+function accountHtml(){return JC?JC.accountHtml():'<span>Progression enregistrée dans ce navigateur, sur cet appareil.</span>';}
+function initCompte(){
+  if(!JC)return;
+  try{
+    // Version précédente du jeu : la progression locale portait son compte dans « owner ».
+    if(S.owner&&!localStorage.getItem(KEY+'.compte'))localStorage.setItem(KEY+'.compte',JSON.stringify({u:S.owner,b:null,d:1}));
+    Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});
+  }catch(e){}
+  if(S.owner){delete S.owner;saveLocal();}
+  JC.init({page:'sans-faute',key:KEY,
+    merge:function(local,base){var m=merge(Object.assign(fresh(),local),base);delete m.owner;return m;},
+    onReplace:function(d){S=d&&d.v===1?Object.assign(fresh(),d):fresh();delete S.owner;if(!G)home();}});
 }
 function refreshAccount(){var el=document.getElementById('account');if(el)el.innerHTML=accountHtml();}
 
@@ -190,7 +140,7 @@ function home(){
   h+='<section><h2>Badges</h2><ul class="badges">';
   BADGES.forEach(function(b){var on=!!S.badges[b[0]];h+='<li class="'+(on?'on':'off')+'"><b>'+b[1]+'</b><small>'+b[2]+'</small></li>';});
   h+='</ul></section>';
-  h+='<footer class="foot"><div class="account" id="account">'+accountHtml()+'</div><button class="link" data-act="reset">Effacer la progression</button></footer>';
+  h+='<footer class="foot"><div class="account" id="account" data-jc-compte>'+accountHtml()+'</div><button class="link" data-act="reset">Effacer la progression</button></footer>';
   app.innerHTML=h;window.scrollTo(0,0);
 }
 
@@ -387,7 +337,7 @@ document.addEventListener('click',function(e){
   else if(act==='cours')openCours(b.getAttribute('data-d'));
   else if(act==='closecours')closeCours();
   else if(act==='quit')arm(b,'Quitter sans finir ?',home);
-  else if(act==='reset')arm(b,'Confirmer l\'effacement',function(){var o=S.owner;S=fresh();if(o)S.owner=o;persist();home();});
+  else if(act==='reset')arm(b,'Confirmer l\'effacement',function(){S=fresh();persist();home();});
 });
 document.addEventListener('keydown',function(e){
   if(!sheet.hidden){if(e.key==='Escape')closeCours();return;}
@@ -402,7 +352,7 @@ function start(d){
   if(d.game&&d.game.mode==='boss'){G=d.game;if(G.ans){G.i++;G.ans=null;}if(G.i>=G.n){boss=QCM.makeBoss(G.level,G.seed);if(boss)finishBoss();else home();}else showBoss();}
   else if(d.game&&d.game.items&&d.game.items.length){G=d.game;if(G.ans){G.i++;G.ans=null;}if(G.i>=G.items.length)finish();else showQ();}
   else home();
-  Sync.init();
+  initCompte();
 }
 var hot=window.claude&&window.claude.hot;
 try{if(hot&&hot.snapshot)hot.snapshot(function(){return{save:S,game:G};});}catch(e){}
