@@ -26,7 +26,7 @@ var NQ=D.length,ST=[9,12,15]; /* une question par domaine ; seuils des étoiles 
 var S=null,G=null,cur=null,boss=null,t0=0;
 
 /* ---------- sauvegarde locale ---------- */
-function fresh(){return{v:1,xp:0,best:{},stars:{},medals:{},unlocked:1,dom:{},badges:{},misses:[],days:0,last:'',games:0,revOK:0};}
+function fresh(){return{v:1,xp:0,best:{},stars:{},medals:{},unlocked:1,dom:{},badges:{},misses:[],runs:{},days:0,last:'',games:0,revOK:0};}
 function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1)return Object.assign(fresh(),r);}catch(e){}return null;}
 function persist(){saveLocal();}
 
@@ -42,6 +42,7 @@ function merge(a,b){
   for(k in db)if(!o.dom[k]||db[k][1]>o.dom[k][1])o.dom[k]=db[k].slice();
   var ba=a.badges||{},bb=b.badges||{};for(k in ba)o.badges[k]=ba[k];for(k in bb)if(!o.badges[k])o.badges[k]=bb[k];
   var newer=(b.last||'')>(a.last||'')?b:a;o.last=newer.last||'';o.days=newer.days||0;
+  var ra=a.runs||{},rb=b.runs||{};for(k in ra)o.runs[k]=ra[k];for(k in rb)if(!o.runs[k]||(rb[k].i||0)>(o.runs[k].i||0))o.runs[k]=rb[k];
   o.misses=(a.misses||[]).slice();
   (b.misses||[]).forEach(function(x){if(!o.misses.some(function(y){return y[0]===x[0]&&y[1]===x[1]&&y[2]===x[2];}))o.misses.push(x);});
   if(o.misses.length>40)o.misses=o.misses.slice(o.misses.length-40);
@@ -94,6 +95,7 @@ function choicesHtml(q){var h='<div class="choices" role="group" aria-label="Ré
 
 /* ---------- accueil ---------- */
 function goal(){
+  for(var k=1;k<=10;k++){var rn=runOf(k);if(rn)return'Partie en cours au niveau '+k+' : il te reste '+pl(rn.items.length-rn.i,'question','questions')+'.';}
   if(!S.games)return'Commence par le niveau 1 : quinze questions à faire de tête, une par domaine.';
   var u=S.unlocked,l;
   if(!(S.stars[u]>=1))return'Objectif : '+ST[0]+' bonnes réponses sur '+NQ+' au niveau '+u+(u<10?' pour débloquer le niveau '+(u+1)+'.':' pour atteindre le sommet.');
@@ -111,11 +113,11 @@ function home(){
   h+='<p class="goal">'+goal()+'</p>';
   h+='<section><h2>Niveaux</h2><ol class="levels">';
   for(var l=1;l<=10;l++){
-    var open=l<=S.unlocked,st=S.stars[l]||0,rec=S.best[l],bossOpen=st>=1,med=!!S.medals[l];
+    var open=l<=S.unlocked,st=S.stars[l]||0,rec=S.best[l],bossOpen=st>=1,med=!!S.medals[l],run=open?runOf(l):null;
     h+='<li class="lv'+(open?'':' locked')+'"><span class="n">'+l+'</span>'+
-       '<div class="nm"><b>'+LV[l-1]+'</b><small>'+(open?tier(l):ST[0]+' sur '+NQ+' au niveau '+(l-1)+' pour débloquer')+'</small></div>'+
+       '<div class="nm"><b>'+LV[l-1]+'</b><small>'+(run?'En cours : '+run.i+' sur '+run.items.length+' · '+pl(run.res.filter(function(x){return x<0;}).length,'erreur','erreurs'):open?tier(l):ST[0]+' sur '+NQ+' au niveau '+(l-1)+' pour débloquer')+'</small></div>'+
        '<div class="sc">'+stars(st)+'<small class="num">'+(rec!==undefined?'Record '+fmt(rec):open?'Pas encore joué':'')+'</small></div>'+
-       '<div class="bt"><button class="btn'+(l===S.unlocked?' primary':'')+'" data-act="play" data-l="'+l+'"'+(open?'':' disabled')+'>'+(open?(rec!==undefined?'Rejouer':'Jouer'):'Verrouillé')+'</button>'+
+       '<div class="bt"><button class="btn'+(l===S.unlocked||run?' primary':'')+'" data-act="play" data-l="'+l+'"'+(open?'':' disabled')+'>'+(open?(run?'Reprendre':rec!==undefined?'Rejouer':'Jouer'):'Verrouillé')+'</button>'+
        '<button class="btn bossbtn'+(med?' won':'')+'" data-act="boss" data-l="'+l+'"'+(bossOpen?'':' disabled')+' title="'+(bossOpen?'Problème de fin de niveau':'Une étoile au niveau '+l+' pour affronter le boss')+'">'+(med?'Boss ◆':'Boss')+'</button></div></li>';
   }
   h+='</ol></section>';
@@ -131,6 +133,7 @@ function home(){
      '<li><b>Série</b> : 3 bonnes réponses d\'affilée doublent les points, 6 les triplent.</li>'+
      '<li><b>Mauvaise réponse</b> : tu perds la moitié de la valeur de la question et la série repart de zéro.</li>'+
      '<li><b>En cas de doute</b> : ouvre le cours, ou passe la question (0 point).</li>'+
+     '<li><b>Partie interrompue</b> : tu peux quitter un niveau à tout moment. Ta partie est gardée, avec tes réponses, et tu la reprends où tu t\'étais arrêté.</li>'+
      '<li><b>Étoiles</b> : '+ST[0]+' sur '+NQ+' débloquent le niveau suivant, '+ST[1]+' sur '+NQ+' donnent deux étoiles, '+ST[2]+' sur '+NQ+' en donnent trois.</li>'+
      '<li><b>Boss</b> : avec une étoile, tu peux affronter le boss du niveau, un problème en plusieurs questions, sans chrono. Chaque question vaut double. La médaille demande un sans-faute.</li></ul></section>';
   h+='<section><h2>Profil par domaine</h2><ul class="prof">';
@@ -145,7 +148,27 @@ function home(){
 }
 
 /* ---------- partie ---------- */
-function startLevel(l){
+/* Une partie de niveau commencée est gardée dans la progression (S.runs) à chaque réponse :
+   on la reprend où on s'était arrêté, sur cet appareil ou un autre. */
+function runOf(l){
+  var r=S.runs&&S.runs[l];
+  if(!r||!Array.isArray(r.items)||!Array.isArray(r.res)||!(r.i>=1)||r.res.length!==r.i||r.i>r.items.length)return null;
+  for(var k=0;k<r.items.length;k++)if(!r.items[k]||!QCM.GEN[r.items[k][0]])return null;
+  return r;
+}
+function saveRun(){
+  if(!G||G.mode!=='level')return;
+  if(!S.runs)S.runs={};
+  S.runs[G.level]={items:G.items.map(function(it){return[it.d,it.seed];}),i:G.res.length,score:G.score,streak:G.streak,maxStreak:G.maxStreak,good:G.good,res:G.res.slice(),time:Math.round(G.time)};
+}
+function startLevel(l,restart){
+  var r=restart?null:runOf(l);
+  if(r){
+    G={mode:'level',level:l,items:r.items.map(function(x){return{d:x[0],l:l,seed:x[1]};}),i:r.i,score:r.score||0,streak:r.streak||0,maxStreak:r.maxStreak||0,good:r.good||0,res:r.res.slice(),ans:null,time:r.time||0};
+    if(G.i>=G.items.length)finish();else showQ();
+    return;
+  }
+  if(S.runs&&S.runs[l]){delete S.runs[l];persist();}
   var items=shuffle(D.map(function(d){return{d:d.id,l:l,seed:seed()};}));
   G={mode:'level',level:l,items:items,i:0,score:0,streak:0,maxStreak:0,good:0,res:[],ans:null,time:0};showQ();
 }
@@ -164,7 +187,7 @@ function showQ(){
   if(!cur){G.items.splice(G.i,1);if(G.i>=G.items.length)return finish();return showQ();}
   it.seed=cur.seed;
   var sp=speed(it.l),m=mult(G.streak),h='';
-  h+='<div class="hud"><button class="link" data-act="quit">Quitter</button><span class="where">'+(G.mode==='rev'?'Revanche · points doublés':'Niveau '+G.level+' · '+LV[G.level-1])+'</span><span class="score num" id="score">'+fmt(G.score)+' pts</span></div>';
+  h+='<div class="hud"><span class="hudl"><button class="link" data-act="quit">Quitter</button>'+(G.mode==='level'?'<button class="link" data-act="restart">Recommencer</button>':'')+'</span><span class="where">'+(G.mode==='rev'?'Revanche · points doublés':'Niveau '+G.level+' · '+LV[G.level-1])+'</span><span class="score num" id="score">'+fmt(G.score)+' pts</span></div>';
   h+=dots(G.items.length);
   h+='<div class="meta"><span class="chip">'+dname(it.d)+'</span>'+(G.mode==='rev'?'<span class="chip">Niveau '+it.l+'</span>':'')+'<span class="chip hl" id="mult"'+(m>1?'':' hidden')+'>Série ×'+m+'</span><span class="cnt num">Question '+(G.i+1)+' / '+G.items.length+'</span></div>';
   h+='<div class="timer" id="timer" style="--T:'+sp.T+'s" title="Bonus de vitesse"><i></i></div>';
@@ -200,7 +223,7 @@ function answer(i){
   var a=S.dom[it.d]||(S.dom[it.d]=[0,0]);a[1]++;if(ok)a[0]++;
   if(!ok){if(!S.misses.some(function(x){return sameMiss(x,it);})){S.misses.push([it.d,it.l,it.seed]);if(S.misses.length>40)S.misses.shift();}}
   else if(it.rev){S.misses=S.misses.filter(function(x){return!sameMiss(x,it);});S.revOK++;}
-  persist();
+  saveRun();persist();
   reveal(i,pts,ok,ok?m:1,G.i===G.items.length-1,'Question suivante');
 }
 function next(){
@@ -276,6 +299,7 @@ function finish(){
     if(st>=1&&l===S.unlocked&&l<10){S.unlocked=l+1;unlock=true;}
   }
   var gain=Math.max(0,G.score);S.xp+=gain;S.games++;touchDay();
+  if(isLv&&S.runs)delete S.runs[l];
   var nb=newBadges(isLv),r1=rank(S.xp);persist();
   var title=!isLv?'Revanche terminée':st===3?'Sans faute !':st===2?'Très solide':st===1?'Niveau réussi':'Presque';
   var h='<section class="card result"><p class="lbl">'+(isLv?'Niveau '+l+' · '+LV[l-1]:'Mode Revanche')+'</p><h2 class="big">'+title+'</h2>';
@@ -336,7 +360,8 @@ document.addEventListener('click',function(e){
   else if(act==='home')home();
   else if(act==='cours')openCours(b.getAttribute('data-d'));
   else if(act==='closecours')closeCours();
-  else if(act==='quit')arm(b,'Quitter sans finir ?',home);
+  else if(act==='quit'){if(G&&G.mode==='level')home();else arm(b,'Quitter sans finir ?',home);}
+  else if(act==='restart')arm(b,'Tout recommencer ?',function(){if(G)startLevel(G.level,true);});
   else if(act==='reset')arm(b,'Confirmer l\'effacement',function(){S=fresh();persist();home();});
 });
 document.addEventListener('keydown',function(e){
