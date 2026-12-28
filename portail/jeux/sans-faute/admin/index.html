@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sans faute — administration</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/portail/getrida-logo.svg" type="image/svg+xml">
+<!-- Consultation des dossiers des joueurs de Sans faute. Lecture seule.
+     L'accès est décidé par le serveur (project.getrida.com/api/jeux/admin/…, voir src/lib/jeux-admin.ts) :
+     cette page ne contient aucune donnée et n'affiche rien à qui n'y a pas droit. -->
+<script src="/jeux/compte.js?v=2"></script>
+<style>
+  :root { --ink:#18181b; --muted:#52525b; --line:#e4e4e7; --bg:#fafafa; --card:#fff; --brand:#4f46e5; --soft:#eef2ff; --good:#15803d; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f4f4f5; --muted:#a1a1aa; --line:#27272a; --bg:#09090b; --card:#18181b; --brand:#818cf8; --soft:#1e1b4b; --good:#4ade80; --warn:#fbbf24; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+  header.top { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; margin-bottom: 20px; }
+  h1 { font-size: 1.5rem; margin:0; letter-spacing:-0.01em; }
+  h2 { font-size: 1.2rem; margin: 0 0 4px; }
+  h3 { font-size: .8rem; text-transform: uppercase; letter-spacing:.06em; color:var(--muted); margin: 28px 0 10px; }
+  .tag { display:inline-block; padding:2px 10px; border-radius:999px; background:var(--soft); color:var(--brand); font-size:.8rem; font-weight:600; }
+  .who { color:var(--muted); font-size:.9rem; }
+  .who a, a.back { color:var(--brand); font-weight:600; text-decoration:none; }
+  .tiles { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-size:1.6rem; line-height:1.2; font-variant-numeric: tabular-nums; }
+  .tile span { color:var(--muted); font-size:.88rem; }
+  .search { display:flex; gap:10px; margin: 24px 0 12px; }
+  .search input { flex:1; min-width:0; padding:11px 14px; font: inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  .search input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .hint { color:var(--muted); font-size:.9rem; margin: 0 0 10px; }
+  .tablewrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:14px; }
+  table { width:100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 14px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  td.n, th.n { text-align:right; }
+  td.wrap { white-space:normal; }
+  tbody tr.row { cursor:pointer; }
+  tbody tr.row:hover, tbody tr.row:focus-visible { background:var(--soft); outline:none; }
+  .muted { color:var(--muted); }
+  .ok { color:var(--good); font-weight:600; }
+  .run { color:var(--warn); font-weight:600; }
+  .bar { display:inline-block; vertical-align:middle; width:90px; height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin-right:8px; }
+  .bar i { display:block; height:100%; background:var(--brand); }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0; list-style:none; }
+  .badges li { padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:.9rem; }
+  .badges li.off { opacity:.45; }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .id { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><h1>Sans faute — administration</h1><span class="tag">Consultation seule</span></div>
+    <div class="who" id="who"></div>
+  </header>
+  <div id="view"><p class="muted">Chargement…</p></div>
+</main>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
