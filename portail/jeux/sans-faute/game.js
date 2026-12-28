@@ -64,6 +64,9 @@ function initCompte(){
   }catch(e){}
   if(S.owner){delete S.owner;saveLocal();}
   JC.init({page:'sans-faute',key:KEY,
+    // Dès la première connexion, le joueur a un dossier en base, même s'il n'a pas encore joué.
+    onState:function(st){if(st==='user'){try{if(!localStorage.getItem(KEY))saveLocal();}catch(e){}}},
+    isEmpty:function(d){var k;if(!d||d.games>0||d.xp)return false;for(k in (d.dom||{}))return false;for(k in (d.runs||{}))return false;return !(d.misses&&d.misses.length);},
     merge:function(local,base){var m=merge(Object.assign(fresh(),local),base);delete m.owner;return m;},
     onReplace:function(d){S=d&&d.v===1?Object.assign(fresh(),d):fresh();delete S.owner;if(!G)home();}});
 }

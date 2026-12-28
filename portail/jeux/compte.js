@@ -22,11 +22,12 @@
  * Utilisation :
  *   <script src="/jeux/compte.js"></script>
  *   <script>JeuxCompte.init({ page: 'soldats', key: 'soldats-mult-v1' })</script>
- * Options : page (retour après connexion : accueil, sans-faute, soldats),
+ * Options : page (retour après connexion : accueil, sans-faute, soldats, sans-faute-admin),
  *   key (clé localStorage du jeu ; absente sur la page d'accueil),
  *   merge(local, base) (réunit deux progressions quand deux appareils jouent en
  *   même temps ; sans elle, la base l'emporte et la page se recharge),
  *   onReplace(data) (le jeu remplace son état en mémoire ; sans elle, rechargement),
+ *   isEmpty(data) (vrai si cette progression ne contient encore aucun résultat),
  *   onState(state) (check, guest, user, error).
  *
  * Hors des domaines getRIDA (aperçu, essais en local) : rien de tout cela, le jeu
@@ -38,7 +39,7 @@
   if (host === 'getrida.com' || host === 'www.getrida.com') api = 'https://project.getrida.com';
   else if (host === 'project.getrida.com' || host === 'staging.getrida.com') api = '';
 
-  var JC = window.JeuxCompte = { active: api !== null, state: api === null ? 'off' : 'check', user: null };
+  var JC = window.JeuxCompte = { active: api !== null, api: api, state: api === null ? 'off' : 'check', user: null };
   if (api === null) {
     JC.init = function () {};
     JC.accountHtml = function () { return '<span>Progression enregistrée dans ce navigateur, sur cet appareil.</span>'; };
@@ -156,11 +157,15 @@
       if (local) { local = null; if (!base) { setTag({ u: me, b: null, d: 0 }); refresh(null); return; } }
       t = null;
     }
-    if (base) {
+    // Un dossier ouvert mais vide (compte connecté sans avoir encore joué) ne compte pas comme des résultats.
+    var empty = function (d) { return !d || !!(cfg.isEmpty && cfg.isEmpty(d)); };
+    if (!empty(base)) {
       if (t && t.d) schedule(); // écritures de ce compte pas encore envoyées : on les envoie (conflit géré à l'envoi)
       else replaceLocal(base, j.updatedAt); // le compte a déjà des résultats : ceux du navigateur sont supprimés
-    } else if (local) {
-      setTag({ u: me, b: null, d: 1 }); send(); // rien en base : les résultats du navigateur deviennent ceux du compte
+    } else if (!empty(local)) {
+      setTag({ u: me, b: j.updatedAt || null, d: 1 }); send(); // rien en base : les résultats du navigateur deviennent ceux du compte
+    } else if (base) {
+      replaceLocal(base, j.updatedAt);
     } else {
       setTag({ u: me, b: null, d: 0 });
     }

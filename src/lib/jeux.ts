@@ -5,6 +5,7 @@
 // un seul service, l'enregistrement de la progression dans le compte getRIDA :
 //   - /api/jeux/session    qui est connecté (page des jeux) ;
 //   - /api/jeux/progress   lecture et écriture de la progression (appelée par le jeu) ;
+//   - /api/jeux/admin/…    consultation des dossiers des joueurs (réservée, lecture seule) ;
 //   - /jeux/connexion      connexion par le compte commun, puis retour au jeu ;
 //   - /jeux/deconnexion    déconnexion, puis retour au jeu.
 // La connexion est exigée par les pages elles-mêmes (portail/jeux/compte.js),
@@ -27,7 +28,12 @@ export function parseGame(value: string | null | undefined): GameSlug | null {
 
 // Pages du portail vers lesquelles la connexion et la déconnexion savent revenir :
 // la page qui liste les jeux (« accueil ») et chaque jeu. Jamais une adresse libre.
-const PAGES = { accueil: "/jeux/", ...GAMES } as const;
+const PAGES = {
+  accueil: "/jeux/",
+  ...GAMES,
+  // Consultation des dossiers des joueurs de Sans faute (réservée : voir src/lib/jeux-admin.ts).
+  "sans-faute-admin": "/jeux/sans-faute/admin/",
+} as const;
 
 export type GamePage = keyof typeof PAGES;
 
