@@ -5,8 +5,9 @@
  * Les valeurs affichées viennent de comptes d'utilisateurs et de l'état du jeu écrit par leur
  * navigateur : tout est échappé, et on n'y lit que des nombres et des textes courts.
  *
- * Le jeu se joue par classe (Seconde, Première) : la liste se consulte classe par classe, et le
- * dossier d'une personne réunit les classes où elle a joué.
+ * Le jeu se joue par matière et par classe (mathématiques de Seconde et de Première, physique-chimie
+ * de Seconde) : la liste se consulte classe par classe, et le dossier d'une personne réunit toutes
+ * celles où elle a joué.
  */
 (function () {
   'use strict';
@@ -14,10 +15,13 @@
   // Repris de game.js (noms affichés dans le jeu).
   var LEVELS = ['Échauffement', 'Mise en jambes', 'Réflexes', 'Brouillon', 'Méthode', 'Endurance', 'Pièges', 'Expert', 'Virtuose', 'Sommet'];
   var RANKS = [[0, 'Apprenti'], [3000, 'Calculateur'], [8000, 'Stratège'], [16000, 'Géomètre'], [28000, 'Algébriste'], [45000, 'Analyste'], [70000, 'Virtuose'], [100000, 'Maître'], [150000, 'Grand maître'], [220000, 'Légende']];
-  // Une classe = un jeu côté serveur (voir src/lib/jeux.ts), avec sa propre progression et ses propres domaines.
+  // Le jeu est rangé par matière, puis par classe. Une classe d'une matière = un jeu côté serveur
+  // (voir src/lib/jeux.ts), avec sa propre progression, ses propres domaines et, parfois, ses noms de rangs.
   var CLASSES = [
-    { id: 'seconde', nom: 'Seconde', game: 'sans-faute', domains: [['num', 'Calcul et arithmétique'], ['reel', 'Nombres réels'], ['pow', 'Puissances et racines'], ['alg', 'Calcul littéral'], ['eq', 'Équations, inéquations'], ['pct', 'Proportions et évolutions'], ['fun', 'Fonctions'], ['var', 'Variations et extremums'], ['geom', 'Géométrie'], ['geo', 'Repérage et droites'], ['vec', 'Vecteurs'], ['sta', 'Statistiques'], ['pro', 'Probabilités'], ['log', 'Logique et ensembles'], ['algo', 'Algorithmique']] },
-    { id: 'premiere', nom: 'Première spécialité', game: 'sans-faute-1re', domains: [['sui', 'Suites : générer et calculer'], ['sag', 'Suites arithmétiques et géométriques'], ['deg', 'Second degré'], ['nd', 'Nombre dérivé et tangente'], ['der', 'Calcul de dérivées'], ['vao', 'Variations et optimisation'], ['exp', 'Fonction exponentielle'], ['tri', 'Trigonométrie'], ['ps', 'Produit scalaire'], ['gr', 'Géométrie repérée'], ['pc', 'Probabilités conditionnelles'], ['va', 'Variables aléatoires'], ['lst', 'Algorithmique et listes'], ['rai', 'Logique et raisonnement'], ['aut', 'Automatismes']] }];
+    { id: 'seconde', nom: 'Mathématiques, Seconde', en: 'en mathématiques de Seconde', game: 'sans-faute', domains: [['num', 'Calcul et arithmétique'], ['reel', 'Nombres réels'], ['pow', 'Puissances et racines'], ['alg', 'Calcul littéral'], ['eq', 'Équations, inéquations'], ['pct', 'Proportions et évolutions'], ['fun', 'Fonctions'], ['var', 'Variations et extremums'], ['geom', 'Géométrie'], ['geo', 'Repérage et droites'], ['vec', 'Vecteurs'], ['sta', 'Statistiques'], ['pro', 'Probabilités'], ['log', 'Logique et ensembles'], ['algo', 'Algorithmique']] },
+    { id: 'premiere', nom: 'Mathématiques, Première spécialité', en: 'en mathématiques de Première spécialité', game: 'sans-faute-1re', domains: [['sui', 'Suites : générer et calculer'], ['sag', 'Suites arithmétiques et géométriques'], ['deg', 'Second degré'], ['nd', 'Nombre dérivé et tangente'], ['der', 'Calcul de dérivées'], ['vao', 'Variations et optimisation'], ['exp', 'Fonction exponentielle'], ['tri', 'Trigonométrie'], ['ps', 'Produit scalaire'], ['gr', 'Géométrie repérée'], ['pc', 'Probabilités conditionnelles'], ['va', 'Variables aléatoires'], ['lst', 'Algorithmique et listes'], ['rai', 'Logique et raisonnement'], ['aut', 'Automatismes']] },
+    { id: 'pc-seconde', nom: 'Physique-chimie, Seconde', en: 'en physique-chimie de Seconde', game: 'sans-faute-pc2', rangs: ['Apprenti', 'Observateur', 'Expérimentateur', 'Laborantin', 'Technicien', 'Chercheur', 'Virtuose', 'Maître', 'Grand maître', 'Légende'],
+      domains: [['mel', 'Corps purs et mélanges'], ['sol', 'Solutions aqueuses'], ['ato', 'Atome et noyau'], ['cor', 'Électrons et tableau périodique'], ['qte', 'Molécules et quantité de matière'], ['chi', 'Transformations chimiques'], ['nuc', 'Transformations physiques et nucléaires'], ['mvt', 'Décrire un mouvement'], ['frc', 'Forces et interactions'], ['ine', 'Principe d\'inertie'], ['son', 'Sons'], ['lum', 'Lumière et spectres'], ['len', 'Lentilles et vision'], ['cir', 'Circuits électriques'], ['mes', 'Mesures et ordres de grandeur']] }];
   var cls = CLASSES[0]; // classe affichée dans la liste
   function classe(id) { for (var i = 0; i < CLASSES.length; i++) if (CLASSES[i].id === id) return CLASSES[i]; return CLASSES[0]; }
   var BADGES = [['premier', 'Premier pas'], ['sansfaute', 'Sans faute'], ['enfeu', 'En feu'], ['eclair', 'Éclair'], ['prudent', 'Tête froide'], ['assidu', 'Assidu'], ['marathon', 'Marathon'], ['revanche', 'Revanche prise'], ['mi', 'Mi-parcours'], ['sommet', 'Sommet'], ['constellation', 'Constellation'], ['terrain', 'Tout terrain'], ['boss1', 'Premier boss'], ['boss5', 'Chasseur de boss'], ['boss10', 'Dix sur dix']];
@@ -59,7 +63,7 @@
   var query = '', seq = 0, timer = 0;
   function listShell() {
     view.innerHTML = '<div class="tiles" id="all"></div>' +
-      '<nav class="tabs" aria-label="Classe">' + CLASSES.map(function (c) { return '<a href="#classe=' + c.id + '"' + (c === cls ? ' class="on" aria-current="page"' : '') + '>' + esc(c.nom) + '</a>'; }).join('') + '</nav>' +
+      '<nav class="tabs" aria-label="Matière et classe">' + CLASSES.map(function (c) { return '<a href="#classe=' + c.id + '"' + (c === cls ? ' class="on" aria-current="page"' : '') + '>' + esc(c.nom) + '</a>'; }).join('') + '</nav>' +
       '<div class="tiles" id="tiles"></div>' +
       '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="Chercher par adresse e-mail, prénom ou nom" aria-label="Chercher un joueur" value="' + esc(query) + '"></div>' +
       '<p class="hint" id="hint"></p><div id="results"></div>';
@@ -74,13 +78,13 @@
       who.innerHTML = 'Connecté : <b>' + esc(b.admin && b.admin.email) + '</b> · <a data-jc-logout href="' + esc(JC.logoutUrl()) + '">Se déconnecter</a>';
       if (!document.getElementById('tiles')) listShell();
       document.getElementById('all').innerHTML =
-        '<div class="tile"><b>' + fmt(b.players) + '</b><span>' + (b.players > 1 ? 'personnes ont' : 'personne a') + ' un compte sur ce jeu, toutes classes confondues</span></div>';
+        '<div class="tile"><b>' + fmt(b.players) + '</b><span>' + (b.players > 1 ? 'personnes ont' : 'personne a') + ' un compte sur ce jeu, toutes matières et classes confondues</span></div>';
       document.getElementById('tiles').innerHTML =
-        '<div class="tile"><b>' + fmt(b.count) + '</b><span>' + (b.count > 1 ? 'personnes ont' : 'personne a') + ' un dossier en ' + esc(cls.nom) + '</span></div>' +
+        '<div class="tile"><b>' + fmt(b.count) + '</b><span>' + (b.count > 1 ? 'personnes ont' : 'personne a') + ' un dossier ' + esc(cls.en) + '</span></div>' +
         '<div class="tile"><b>' + fmt(b.played) + '</b><span>' + (b.played > 1 ? 'y ont' : 'y a') + ' terminé au moins une partie</span></div>';
       document.getElementById('hint').textContent = query.trim()
-        ? (b.total ? pl(b.total, 'résultat', 'résultats') + (b.total > rows.length ? ' · les ' + rows.length + ' premiers sont affichés' : '') : 'Aucun joueur de ' + cls.nom + ' ne correspond à cette recherche.')
-        : (b.count > rows.length ? 'Les ' + rows.length + ' dossiers de ' + cls.nom + ' les plus récents. Utilise la recherche pour trouver les autres.' : b.count ? 'Tous les dossiers de ' + cls.nom + ', du plus récent au plus ancien.' : 'Personne n\'a encore de dossier en ' + cls.nom + '.');
+        ? (b.total ? pl(b.total, 'résultat', 'résultats') + (b.total > rows.length ? ' · les ' + rows.length + ' premiers sont affichés' : '') : 'Aucun joueur ' + cls.en + ' ne correspond à cette recherche.')
+        : (b.count > rows.length ? 'Les ' + rows.length + ' dossiers les plus récents ' + cls.en + '. Utilise la recherche pour trouver les autres.' : b.count ? 'Tous les dossiers ' + cls.en + ', du plus récent au plus ancien.' : 'Personne n\'a encore de dossier ' + cls.en + '.');
       var h = '';
       if (rows.length) {
         h = '<div class="tablewrap"><table><thead><tr><th>Nom</th><th>Adresse e-mail</th><th class="n">XP</th><th class="n">Étoiles</th><th class="n">Parties</th><th>Dernière activité</th></tr></thead><tbody>';
@@ -109,7 +113,7 @@
     for (l = 1; l <= 10; l++) { totalStars += Math.max(0, Math.min(3, num(st[l]))); if (medals[l]) totalMedals++; }
     var h = '<p class="muted">Dossier ouvert le ' + esc(date(p.createdAt)) + ' · dernière activité le ' + esc(date(p.updatedAt, true)) + '</p>';
     h += '<h3>Vue d\'ensemble</h3><div class="tiles">' +
-      '<div class="tile"><b>' + esc(RANKS[r][1]) + '</b><span>rang ' + (r + 1) + ' sur 10</span></div>' +
+      '<div class="tile"><b>' + esc((c.rangs || [])[r] || RANKS[r][1]) + '</b><span>rang ' + (r + 1) + ' sur 10</span></div>' +
       '<div class="tile"><b>' + fmt(xp) + '</b><span>points d\'expérience</span></div>' +
       '<div class="tile"><b>' + totalStars + ' / 30</b><span>étoiles</span></div>' +
       '<div class="tile"><b>' + totalMedals + ' / 10</b><span>médailles de boss</span></div>' +
@@ -137,7 +141,7 @@
       '<div class="tile"><b>' + fmt(d.revOK) + '</b><span>erreurs corrigées en Revanche</span></div></div>';
     return h;
   }
-  // Le dossier réunit les classes où la personne a joué ; celle d'où l'on vient est affichée en premier.
+  // Le dossier réunit les matières et les classes où la personne a joué ; celle d'où l'on vient est affichée en premier.
   function loadPlayer(id, from) {
     var mine = ++seq, back = '<p><a class="back" href="#classe=' + from.id + '">← Retour à la liste</a></p>';
     view.innerHTML = '<p class="muted">Chargement du dossier…</p>';
@@ -152,14 +156,14 @@
         '<div class="muted">Compte getRIDA créé le ' + esc(date(u.createdAt)) + '</div></div>';
       order.forEach(function (c, n) {
         h += '<section class="classe"><h2 class="ctitle">' + esc(c.nom) + '</h2>' +
-          (all[n].status === 200 ? classeHtml(c, obj(all[n].body.progress)) : '<p class="muted">Pas de dossier dans cette classe.</p>') + '</section>';
+          (all[n].status === 200 ? classeHtml(c, obj(all[n].body.progress)) : '<p class="muted">Pas de dossier ici.</p>') + '</section>';
       });
       view.innerHTML = h; window.scrollTo(0, 0);
     }).catch(failed);
   }
 
   function route() {
-    var m = /^#joueur=([^&]+)(?:&classe=([a-z]+))?$/.exec(location.hash), c = /^#classe=([a-z]+)$/.exec(location.hash);
+    var m = /^#joueur=([^&]+)(?:&classe=([a-z-]+))?$/.exec(location.hash), c = /^#classe=([a-z-]+)$/.exec(location.hash);
     if (m) { cls = classe(m[2]); loadPlayer(decodeURIComponent(m[1]), cls); return; }
     if (c) cls = classe(c[1]);
     listShell(); loadList();

@@ -9,6 +9,8 @@ var CL=QCM.CLASSE||{id:'seconde',nom:'Seconde',key:'sansfaute.v1',page:'sans-fau
 var RAP=window.RAPPELS&&window.RAPPELS.domains&&window.RAPPELS.domains.length?window.RAPPELS:null; /* fiches de la classe précédente */
 var KEY=CL.key,app=document.getElementById('app'),sheet=document.getElementById('cours');
 var RANKS=[[0,'Apprenti'],[3000,'Calculateur'],[8000,'Stratège'],[16000,'Géomètre'],[28000,'Algébriste'],[45000,'Analyste'],[70000,'Virtuose'],[100000,'Maître'],[150000,'Grand maître'],[220000,'Légende']];
+/* Une classe peut donner ses propres noms de rangs (rangs : dix noms) ; les seuils restent les mêmes. */
+if(Array.isArray(CL.rangs))RANKS=RANKS.map(function(r,i){return[r[0],CL.rangs[i]||r[1]];});
 var LV=['Échauffement','Mise en jambes','Réflexes','Brouillon','Méthode','Endurance','Pièges','Expert','Virtuose','Sommet'];
 var BOSS_COURS=QCM.BOSS_COURS||[['alg','eq'],['num'],['geom'],['pct'],['eq'],['fun','var'],['pro'],['alg','eq'],['vec','geo'],['fun','var']];
 var BADGES=[

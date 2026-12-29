@@ -1,4 +1,4 @@
-/* Sans faute : feuille de style commune à toutes les pages du jeu (choix de la classe, Seconde, Première). */
+/* Sans faute : feuille de style commune à toutes les pages du jeu (choix de la matière, choix de la classe, jeu de chaque classe). */
 :root{
   /* Plan : un cahier Seyès à l'encre bleue le jour, un tableau à la craie la nuit. Une seule colonne bordée par la marge rouge ; le titre manuscrit souligné en rouge est le seul geste fort. */
   --paper:#fbfaf4;--rule:#e3e8f7;--rule-strong:#c5cfee;--margin:#e0485c;--ink:#1c2b6e;--ink-soft:#56618c;--card:#ffffff;
@@ -177,4 +177,5 @@ h3.sub{margin:22px 0 4px}
 .classe-card h2{font-size:1.25rem}
 .classe-card p{margin:0}
 .classe-card .etat{color:var(--ink-soft);font-weight:500;min-height:3em}
+.classe-card .etat[data-nom]{min-height:0}
 .classe-card .btn{align-self:flex-start;margin-top:auto}

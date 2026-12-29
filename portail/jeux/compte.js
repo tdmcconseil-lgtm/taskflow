@@ -23,8 +23,10 @@
  *   <script src="/jeux/compte.js"></script>
  *   <nav data-jc-fil></nav>      (facultatif : le fil d'Ariane de la page y est écrit, d'après « page »)
  *   <script>JeuxCompte.init({ page: 'soldats', key: 'soldats-mult-v1' })</script>
- * Options : page (retour après connexion : accueil, soldats, sans-faute-classes, sans-faute pour la
- *   Seconde, sans-faute-1re pour la Première, sans-faute-admin ; voir src/lib/jeux.ts),
+ * Options : page (retour après connexion : accueil, soldats, sans-faute-matieres pour le choix de la
+ *   matière, sans-faute-maths et sans-faute-pc pour le choix de la classe, sans-faute pour les maths de
+ *   Seconde, sans-faute-1re pour celles de Première, sans-faute-pc2 pour la physique-chimie de Seconde,
+ *   sans-faute-admin ; voir src/lib/jeux.ts),
  *   game (jeu dont on lit et écrit la progression ; par défaut, le même identifiant que page),
  *   key (clé localStorage du jeu ; absente sur la page d'accueil),
  *   merge(local, base) (réunit deux progressions quand deux appareils jouent en
@@ -50,7 +52,7 @@
   }
 
   // Clés des jeux connus : toutes les copies sont effacées à la déconnexion.
-  var KEYS = ['sansfaute.v1', 'sansfaute.1re.v1', 'soldats-mult-v1'];
+  var KEYS = ['sansfaute.v1', 'sansfaute.1re.v1', 'sansfaute.pc2.v1', 'soldats-mult-v1'];
   var cfg = null, timer = 0, busy = false, again = false, conflicts = 0, reloading = false, leaving = false, gate = null;
   var root = document.documentElement;
   var LS = null; try { LS = window.localStorage; } catch (e) {}
@@ -85,12 +87,18 @@
   /* ---------- fil d'Ariane ---------- */
   // Le chemin de chaque page depuis la page des jeux : [libellé, adresse] ; le dernier est la page
   // elle-même, sans lien. La page des jeux n'a pas de fil ; aucune page ne mène à l'administration.
+  // Sans faute est rangé par matière, puis par classe.
   var JEUX = ['Jeux', '/jeux/'], SF = ['Sans faute', '/jeux/sans-faute/'];
+  var MATHS = ['Mathématiques', '/jeux/sans-faute/maths/'], PC = ['Physique-chimie', '/jeux/sans-faute/physique-chimie/'];
   var FIL = {
     soldats: [JEUX, ['Soldats multiplicateurs']],
-    'sans-faute-classes': [JEUX, ['Sans faute']],
-    'sans-faute': [JEUX, SF, ['Seconde']],
-    'sans-faute-1re': [JEUX, SF, ['Première']],
+    'sans-faute-matieres': [JEUX, ['Sans faute']],
+    'sans-faute-classes': [JEUX, ['Sans faute']], // ancien identifiant de la même page
+    'sans-faute-maths': [JEUX, SF, ['Mathématiques']],
+    'sans-faute-pc': [JEUX, SF, ['Physique-chimie']],
+    'sans-faute': [JEUX, SF, MATHS, ['Seconde']],
+    'sans-faute-1re': [JEUX, SF, MATHS, ['Première']],
+    'sans-faute-pc2': [JEUX, SF, PC, ['Seconde']],
     'sans-faute-admin': [JEUX, SF, ['Administration']]
   };
   function filHtml() {

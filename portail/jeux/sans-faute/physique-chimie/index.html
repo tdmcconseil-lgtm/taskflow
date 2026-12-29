@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sans faute, physique-chimie</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sans faute : un jeu gratuit de QCM de physique-chimie pour le lycée. Dix niveaux, quinze domaines, un boss par niveau et une fiche de cours par domaine.">
+<script src="/jeux/compte.js?v=5"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
+</head>
+<body data-page="sans-faute-pc">
+<div class="sheet">
+  <header class="mast">
+    <nav data-jc-fil></nav>
+    <h1>Sans faute</h1>
+    <p>Des QCM de physique-chimie pour le lycée · 10 niveaux, du plus facile au plus difficile · 10 boss par classe</p>
+  </header>
+  <main id="app">
+    <p class="goal">Une seule classe pour le moment. Elle a ses niveaux, ses étoiles et son rang.</p>
+    <div class="classes">
+      <section class="card classe-card" data-classe="pc-seconde">
+        <p class="lbl">Classe de seconde</p>
+        <h2>Seconde</h2>
+        <p>Mélanges et solutions, atomes et molécules, transformations de la matière, mouvements et forces, sons, lumière, circuits électriques : quinze domaines. Tout se fait de tête ou au brouillon, sans calculatrice.</p>
+        <p class="etat" data-jeu="sans-faute-pc2" aria-live="polite"></p>
+        <a class="btn primary" href="seconde/" data-jouer="Seconde">Jouer en Seconde</a>
+      </section>
+    </div>
+    <footer class="foot"><div class="account" data-jc-compte></div></footer>
+  </main>
+</div>
+<script src="../choix.js?v=9"></script>
+</body>
+</html>

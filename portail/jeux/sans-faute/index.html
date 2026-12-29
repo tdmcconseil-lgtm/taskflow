@@ -5,41 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sans faute</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Sans faute : un jeu gratuit de QCM de mathématiques pour le lycée, en Seconde et en Première spécialité. Dix niveaux, quinze domaines, un boss par niveau et une fiche de cours par domaine.">
-<script src="/jeux/compte.js?v=4"></script>
+<meta name="description" content="Sans faute : un jeu gratuit de QCM pour le lycée, en mathématiques et en physique-chimie. Dix niveaux, quinze domaines, un boss par niveau et une fiche de cours par domaine.">
+<script src="/jeux/compte.js?v=5"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
-<body>
+<body data-page="sans-faute-matieres">
 <div class="sheet">
   <header class="mast">
     <nav data-jc-fil></nav>
     <h1>Sans faute</h1>
-    <p>Des QCM de maths pour le lycée · 10 niveaux, du plus facile au plus difficile · 10 boss par classe</p>
+    <p>Des QCM pour le lycée · mathématiques et physique-chimie · 10 niveaux, du plus facile au plus difficile</p>
   </header>
   <main id="app">
-    <p class="goal">Choisis ta classe. Chacune a ses niveaux, ses étoiles et son rang : tu peux jouer dans les deux.</p>
+    <p class="goal">Choisis ta matière, puis ta classe. Chaque classe a ses niveaux, ses étoiles et son rang.</p>
     <div class="classes">
-      <section class="card classe-card" data-classe="seconde">
-        <p class="lbl">Classe de seconde</p>
-        <h2>Seconde</h2>
-        <p>Calcul, équations, fonctions, géométrie, vecteurs, statistiques, probabilités : quinze domaines.</p>
-        <p class="etat" aria-live="polite"></p>
-        <a class="btn primary" href="seconde/">Jouer en Seconde</a>
+      <section class="card classe-card" data-matiere="maths">
+        <p class="lbl">Matière</p>
+        <h2>Mathématiques</h2>
+        <p>Seconde et Première spécialité.</p>
+        <p class="etat" data-jeu="sans-faute" data-nom="Seconde" aria-live="polite"></p>
+        <p class="etat" data-jeu="sans-faute-1re" data-nom="Première" aria-live="polite"></p>
+        <a class="btn primary" href="maths/">Choisir les mathématiques</a>
       </section>
-      <section class="card classe-card" data-classe="premiere">
-        <p class="lbl">Classe de première, spécialité maths</p>
-        <h2>Première</h2>
-        <p>Suites, second degré, dérivation, exponentielle, trigonométrie, produit scalaire, probabilités conditionnelles : quinze domaines. Les fiches de Seconde restent sous la main, en rappel.</p>
-        <p class="etat" aria-live="polite"></p>
-        <a class="btn primary" href="premiere/">Jouer en Première</a>
+      <section class="card classe-card" data-matiere="physique-chimie">
+        <p class="lbl">Matière</p>
+        <h2>Physique-chimie</h2>
+        <p>Seconde.</p>
+        <p class="etat" data-jeu="sans-faute-pc2" data-nom="Seconde" aria-live="polite"></p>
+        <a class="btn primary" href="physique-chimie/">Choisir la physique-chimie</a>
       </section>
     </div>
     <footer class="foot"><div class="account" data-jc-compte></div></footer>
   </main>
 </div>
-<script src="classes.js?v=8"></script>
+<script src="choix.js?v=9"></script>
 </body>
 </html>
