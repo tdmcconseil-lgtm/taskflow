@@ -15,12 +15,15 @@ import { appUrl } from "@/lib/urls";
 
 // Jeux qui enregistrent leur progression en base (liste fermée) : identifiant →
 // chemin de la page du jeu sur le portail.
-// Sans faute se joue par classe : chaque classe est un jeu à part entière, avec sa
-// propre progression. « sans-faute » est la Seconde (identifiant d'origine, gardé
-// pour ne pas déplacer les progressions existantes) ; « sans-faute-1re » la Première.
+// Sans faute est rangé par matière, puis par classe : chaque classe d'une matière est
+// un jeu à part entière, avec sa propre progression. « sans-faute » est la Seconde en
+// mathématiques (identifiant d'origine, gardé pour ne pas déplacer les progressions
+// existantes) ; « sans-faute-1re » la Première en mathématiques ; « sans-faute-pc2 »
+// la Seconde en physique-chimie.
 const GAMES = {
-  "sans-faute": "/jeux/sans-faute/seconde/",
-  "sans-faute-1re": "/jeux/sans-faute/premiere/",
+  "sans-faute": "/jeux/sans-faute/maths/seconde/",
+  "sans-faute-1re": "/jeux/sans-faute/maths/premiere/",
+  "sans-faute-pc2": "/jeux/sans-faute/physique-chimie/seconde/",
   soldats: "/jeux/soldats/",
 } as const;
 
@@ -30,9 +33,9 @@ export function parseGame(value: string | null | undefined): GameSlug | null {
   return value && Object.hasOwn(GAMES, value) ? (value as GameSlug) : null;
 }
 
-// Les classes d'un même jeu, pour compter une personne une seule fois quand elle
-// joue dans plusieurs classes (administration).
-const FAMILIES: readonly (readonly GameSlug[])[] = [["sans-faute", "sans-faute-1re"]];
+// Les matières et les classes d'un même jeu, pour compter une personne une seule
+// fois quand elle joue dans plusieurs d'entre elles (administration).
+const FAMILIES: readonly (readonly GameSlug[])[] = [["sans-faute", "sans-faute-1re", "sans-faute-pc2"]];
 
 /** Tous les jeux de la même famille que `game` (lui compris). */
 export function gameFamily(game: GameSlug): readonly GameSlug[] {
@@ -44,7 +47,12 @@ export function gameFamily(game: GameSlug): readonly GameSlug[] {
 const PAGES = {
   accueil: "/jeux/",
   ...GAMES,
-  // Choix de la classe de Sans faute.
+  // Sans faute : choix de la matière, puis de la classe dans chaque matière.
+  "sans-faute-matieres": "/jeux/sans-faute/",
+  "sans-faute-maths": "/jeux/sans-faute/maths/",
+  "sans-faute-pc": "/jeux/sans-faute/physique-chimie/",
+  // Ancien identifiant de la page d'entrée de Sans faute (pages restées ouvertes
+  // dans un navigateur pendant une mise à jour).
   "sans-faute-classes": "/jeux/sans-faute/",
   // Consultation des dossiers des joueurs de Sans faute (réservée : voir src/lib/jeux-admin.ts).
   "sans-faute-admin": "/jeux/sans-faute/admin/",
