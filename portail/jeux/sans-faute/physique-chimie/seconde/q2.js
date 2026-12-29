@@ -55,6 +55,8 @@ GEN.chi=[
 ];
 
 /* ====================== 7. Transformations physiques et nucléaires ====================== */
+/* Au lycée, « condensation » désigne le passage direct du gaz au solide ; le langage courant l'emploie pour la buée (gaz vers liquide), qui est une liquéfaction. Les corrections le rappellent. */
+const CEN=t=>t[0]==='gazeux'?' Attention au langage courant, qui dit « condensation » pour la buée : en physique-chimie, le passage du gaz au liquide s\'appelle la liquéfaction, et la condensation est le passage direct du gaz au solide, comme le givre.':'';
 const CE=[['solide','liquide','fusion',1],['liquide','gazeux','vaporisation',1],['gazeux','liquide','liquéfaction',0],['liquide','solide','solidification',0],['solide','gazeux','sublimation',1],['gazeux','solide','condensation',0]];
 const NQ=[
  [`${iso(14,6,'C')}\\rightarrow${iso('A',7,'N')}+{}^{0}_{-1}\\text{e}`,'A',14,'Le nombre de nucléons se conserve, et l\'électron n\'en compte aucun : $A=14$.'],
@@ -66,9 +68,9 @@ const NQ=[
  [`${iso(226,88,'Ra')}\\rightarrow${iso('A',86,'Rn')}+${iso(4,2,'He')}`,'A',222,'Le nombre de nucléons se conserve : $226=A+4$, donc $A=222$.'],
  [`${iso(210,84,'Po')}\\rightarrow${iso(206,'Z','Pb')}+${iso(4,2,'He')}`,'Z',82,'La charge se conserve : $84=Z+2$, donc $Z=82$.']];
 GEN.nuc=[
-()=>{const t=P(CE);return Q(`Le passage de l'état ${t[0]} à l'état ${t[1]} s'appelle :`,'la '+t[2],shuf(CE.filter(x=>x!==t).map(x=>'la '+x[2])),`De l'état ${t[0]} à l'état ${t[1]} : c'est la ${t[2]}.`);},
+()=>{const t=P(CE);return Q(`Le passage de l'état ${t[0]} à l'état ${t[1]} s'appelle :`,'la '+t[2],shuf(CE.filter(x=>x!==t).map(x=>'la '+x[2])),`De l'état ${t[0]} à l'état ${t[1]} : c'est la ${t[2]}.`+CEN(t));},
 ()=>{const st={solide:'s',liquide:'l',gazeux:'g'},sp=P([['H2O','de l\'eau'],['Fe','du fer'],['CO2','du dioxyde de carbone'],['C2H6O','de l\'éthanol']]),t=P(CE),g=`${sp[0]}(${st[t[0]]}) -> ${sp[0]}(${st[t[1]]})`,others=CE.filter(x=>x!==t).map(x=>`${sp[0]}(${st[x[0]]}) -> ${sp[0]}(${st[x[1]]})`);
-  return Q(`Quelle équation modélise la ${t[2]} ${sp[1]} ?`,E(g),shuf(others).map(E),`La ${t[2]} est le passage de l'état ${t[0]} à l'état ${t[1]}. L'espèce chimique ne change pas : seul son état physique, noté entre parenthèses, est modifié.`);},
+  return Q(`Quelle équation modélise la ${t[2]} ${sp[1]} ?`,E(g),shuf(others).map(E),`La ${t[2]} est le passage de l'état ${t[0]} à l'état ${t[1]}. L'espèce chimique ne change pas : seul son état physique, noté entre parenthèses, est modifié.`+CEN(t));},
 ()=>{const t=P(CE),endo=t[3]===1;
   return Q(`La ${t[2]} est une transformation :`,endo?'endothermique : le corps reçoit de l\'énergie':'exothermique : le corps cède de l\'énergie',[endo?'exothermique : le corps cède de l\'énergie':'endothermique : le corps reçoit de l\'énergie','chimique : de nouvelles espèces apparaissent','nucléaire : les noyaux sont modifiés','sans aucun échange d\'énergie'],`Pour passer à un état moins ordonné (fusion, vaporisation, sublimation), il faut apporter de l'énergie : c'est endothermique. Dans l'autre sens, le corps en cède : c'est exothermique.`);},
 ()=>pool([

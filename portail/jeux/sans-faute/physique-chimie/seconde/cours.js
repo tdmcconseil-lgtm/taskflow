@@ -98,7 +98,8 @@ chi:[
 nuc:[
  {t:'Changements d\'état',l:[
   r`Fusion : solide vers liquide. Vaporisation : liquide vers gaz. Sublimation : solide vers gaz.`,
-  r`Solidification : liquide vers solide. Liquéfaction : gaz vers liquide. Condensation : gaz vers solide.`,
+  r`Solidification : liquide vers solide. Liquéfaction : gaz vers liquide. Condensation : gaz vers solide, directement (le givre).`,
+  r`Attention : le langage courant dit « condensation » pour la buée sur une vitre. C'est un gaz qui devient liquide : en physique-chimie, on l'appelle une liquéfaction.`,
   r`L'espèce chimique ne change pas : $\text{H}_2\text{O}(\text{s})\rightarrow\text{H}_2\text{O}(\text{l})$. Pour un corps pur, la température reste constante pendant tout le changement d'état.`]},
  {t:'Énergie de changement d\'état',l:[
   r`Fusion, vaporisation et sublimation sont endothermiques : le corps reçoit de l'énergie. Les changements inverses sont exothermiques.`,

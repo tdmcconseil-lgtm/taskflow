@@ -18,7 +18,7 @@ choix.js) restent à la racine du jeu ; ceux d'une classe sont dans son dossier.
 """
 import os, sys
 
-VERSION = '9'  # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
+VERSION = '10' # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
 COMPTE = '5'   # version de /jeux/compte.js (la même sur toutes les pages des jeux)
 SEARCH = ("Sans faute est un jeu de QCM de {matiere} de {niveau}, en français. On joue des parties de quinze questions, une par domaine, "
           "sur dix niveaux de difficulté, on affronte un problème « boss » à la fin de chaque niveau, on gagne ou on perd des points, des étoiles, "
