@@ -24,9 +24,10 @@
  *   <nav data-jc-fil></nav>      (facultatif : le fil d'Ariane de la page y est écrit, d'après « page »)
  *   <script>JeuxCompte.init({ page: 'soldats', key: 'soldats-mult-v1' })</script>
  * Options : page (retour après connexion : accueil, soldats, sans-faute-matieres pour le choix de la
- *   matière, sans-faute-maths et sans-faute-pc pour le choix de la classe, sans-faute pour les maths de
- *   Seconde, sans-faute-1re pour celles de Première, sans-faute-pc2 pour la physique-chimie de Seconde,
- *   sans-faute-admin ; voir src/lib/jeux.ts),
+ *   matière, sans-faute-maths et sans-faute-pc pour le choix de la classe, sans-faute-2de pour le choix
+ *   entre QCM et problèmes en maths de Seconde, sans-faute pour ce QCM, sans-faute-2de-pb pour ces
+ *   problèmes, sans-faute-1re pour les maths de Première, sans-faute-pc2 pour la physique-chimie de
+ *   Seconde, sans-faute-admin ; voir src/lib/jeux.ts),
  *   game (jeu dont on lit et écrit la progression ; par défaut, le même identifiant que page),
  *   key (clé localStorage du jeu ; absente sur la page d'accueil),
  *   merge(local, base) (réunit deux progressions quand deux appareils jouent en
@@ -87,16 +88,20 @@
   /* ---------- fil d'Ariane ---------- */
   // Le chemin de chaque page depuis la page des jeux : [libellé, adresse] ; le dernier est la page
   // elle-même, sans lien. La page des jeux n'a pas de fil ; aucune page ne mène à l'administration.
-  // Sans faute est rangé par matière, puis par classe.
+  // Sans faute est rangé par matière, puis par classe ; en maths de Seconde, on choisit ensuite
+  // entre le QCM et les problèmes.
   var JEUX = ['Jeux', '/jeux/'], SF = ['Sans faute', '/jeux/sans-faute/'];
   var MATHS = ['Mathématiques', '/jeux/sans-faute/maths/'], PC = ['Physique-chimie', '/jeux/sans-faute/physique-chimie/'];
+  var M2 = ['Seconde', '/jeux/sans-faute/maths/seconde/'];
   var FIL = {
     soldats: [JEUX, ['Soldats multiplicateurs']],
     'sans-faute-matieres': [JEUX, ['Sans faute']],
     'sans-faute-classes': [JEUX, ['Sans faute']], // ancien identifiant de la même page
     'sans-faute-maths': [JEUX, SF, ['Mathématiques']],
     'sans-faute-pc': [JEUX, SF, ['Physique-chimie']],
-    'sans-faute': [JEUX, SF, MATHS, ['Seconde']],
+    'sans-faute-2de': [JEUX, SF, MATHS, ['Seconde']],
+    'sans-faute': [JEUX, SF, MATHS, M2, ['QCM']],
+    'sans-faute-2de-pb': [JEUX, SF, MATHS, M2, ['Problèmes']],
     'sans-faute-1re': [JEUX, SF, MATHS, ['Première']],
     'sans-faute-pc2': [JEUX, SF, PC, ['Seconde']],
     'sans-faute-admin': [JEUX, SF, ['Administration']]

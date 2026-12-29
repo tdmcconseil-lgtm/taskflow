@@ -5,31 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sans faute, Seconde</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Sans faute : un jeu gratuit de QCM de mathématiques de seconde. Dix niveaux, du plus facile au plus difficile, quinze domaines, un boss par niveau, des points, des étoiles et une fiche de cours par domaine.">
-<script src="/jeux/compte.js?v=5"></script>
-<meta name="claude:search" content="Sans faute est un jeu de QCM de mathématiques de seconde, en français. On joue des parties de quinze questions, une par domaine, sur dix niveaux de difficulté, on affronte un problème « boss » à la fin de chaque niveau, on gagne ou on perd des points, des étoiles, des médailles et des badges, et on peut consulter une fiche de cours par domaine. La page ressemble à un cahier à grands carreaux le jour et à un tableau noir la nuit. Autres noms : quiz de mathématiques, entraînement, révisions de lycée.">
+<meta name="description" content="Sans faute, mathématiques de Seconde : un QCM sur dix niveaux et des problèmes à chercher au brouillon.">
+<script src="/jeux/compte.js?v=6"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="../../style.css?v=10">
+<link rel="stylesheet" href="../../style.css?v=11">
 </head>
-<body>
+<body data-page="sans-faute-2de">
 <div class="sheet">
   <header class="mast">
     <nav data-jc-fil></nav>
     <h1>Sans faute</h1>
-    <p>Maths de seconde · 10 niveaux, du plus facile au plus difficile · 15 domaines · 10 boss</p>
+    <p>Maths de seconde · un QCM et des problèmes</p>
   </header>
-  <main id="app"><p class="loading">Préparation des questions…</p></main>
+  <main id="app">
+    <p class="goal">QCM ou problèmes ? Le QCM garde ta progression ; les problèmes se cherchent au brouillon.</p>
+    <div class="classes">
+      <section class="card classe-card" data-mode="qcm">
+        <p class="lbl">Pour s'entraîner</p>
+        <h2>QCM</h2>
+        <p>Des parties de quinze questions, une par domaine, sur dix niveaux, avec un boss à la fin de chaque niveau et une fiche de cours par domaine.</p>
+        <p class="etat" data-jeu="sans-faute" aria-live="polite"></p>
+        <a class="btn primary" href="qcm/" data-jouer="QCM" data-debut="Jouer au QCM" data-suite="Continuer le QCM">Jouer au QCM</a>
+      </section>
+      <section class="card classe-card" data-mode="problemes">
+        <p class="lbl">Pour approfondir</p>
+        <h2>Problèmes</h2>
+        <p>Cinq problèmes à chercher au brouillon, un par grande partie du programme, chacun avec ses rappels de cours.</p>
+        <p class="etat court">Environ 50 minutes par problème.</p>
+        <a class="btn primary" href="problemes/">Voir les problèmes</a>
+      </section>
+    </div>
+    <footer class="foot"><div class="account" data-jc-compte></div></footer>
+  </main>
 </div>
-<div class="cours" id="cours" hidden role="dialog" aria-modal="true" aria-label="Fiche de cours"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="../../questions.js?v=10"></script>
-<script src="../../questions2.js?v=10"></script>
-<script src="../../questions3.js?v=10"></script>
-<script src="../../cours.js?v=10"></script>
-<script src="../../cours2.js?v=10"></script>
-<script src="../../game.js?v=10"></script>
+<script src="../../choix.js?v=11"></script>
 </body>
 </html>

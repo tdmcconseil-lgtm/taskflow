@@ -1,5 +1,6 @@
-/* Sans faute : pages de choix, de la matière (getrida.com/jeux/sans-faute/) puis de la classe
- * (…/maths/, …/physique-chimie/).
+/* Sans faute : pages de choix, de la matière (getrida.com/jeux/sans-faute/), puis de la classe
+ * (…/maths/, …/physique-chimie/), puis, en mathématiques de Seconde, entre le QCM et les problèmes
+ * (…/maths/seconde/).
  * Chaque classe est un jeu à part entière, avec sa propre progression : la page lit celle de la
  * personne connectée et l'affiche dans chaque élément [data-jeu]. Elle ne modifie rien.
  * Hors de getrida.com (aperçu, essais), elle lit la progression gardée dans le navigateur.
@@ -7,7 +8,8 @@
  * Dans la page : <body data-page="…"> (identifiant de la page, voir src/lib/jeux.ts),
  *   <p class="etat" data-jeu="sans-faute"></p>                      la progression de ce jeu ;
  *   <p class="etat" data-jeu="sans-faute" data-nom="Seconde"></p>   la même, précédée du nom de la classe ;
- *   <a data-jouer="Seconde">Jouer en Seconde</a>                    devient « Continuer en Seconde ».
+ *   <a data-jouer="Seconde">Jouer en Seconde</a>                    devient « Continuer en Seconde » ;
+ *   <a data-jouer="QCM" data-debut="Jouer au QCM" data-suite="Continuer le QCM">   pour choisir les deux libellés.
  */
 (function () {
   'use strict';
@@ -42,7 +44,7 @@
     }
     el.textContent = nom ? nom + ' : ' + texte.charAt(0).toLowerCase() + texte.slice(1) : texte;
     var btn = el.parentNode && el.parentNode.querySelector('[data-jouer]');
-    if (btn && data !== undefined) btn.textContent = (commence ? 'Continuer en ' : 'Jouer en ') + btn.getAttribute('data-jouer');
+    if (btn && data !== undefined) btn.textContent = commence ? (btn.getAttribute('data-suite') || 'Continuer en ' + btn.getAttribute('data-jouer')) : (btn.getAttribute('data-debut') || 'Jouer en ' + btn.getAttribute('data-jouer'));
   }
   function local(cle) { try { var o = JSON.parse(localStorage.getItem(cle)); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
   function load() {
