@@ -2,10 +2,15 @@
 (function(){
 'use strict';
 var QCM=window.QCM,D=QCM.DOMAINS,COURS=window.COURS||{};
-var KEY='sansfaute.v1',GAME='sans-faute',app=document.getElementById('app'),sheet=document.getElementById('cours');
+/* La classe jouée. Sans indication, c'est la Seconde ; les fichiers d'une autre classe (premiere/…)
+   déclarent la leur dans QCM.CLASSE. Chaque classe a sa propre progression : sa clé locale (key)
+   et son jeu côté compte getRIDA (page). */
+var CL=QCM.CLASSE||{id:'seconde',nom:'Seconde',key:'sansfaute.v1',page:'sans-faute'};
+var RAP=window.RAPPELS&&window.RAPPELS.domains&&window.RAPPELS.domains.length?window.RAPPELS:null; /* fiches de la classe précédente */
+var KEY=CL.key,app=document.getElementById('app'),sheet=document.getElementById('cours');
 var RANKS=[[0,'Apprenti'],[3000,'Calculateur'],[8000,'Stratège'],[16000,'Géomètre'],[28000,'Algébriste'],[45000,'Analyste'],[70000,'Virtuose'],[100000,'Maître'],[150000,'Grand maître'],[220000,'Légende']];
 var LV=['Échauffement','Mise en jambes','Réflexes','Brouillon','Méthode','Endurance','Pièges','Expert','Virtuose','Sommet'];
-var BOSS_COURS=[['alg','eq'],['num'],['geom'],['pct'],['eq'],['fun','var'],['pro'],['alg','eq'],['vec','geo'],['fun','var']];
+var BOSS_COURS=QCM.BOSS_COURS||[['alg','eq'],['num'],['geom'],['pct'],['eq'],['fun','var'],['pro'],['alg','eq'],['vec','geo'],['fun','var']];
 var BADGES=[
  ['premier','Premier pas','Terminer une partie'],
  ['sansfaute','Sans faute','15 sur 15 à un niveau'],
@@ -63,7 +68,7 @@ function initCompte(){
     Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});
   }catch(e){}
   if(S.owner){delete S.owner;saveLocal();}
-  JC.init({page:'sans-faute',key:KEY,
+  JC.init({page:CL.page,key:KEY,
     // Dès la première connexion, le joueur a un dossier en base, même s'il n'a pas encore joué.
     onState:function(st){if(st==='user'){try{if(!localStorage.getItem(KEY))saveLocal();}catch(e){}}},
     isEmpty:function(d){var k;if(!d||d.games>0||d.xp)return false;for(k in (d.dom||{}))return false;for(k in (d.runs||{}))return false;return !(d.misses&&d.misses.length);},
@@ -129,7 +134,11 @@ function home(){
      '<button class="btn" data-act="rev"'+(nm?'':' disabled')+'>Prendre ma revanche</button></section>';
   h+='<section><h2>Cours</h2><p class="hint">Une fiche par domaine. Tu peux aussi l\'ouvrir pendant une question, avant de répondre.</p><div class="fiches">';
   D.forEach(function(d){h+='<button class="btn fiche" data-act="cours" data-d="'+d.id+'">'+d.name+'</button>';});
-  h+='</div></section>';
+  h+='</div>';
+  if(RAP){h+='<h3 class="sub">Rappels de '+esc(RAP.nom)+'</h3><p class="hint">Les fiches de l\'année précédente, pour retrouver une règle oubliée.</p><div class="fiches">';
+    RAP.domains.forEach(function(d){if(RAP.fiches[d.id])h+='<button class="btn fiche" data-act="cours" data-d="r:'+d.id+'">'+esc(d.name)+'</button>';});
+    h+='</div>';}
+  h+='</section>';
   h+='<section><h2>Règles du jeu</h2><ul class="rules">'+
      '<li>Une partie compte '+NQ+' questions : une par domaine, dans un ordre tiré au hasard. Aux niveaux 1 à 3, tout se fait de tête.</li>'+
      '<li><b>Bonne réponse</b> : tu gagnes la valeur de la question, plus un bonus de vitesse.</li>'+
@@ -249,7 +258,8 @@ function showBoss(){
   h+=dots(G.n);
   h+='<div class="meta"><span class="chip hl">'+esc(boss.format)+'</span><span class="cnt num">Question '+(G.i+1)+' / '+G.n+'</span></div>';
   h+='<article class="card bosscard"><h2 class="bosst">'+esc(boss.title)+'</h2><p class="q">'+tex(boss.intro)+'</p>';
-  if(boss.lines.length){h+='<ol class="copy">';boss.lines.forEach(function(x){h+='<li>'+tex('$'+x+'$')+'</li>';});h+='</ol>';}
+  /* Une ligne de copie est une formule ; précédée de « txt: », c'est du texte qui peut contenir des formules entre $. */
+  if(boss.lines.length){h+='<ol class="copy">';boss.lines.forEach(function(x){h+='<li><span>'+(x.indexOf('txt:')===0?tex(x.slice(4)):tex('$'+x+'$'))+'</span></li>';});h+='</ol>';}
   h+='</article>';
   h+='<article class="card qcard">'+qbody(cur)+'<p class="stake num">Bonne réponse : +'+fmt(2*base(l))+' · Mauvaise réponse : −'+fmt(base(l))+' · Pas de chrono</p></article>';
   h+=choicesHtml(cur);
@@ -336,8 +346,11 @@ function finish(){
 /* ---------- fiches de cours ---------- */
 var lastFocus=null;
 function openCours(id){
-  var f=COURS[id];if(!f)return;
-  var h='<div class="cinner"><div class="chead"><p class="lbl">Fiche de cours</p><button class="btn" data-act="closecours" id="cclose">Fermer</button></div><h2 class="big">'+dname(id)+'</h2>';
+  var rap=RAP&&id.indexOf('r:')===0,f,name=id;
+  if(rap){id=id.slice(2);f=RAP.fiches[id];RAP.domains.forEach(function(d){if(d.id===id)name=d.name;});}
+  else{f=COURS[id];name=dname(id);}
+  if(!f)return;
+  var h='<div class="cinner"><div class="chead"><p class="lbl">'+(rap?'Rappel de '+esc(RAP.nom):'Fiche de cours')+'</p><button class="btn" data-act="closecours" id="cclose">Fermer</button></div><h2 class="big">'+esc(name)+'</h2>';
   f.forEach(function(s){h+='<section class="card csec"><h3>'+esc(s.t)+'</h3><ul>';s.l.forEach(function(x){h+='<li>'+tex(x)+'</li>';});h+='</ul></section>';});
   h+='<button class="btn primary" data-act="closecours">'+(G?'Revenir à la question':'Fermer la fiche')+'</button></div>';
   lastFocus=document.activeElement;sheet.innerHTML=h;sheet.hidden=false;sheet.scrollTop=0;document.body.classList.add('noscroll');

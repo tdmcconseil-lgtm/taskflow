@@ -15,8 +15,12 @@ import { appUrl } from "@/lib/urls";
 
 // Jeux qui enregistrent leur progression en base (liste fermée) : identifiant →
 // chemin de la page du jeu sur le portail.
+// Sans faute se joue par classe : chaque classe est un jeu à part entière, avec sa
+// propre progression. « sans-faute » est la Seconde (identifiant d'origine, gardé
+// pour ne pas déplacer les progressions existantes) ; « sans-faute-1re » la Première.
 const GAMES = {
-  "sans-faute": "/jeux/sans-faute/",
+  "sans-faute": "/jeux/sans-faute/seconde/",
+  "sans-faute-1re": "/jeux/sans-faute/premiere/",
   soldats: "/jeux/soldats/",
 } as const;
 
@@ -26,11 +30,22 @@ export function parseGame(value: string | null | undefined): GameSlug | null {
   return value && Object.hasOwn(GAMES, value) ? (value as GameSlug) : null;
 }
 
+// Les classes d'un même jeu, pour compter une personne une seule fois quand elle
+// joue dans plusieurs classes (administration).
+const FAMILIES: readonly (readonly GameSlug[])[] = [["sans-faute", "sans-faute-1re"]];
+
+/** Tous les jeux de la même famille que `game` (lui compris). */
+export function gameFamily(game: GameSlug): readonly GameSlug[] {
+  return FAMILIES.find((family) => family.includes(game)) ?? [game];
+}
+
 // Pages du portail vers lesquelles la connexion et la déconnexion savent revenir :
 // la page qui liste les jeux (« accueil ») et chaque jeu. Jamais une adresse libre.
 const PAGES = {
   accueil: "/jeux/",
   ...GAMES,
+  // Choix de la classe de Sans faute.
+  "sans-faute-classes": "/jeux/sans-faute/",
   // Consultation des dossiers des joueurs de Sans faute (réservée : voir src/lib/jeux-admin.ts).
   "sans-faute-admin": "/jeux/sans-faute/admin/",
 } as const;
