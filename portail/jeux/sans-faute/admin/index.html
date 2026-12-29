@@ -9,7 +9,7 @@
 <!-- Consultation des dossiers des joueurs de Sans faute. Lecture seule.
      L'accès est décidé par le serveur (project.getrida.com/api/jeux/admin/…, voir src/lib/jeux-admin.ts) :
      cette page ne contient aucune donnée et n'affiche rien à qui n'y a pas droit. -->
-<script src="/jeux/compte.js?v=3"></script>
+<script src="/jeux/compte.js?v=4"></script>
 <style>
   :root { --ink:#18181b; --muted:#52525b; --line:#e4e4e7; --bg:#fafafa; --card:#fff; --brand:#4f46e5; --soft:#eef2ff; --good:#15803d; --warn:#b45309; }
   @media (prefers-color-scheme: dark) { :root { --ink:#f4f4f5; --muted:#a1a1aa; --line:#27272a; --bg:#09090b; --card:#18181b; --brand:#818cf8; --soft:#1e1b4b; --good:#4ade80; --warn:#fbbf24; } }
@@ -61,6 +61,7 @@
 </head>
 <body>
 <main>
+  <nav data-jc-fil style="margin-bottom:14px"></nav>
   <header class="top">
     <div><h1>Sans faute — administration</h1><span class="tag">Consultation seule</span></div>
     <div class="who" id="who"></div>

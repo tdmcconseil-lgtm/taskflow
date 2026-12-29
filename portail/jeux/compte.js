@@ -21,6 +21,7 @@
  *
  * Utilisation :
  *   <script src="/jeux/compte.js"></script>
+ *   <nav data-jc-fil></nav>      (facultatif : le fil d'Ariane de la page y est écrit, d'après « page »)
  *   <script>JeuxCompte.init({ page: 'soldats', key: 'soldats-mult-v1' })</script>
  * Options : page (retour après connexion : accueil, soldats, sans-faute-classes, sans-faute pour la
  *   Seconde, sans-faute-1re pour la Première, sans-faute-admin ; voir src/lib/jeux.ts),
@@ -81,6 +82,25 @@
   Storage.prototype.setItem = function (k) { rawSet.apply(this, arguments); if (cfg && cfg.key && this === LS && k === cfg.key) touched(); };
   Storage.prototype.removeItem = function (k) { rawRemove.apply(this, arguments); if (cfg && cfg.key && this === LS && k === cfg.key) { touched(); if (JC.state === 'user') send(true); } };
 
+  /* ---------- fil d'Ariane ---------- */
+  // Le chemin de chaque page depuis la page des jeux : [libellé, adresse] ; le dernier est la page
+  // elle-même, sans lien. La page des jeux n'a pas de fil ; aucune page ne mène à l'administration.
+  var JEUX = ['Jeux', '/jeux/'], SF = ['Sans faute', '/jeux/sans-faute/'];
+  var FIL = {
+    soldats: [JEUX, ['Soldats multiplicateurs']],
+    'sans-faute-classes': [JEUX, ['Sans faute']],
+    'sans-faute': [JEUX, SF, ['Seconde']],
+    'sans-faute-1re': [JEUX, SF, ['Première']],
+    'sans-faute-admin': [JEUX, SF, ['Administration']]
+  };
+  function filHtml() {
+    var path = cfg && FIL[cfg.page];
+    if (!path) return '';
+    return '<ol>' + path.map(function (p, i) {
+      return i < path.length - 1 ? '<li><a href="' + esc(p[1]) + '">' + esc(p[0]) + '</a></li>' : '<li aria-current="page">' + esc(p[0]) + '</li>';
+    }).join('') + '</ol>';
+  }
+
   /* ---------- écran de connexion ---------- */
   var css = document.createElement('style');
   css.textContent =
@@ -94,6 +114,12 @@
     '#jc-gate .jc-btn{display:inline-block;padding:11px 22px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 1rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer}' +
     '#jc-gate .jc-btn:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}' +
     '#jc-gate small{display:block;margin-top:14px;color:#71717a;font-size:.85rem}' +
+    '[data-jc-fil]:empty{display:none}' +
+    '[data-jc-fil] ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:.9rem;line-height:1.5}' +
+    '[data-jc-fil] li{margin:0;padding:0}' +
+    '[data-jc-fil] li+li::before{content:"\\203A";margin-right:8px;opacity:.55}' +
+    '[data-jc-fil] a{color:inherit;text-decoration:underline;text-underline-offset:3px}' +
+    '[data-jc-fil] [aria-current]{font-weight:600}' +
     '@media (prefers-color-scheme:dark){html.jc-lock #jc-gate{background:#09090b}#jc-gate .jc-card{background:#18181b;border-color:#27272a}#jc-gate h2{color:#f4f4f5}#jc-gate p{color:#a1a1aa}#jc-gate small{color:#a1a1aa}}';
   (document.head || root).appendChild(css);
   root.classList.add('jc-lock');
@@ -117,6 +143,8 @@
     }
     var slots = document.querySelectorAll('[data-jc-compte]');
     for (var i = 0; i < slots.length; i++) slots[i].innerHTML = JC.accountHtml();
+    var fils = document.querySelectorAll('[data-jc-fil]'), fil = filHtml();
+    for (i = 0; i < fils.length; i++) if (fils[i].innerHTML !== fil) { fils[i].innerHTML = fil; fils[i].setAttribute('aria-label', 'Fil d\'Ariane'); }
   }
   function setState(s) {
     JC.state = s; render();
