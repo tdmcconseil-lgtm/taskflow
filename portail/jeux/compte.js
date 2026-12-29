@@ -22,7 +22,9 @@
  * Utilisation :
  *   <script src="/jeux/compte.js"></script>
  *   <script>JeuxCompte.init({ page: 'soldats', key: 'soldats-mult-v1' })</script>
- * Options : page (retour après connexion : accueil, sans-faute, soldats, sans-faute-admin),
+ * Options : page (retour après connexion : accueil, soldats, sans-faute-classes, sans-faute pour la
+ *   Seconde, sans-faute-1re pour la Première, sans-faute-admin ; voir src/lib/jeux.ts),
+ *   game (jeu dont on lit et écrit la progression ; par défaut, le même identifiant que page),
  *   key (clé localStorage du jeu ; absente sur la page d'accueil),
  *   merge(local, base) (réunit deux progressions quand deux appareils jouent en
  *   même temps ; sans elle, la base l'emporte et la page se recharge),
@@ -47,7 +49,7 @@
   }
 
   // Clés des jeux connus : toutes les copies sont effacées à la déconnexion.
-  var KEYS = ['sansfaute.v1', 'soldats-mult-v1'];
+  var KEYS = ['sansfaute.v1', 'sansfaute.1re.v1', 'soldats-mult-v1'];
   var cfg = null, timer = 0, busy = false, again = false, conflicts = 0, reloading = false, leaving = false, gate = null;
   var root = document.documentElement;
   var LS = null; try { LS = window.localStorage; } catch (e) {}

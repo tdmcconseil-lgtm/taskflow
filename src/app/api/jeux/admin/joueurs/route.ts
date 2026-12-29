@@ -1,13 +1,15 @@
 // Joueurs d'un jeu du portail, pour l'administration (lecture seule, accès
 // réservé : voir src/lib/jeux-admin.ts).
 //  - GET ?game=<jeu>&q=<recherche>
-//      → { admin, count, played, total, results: [{ id, firstName, lastName, email, updatedAt, summary }] }
-//    count  : nombre de personnes ayant un dossier dans ce jeu ;
+//      → { admin, players, count, played, total, results: [{ id, firstName, lastName, email, updatedAt, summary }] }
+//    players: nombre de personnes ayant un dossier dans ce jeu, toutes classes
+//             confondues (une personne qui joue dans deux classes compte une fois) ;
+//    count  : nombre de personnes ayant un dossier dans ce jeu (cette classe) ;
 //    played : parmi elles, celles qui ont terminé au moins une partie ;
 //    q      : mots cherchés dans l'email, le prénom et le nom (sans tenir compte
 //             de la casse ni des accents) ; vide → les dossiers les plus récents.
 import { prisma } from "@/lib/prisma";
-import { parseGame } from "@/lib/jeux";
+import { gameFamily, parseGame } from "@/lib/jeux";
 import { gamesJson as json, gamesPreflight } from "@/lib/jeux-http";
 import { checkGamesAdmin, foldText } from "@/lib/jeux-admin";
 
@@ -46,7 +48,7 @@ export async function GET(request: Request) {
   if (!game) return json(request, { error: "game" }, 400);
   const terms = foldText(url.searchParams.get("q")).split(/\s+/).filter(Boolean).slice(0, 6);
 
-  const [rows, played] = await Promise.all([
+  const [rows, played, players] = await Promise.all([
     prisma.gameProgress.findMany({
       where: { game },
       orderBy: { updatedAt: "desc" },
@@ -57,6 +59,7 @@ export async function GET(request: Request) {
       },
     }),
     prisma.gameProgress.count({ where: { game, data: { path: ["games"], gt: 0 } } }),
+    prisma.gameProgress.findMany({ where: { game: { in: [...gameFamily(game)] } }, distinct: ["userId"], select: { userId: true } }),
   ]);
 
   const matching = terms.length
@@ -74,6 +77,7 @@ export async function GET(request: Request) {
 
   return json(request, {
     admin: { firstName: admin.user.firstName, email: admin.user.email },
+    players: players.length,
     count: rows.length,
     played,
     total: matching.length,

@@ -4,14 +4,22 @@
  * côté serveur que le compte connecté a le droit de les lire. Rien ici ne peut modifier un dossier.
  * Les valeurs affichées viennent de comptes d'utilisateurs et de l'état du jeu écrit par leur
  * navigateur : tout est échappé, et on n'y lit que des nombres et des textes courts.
+ *
+ * Le jeu se joue par classe (Seconde, Première) : la liste se consulte classe par classe, et le
+ * dossier d'une personne réunit les classes où elle a joué.
  */
 (function () {
   'use strict';
-  var GAME = 'sans-faute', JC = window.JeuxCompte, view = document.getElementById('view'), who = document.getElementById('who');
+  var JC = window.JeuxCompte, view = document.getElementById('view'), who = document.getElementById('who');
   // Repris de game.js (noms affichés dans le jeu).
   var LEVELS = ['Échauffement', 'Mise en jambes', 'Réflexes', 'Brouillon', 'Méthode', 'Endurance', 'Pièges', 'Expert', 'Virtuose', 'Sommet'];
   var RANKS = [[0, 'Apprenti'], [3000, 'Calculateur'], [8000, 'Stratège'], [16000, 'Géomètre'], [28000, 'Algébriste'], [45000, 'Analyste'], [70000, 'Virtuose'], [100000, 'Maître'], [150000, 'Grand maître'], [220000, 'Légende']];
-  var DOMAINS = [['num', 'Calcul et arithmétique'], ['reel', 'Nombres réels'], ['pow', 'Puissances et racines'], ['alg', 'Calcul littéral'], ['eq', 'Équations, inéquations'], ['pct', 'Proportions et évolutions'], ['fun', 'Fonctions'], ['var', 'Variations et extremums'], ['geom', 'Géométrie'], ['geo', 'Repérage et droites'], ['vec', 'Vecteurs'], ['sta', 'Statistiques'], ['pro', 'Probabilités'], ['log', 'Logique et ensembles'], ['algo', 'Algorithmique']];
+  // Une classe = un jeu côté serveur (voir src/lib/jeux.ts), avec sa propre progression et ses propres domaines.
+  var CLASSES = [
+    { id: 'seconde', nom: 'Seconde', game: 'sans-faute', domains: [['num', 'Calcul et arithmétique'], ['reel', 'Nombres réels'], ['pow', 'Puissances et racines'], ['alg', 'Calcul littéral'], ['eq', 'Équations, inéquations'], ['pct', 'Proportions et évolutions'], ['fun', 'Fonctions'], ['var', 'Variations et extremums'], ['geom', 'Géométrie'], ['geo', 'Repérage et droites'], ['vec', 'Vecteurs'], ['sta', 'Statistiques'], ['pro', 'Probabilités'], ['log', 'Logique et ensembles'], ['algo', 'Algorithmique']] },
+    { id: 'premiere', nom: 'Première spécialité', game: 'sans-faute-1re', domains: [['sui', 'Suites : générer et calculer'], ['sag', 'Suites arithmétiques et géométriques'], ['deg', 'Second degré'], ['nd', 'Nombre dérivé et tangente'], ['der', 'Calcul de dérivées'], ['vao', 'Variations et optimisation'], ['exp', 'Fonction exponentielle'], ['tri', 'Trigonométrie'], ['ps', 'Produit scalaire'], ['gr', 'Géométrie repérée'], ['pc', 'Probabilités conditionnelles'], ['va', 'Variables aléatoires'], ['lst', 'Algorithmique et listes'], ['rai', 'Logique et raisonnement'], ['aut', 'Automatismes']] }];
+  var cls = CLASSES[0]; // classe affichée dans la liste
+  function classe(id) { for (var i = 0; i < CLASSES.length; i++) if (CLASSES[i].id === id) return CLASSES[i]; return CLASSES[0]; }
   var BADGES = [['premier', 'Premier pas'], ['sansfaute', 'Sans faute'], ['enfeu', 'En feu'], ['eclair', 'Éclair'], ['prudent', 'Tête froide'], ['assidu', 'Assidu'], ['marathon', 'Marathon'], ['revanche', 'Revanche prise'], ['mi', 'Mi-parcours'], ['sommet', 'Sommet'], ['constellation', 'Constellation'], ['terrain', 'Tout terrain'], ['boss1', 'Premier boss'], ['boss5', 'Chasseur de boss'], ['boss10', 'Dix sur dix']];
 
   function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
@@ -50,25 +58,29 @@
   /* ---------- liste et recherche ---------- */
   var query = '', seq = 0, timer = 0;
   function listShell() {
-    view.innerHTML = '<div class="tiles" id="tiles"></div>' +
+    view.innerHTML = '<div class="tiles" id="all"></div>' +
+      '<nav class="tabs" aria-label="Classe">' + CLASSES.map(function (c) { return '<a href="#classe=' + c.id + '"' + (c === cls ? ' class="on" aria-current="page"' : '') + '>' + esc(c.nom) + '</a>'; }).join('') + '</nav>' +
+      '<div class="tiles" id="tiles"></div>' +
       '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="Chercher par adresse e-mail, prénom ou nom" aria-label="Chercher un joueur" value="' + esc(query) + '"></div>' +
       '<p class="hint" id="hint"></p><div id="results"></div>';
     document.getElementById('q').addEventListener('input', function (e) { query = e.target.value; clearTimeout(timer); timer = setTimeout(loadList, 250); });
   }
   function loadList() {
     var mine = ++seq;
-    api('joueurs?game=' + GAME + '&q=' + encodeURIComponent(query)).then(function (res) {
+    api('joueurs?game=' + cls.game + '&q=' + encodeURIComponent(query)).then(function (res) {
       if (mine !== seq || location.hash.indexOf('#joueur=') === 0) return;
       if (refused(res)) return;
       var b = res.body, rows = b.results || [];
       who.innerHTML = 'Connecté : <b>' + esc(b.admin && b.admin.email) + '</b> · <a data-jc-logout href="' + esc(JC.logoutUrl()) + '">Se déconnecter</a>';
       if (!document.getElementById('tiles')) listShell();
+      document.getElementById('all').innerHTML =
+        '<div class="tile"><b>' + fmt(b.players) + '</b><span>' + (b.players > 1 ? 'personnes ont' : 'personne a') + ' un compte sur ce jeu, toutes classes confondues</span></div>';
       document.getElementById('tiles').innerHTML =
-        '<div class="tile"><b>' + fmt(b.count) + '</b><span>' + (b.count > 1 ? 'personnes ont' : 'personne a') + ' un compte sur ce jeu</span></div>' +
-        '<div class="tile"><b>' + fmt(b.played) + '</b><span>' + (b.played > 1 ? 'ont' : 'a') + ' terminé au moins une partie</span></div>';
+        '<div class="tile"><b>' + fmt(b.count) + '</b><span>' + (b.count > 1 ? 'personnes ont' : 'personne a') + ' un dossier en ' + esc(cls.nom) + '</span></div>' +
+        '<div class="tile"><b>' + fmt(b.played) + '</b><span>' + (b.played > 1 ? 'y ont' : 'y a') + ' terminé au moins une partie</span></div>';
       document.getElementById('hint').textContent = query.trim()
-        ? (b.total ? pl(b.total, 'résultat', 'résultats') + (b.total > rows.length ? ' · les ' + rows.length + ' premiers sont affichés' : '') : 'Aucun joueur ne correspond à cette recherche.')
-        : (b.count > rows.length ? 'Les ' + rows.length + ' dossiers les plus récents. Utilise la recherche pour trouver les autres.' : 'Tous les dossiers, du plus récent au plus ancien.');
+        ? (b.total ? pl(b.total, 'résultat', 'résultats') + (b.total > rows.length ? ' · les ' + rows.length + ' premiers sont affichés' : '') : 'Aucun joueur de ' + cls.nom + ' ne correspond à cette recherche.')
+        : (b.count > rows.length ? 'Les ' + rows.length + ' dossiers de ' + cls.nom + ' les plus récents. Utilise la recherche pour trouver les autres.' : b.count ? 'Tous les dossiers de ' + cls.nom + ', du plus récent au plus ancien.' : 'Personne n\'a encore de dossier en ' + cls.nom + '.');
       var h = '';
       if (rows.length) {
         h = '<div class="tablewrap"><table><thead><tr><th>Nom</th><th>Adresse e-mail</th><th class="n">XP</th><th class="n">Étoiles</th><th class="n">Parties</th><th>Dernière activité</th></tr></thead><tbody>';
@@ -84,59 +96,73 @@
   function open(e) {
     var row = e.target && e.target.closest ? e.target.closest('tr.row') : null; if (!row) return;
     if (e.type === 'keydown' && e.key !== 'Enter') return;
-    location.hash = '#joueur=' + encodeURIComponent(row.getAttribute('data-id'));
+    location.hash = '#joueur=' + encodeURIComponent(row.getAttribute('data-id')) + '&classe=' + cls.id;
   }
   view.addEventListener('click', open); view.addEventListener('keydown', open);
 
   /* ---------- dossier d'un joueur ---------- */
-  function loadPlayer(id) {
-    var mine = ++seq;
+  // La progression d'une classe (p : { data, createdAt, updatedAt }).
+  function classeHtml(c, p) {
+    var d = obj(p.data);
+    var st = obj(d.stars), best = obj(d.best), medals = obj(d.medals), runs = obj(d.runs), dom = obj(d.dom), badges = obj(d.badges);
+    var xp = num(d.xp), r = rank(xp), unlocked = Math.max(1, num(d.unlocked)), totalStars = 0, totalMedals = 0, l;
+    for (l = 1; l <= 10; l++) { totalStars += Math.max(0, Math.min(3, num(st[l]))); if (medals[l]) totalMedals++; }
+    var h = '<p class="muted">Dossier ouvert le ' + esc(date(p.createdAt)) + ' · dernière activité le ' + esc(date(p.updatedAt, true)) + '</p>';
+    h += '<h3>Vue d\'ensemble</h3><div class="tiles">' +
+      '<div class="tile"><b>' + esc(RANKS[r][1]) + '</b><span>rang ' + (r + 1) + ' sur 10</span></div>' +
+      '<div class="tile"><b>' + fmt(xp) + '</b><span>points d\'expérience</span></div>' +
+      '<div class="tile"><b>' + totalStars + ' / 30</b><span>étoiles</span></div>' +
+      '<div class="tile"><b>' + totalMedals + ' / 10</b><span>médailles de boss</span></div>' +
+      '<div class="tile"><b>' + fmt(d.games) + '</b><span>parties terminées</span></div>' +
+      '<div class="tile"><b>' + fmt(d.days) + '</b><span>' + (num(d.days) > 1 ? 'jours' : 'jour') + ' de suite · dernier jour joué : ' + esc(day(d.last)) + '</span></div></div>';
+    h += '<h3>Niveaux</h3><div class="tablewrap"><table><thead><tr><th class="n">Niveau</th><th>Nom</th><th>État</th><th>Étoiles</th><th class="n">Record</th><th>Boss</th><th>Partie en cours</th></tr></thead><tbody>';
+    for (l = 1; l <= 10; l++) {
+      var s = num(st[l]), run = obj(runs[l]), res2 = Array.isArray(run.res) ? run.res : [], items = Array.isArray(run.items) ? run.items : [];
+      var errs = res2.filter(function (x) { return x < 0; }).length;
+      h += '<tr><td class="n">' + l + '</td><td>' + LEVELS[l - 1] + '</td><td>' + (s >= 1 ? '<span class="ok">Réussi</span>' : l <= unlocked ? 'Ouvert' : '<span class="muted">Verrouillé</span>') + '</td><td>' + stars(s) + '</td><td class="n">' + (typeof best[l] === 'number' ? fmt(best[l]) : '<span class="muted">—</span>') + '</td><td>' + (medals[l] ? '<span class="ok">Médaille</span>' : s >= 1 ? 'Débloqué' : '<span class="muted">—</span>') + '</td><td>' + (num(run.i) >= 1 && items.length ? '<span class="run">' + num(run.i) + ' sur ' + items.length + ' · ' + pl(errs, 'erreur', 'erreurs') + '</span>' : '<span class="muted">—</span>') + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+    h += '<h3>Réussite par domaine</h3><div class="tablewrap"><table><thead><tr><th>Domaine</th><th class="n">Bonnes réponses</th><th class="n">Réponses</th><th>Réussite</th></tr></thead><tbody>';
+    c.domains.forEach(function (x) {
+      var a = Array.isArray(dom[x[0]]) ? dom[x[0]] : [0, 0], good = num(a[0]), all = num(a[1]), rate = all ? Math.round(good / all * 100) : 0;
+      h += '<tr><td>' + x[1] + '</td><td class="n">' + fmt(good) + '</td><td class="n">' + fmt(all) + '</td><td>' + (all ? '<span class="bar"><i style="width:' + Math.max(0, Math.min(100, rate)) + '%"></i></span>' + rate + ' %' : '<span class="muted">pas encore joué</span>') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    var got = BADGES.filter(function (b) { return badges[b[0]]; }).length;
+    h += '<h3>Badges · ' + got + ' sur ' + BADGES.length + '</h3><ul class="badges">';
+    BADGES.forEach(function (b) { var on = badges[b[0]]; h += '<li class="' + (on ? '' : 'off') + '">' + b[1] + (on ? ' <span class="muted">· ' + esc(day(String(on))) + '</span>' : '') + '</li>'; });
+    h += '</ul>';
+    h += '<h3>Révisions</h3><div class="tiles">' +
+      '<div class="tile"><b>' + fmt(Array.isArray(d.misses) ? d.misses.length : 0) + '</b><span>questions ratées en attente de Revanche</span></div>' +
+      '<div class="tile"><b>' + fmt(d.revOK) + '</b><span>erreurs corrigées en Revanche</span></div></div>';
+    return h;
+  }
+  // Le dossier réunit les classes où la personne a joué ; celle d'où l'on vient est affichée en premier.
+  function loadPlayer(id, from) {
+    var mine = ++seq, back = '<p><a class="back" href="#classe=' + from.id + '">← Retour à la liste</a></p>';
     view.innerHTML = '<p class="muted">Chargement du dossier…</p>';
-    api('joueurs/' + encodeURIComponent(id) + '?game=' + GAME).then(function (res) {
+    var order = [from].concat(CLASSES.filter(function (c) { return c !== from; }));
+    Promise.all(order.map(function (c) { return api('joueurs/' + encodeURIComponent(id) + '?game=' + c.game); })).then(function (all) {
       if (mine !== seq) return;
-      if (res.status === 404) { view.innerHTML = '<p><a class="back" href="#">← Retour à la liste</a></p><div class="msg">Ce dossier n\'existe pas ou n\'existe plus.</div>'; return; }
-      if (refused(res)) return;
-      var u = obj(res.body.user), p = obj(res.body.progress), d = obj(p.data);
-      var st = obj(d.stars), best = obj(d.best), medals = obj(d.medals), runs = obj(d.runs), dom = obj(d.dom), badges = obj(d.badges);
-      var xp = num(d.xp), r = rank(xp), unlocked = Math.max(1, num(d.unlocked)), totalStars = 0, totalMedals = 0, l;
-      for (l = 1; l <= 10; l++) { totalStars += Math.max(0, Math.min(3, num(st[l]))); if (medals[l]) totalMedals++; }
-      var h = '<p><a class="back" href="#">← Retour à la liste</a></p>';
-      h += '<div class="id"><h2>' + esc(fullName(u)) + '</h2><div>' + esc(u.email) + '</div>' +
-        '<div class="muted">Compte getRIDA créé le ' + esc(date(u.createdAt)) + ' · dossier du jeu ouvert le ' + esc(date(p.createdAt)) + ' · dernière activité le ' + esc(date(p.updatedAt, true)) + '</div></div>';
-      h += '<h3>Vue d\'ensemble</h3><div class="tiles">' +
-        '<div class="tile"><b>' + esc(RANKS[r][1]) + '</b><span>rang ' + (r + 1) + ' sur 10</span></div>' +
-        '<div class="tile"><b>' + fmt(xp) + '</b><span>points d\'expérience</span></div>' +
-        '<div class="tile"><b>' + totalStars + ' / 30</b><span>étoiles</span></div>' +
-        '<div class="tile"><b>' + totalMedals + ' / 10</b><span>médailles de boss</span></div>' +
-        '<div class="tile"><b>' + fmt(d.games) + '</b><span>parties terminées</span></div>' +
-        '<div class="tile"><b>' + fmt(d.days) + '</b><span>' + (num(d.days) > 1 ? 'jours' : 'jour') + ' de suite · dernier jour joué : ' + esc(day(d.last)) + '</span></div></div>';
-      h += '<h3>Niveaux</h3><div class="tablewrap"><table><thead><tr><th class="n">Niveau</th><th>Nom</th><th>État</th><th>Étoiles</th><th class="n">Record</th><th>Boss</th><th>Partie en cours</th></tr></thead><tbody>';
-      for (l = 1; l <= 10; l++) {
-        var s = num(st[l]), run = obj(runs[l]), res2 = Array.isArray(run.res) ? run.res : [], items = Array.isArray(run.items) ? run.items : [];
-        var errs = res2.filter(function (x) { return x < 0; }).length;
-        h += '<tr><td class="n">' + l + '</td><td>' + LEVELS[l - 1] + '</td><td>' + (s >= 1 ? '<span class="ok">Réussi</span>' : l <= unlocked ? 'Ouvert' : '<span class="muted">Verrouillé</span>') + '</td><td>' + stars(s) + '</td><td class="n">' + (typeof best[l] === 'number' ? fmt(best[l]) : '<span class="muted">—</span>') + '</td><td>' + (medals[l] ? '<span class="ok">Médaille</span>' : s >= 1 ? 'Débloqué' : '<span class="muted">—</span>') + '</td><td>' + (num(run.i) >= 1 && items.length ? '<span class="run">' + num(run.i) + ' sur ' + items.length + ' · ' + pl(errs, 'erreur', 'erreurs') + '</span>' : '<span class="muted">—</span>') + '</td></tr>';
-      }
-      h += '</tbody></table></div>';
-      h += '<h3>Réussite par domaine</h3><div class="tablewrap"><table><thead><tr><th>Domaine</th><th class="n">Bonnes réponses</th><th class="n">Réponses</th><th>Réussite</th></tr></thead><tbody>';
-      DOMAINS.forEach(function (x) {
-        var a = Array.isArray(dom[x[0]]) ? dom[x[0]] : [0, 0], good = num(a[0]), all = num(a[1]), rate = all ? Math.round(good / all * 100) : 0;
-        h += '<tr><td>' + x[1] + '</td><td class="n">' + fmt(good) + '</td><td class="n">' + fmt(all) + '</td><td>' + (all ? '<span class="bar"><i style="width:' + Math.max(0, Math.min(100, rate)) + '%"></i></span>' + rate + ' %' : '<span class="muted">pas encore joué</span>') + '</td></tr>';
+      var found = all.filter(function (res) { return res.status === 200; }), k;
+      for (k = 0; k < all.length; k++) if (all[k].status !== 200 && all[k].status !== 404) { refused(all[k]); return; }
+      if (!found.length) { view.innerHTML = back + '<div class="msg">Ce dossier n\'existe pas ou n\'existe plus.</div>'; return; }
+      var u = obj(found[0].body.user);
+      var h = back + '<div class="id"><h2>' + esc(fullName(u)) + '</h2><div>' + esc(u.email) + '</div>' +
+        '<div class="muted">Compte getRIDA créé le ' + esc(date(u.createdAt)) + '</div></div>';
+      order.forEach(function (c, n) {
+        h += '<section class="classe"><h2 class="ctitle">' + esc(c.nom) + '</h2>' +
+          (all[n].status === 200 ? classeHtml(c, obj(all[n].body.progress)) : '<p class="muted">Pas de dossier dans cette classe.</p>') + '</section>';
       });
-      h += '</tbody></table></div>';
-      var got = BADGES.filter(function (b) { return badges[b[0]]; }).length;
-      h += '<h3>Badges · ' + got + ' sur ' + BADGES.length + '</h3><ul class="badges">';
-      BADGES.forEach(function (b) { var on = badges[b[0]]; h += '<li class="' + (on ? '' : 'off') + '">' + b[1] + (on ? ' <span class="muted">· ' + esc(day(String(on))) + '</span>' : '') + '</li>'; });
-      h += '</ul>';
-      h += '<h3>Révisions</h3><div class="tiles">' +
-        '<div class="tile"><b>' + fmt(Array.isArray(d.misses) ? d.misses.length : 0) + '</b><span>questions ratées en attente de Revanche</span></div>' +
-        '<div class="tile"><b>' + fmt(d.revOK) + '</b><span>erreurs corrigées en Revanche</span></div></div>';
       view.innerHTML = h; window.scrollTo(0, 0);
     }).catch(failed);
   }
 
   function route() {
-    var m = /^#joueur=(.+)$/.exec(location.hash);
-    if (m) loadPlayer(decodeURIComponent(m[1])); else { listShell(); loadList(); }
+    var m = /^#joueur=([^&]+)(?:&classe=([a-z]+))?$/.exec(location.hash), c = /^#classe=([a-z]+)$/.exec(location.hash);
+    if (m) { cls = classe(m[2]); loadPlayer(decodeURIComponent(m[1]), cls); return; }
+    if (c) cls = classe(c[1]);
+    listShell(); loadList();
   }
   window.addEventListener('hashchange', function () { if (JC.state === 'user') route(); });
   JC.init({ page: 'sans-faute-admin', onState: function (s) { if (s === 'user') route(); } });

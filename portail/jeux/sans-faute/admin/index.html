@@ -9,7 +9,7 @@
 <!-- Consultation des dossiers des joueurs de Sans faute. Lecture seule.
      L'accès est décidé par le serveur (project.getrida.com/api/jeux/admin/…, voir src/lib/jeux-admin.ts) :
      cette page ne contient aucune donnée et n'affiche rien à qui n'y a pas droit. -->
-<script src="/jeux/compte.js?v=2"></script>
+<script src="/jeux/compte.js?v=3"></script>
 <style>
   :root { --ink:#18181b; --muted:#52525b; --line:#e4e4e7; --bg:#fafafa; --card:#fff; --brand:#4f46e5; --soft:#eef2ff; --good:#15803d; --warn:#b45309; }
   @media (prefers-color-scheme: dark) { :root { --ink:#f4f4f5; --muted:#a1a1aa; --line:#27272a; --bg:#09090b; --card:#18181b; --brand:#818cf8; --soft:#1e1b4b; --good:#4ade80; --warn:#fbbf24; } }
@@ -50,6 +50,13 @@
   .badges li.off { opacity:.45; }
   .msg { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
   .id { margin-bottom: 6px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin: 22px 0 12px; }
+  .tabs a { padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:inherit; text-decoration:none; font-weight:600; }
+  .tabs a.on { background:var(--brand); border-color:var(--brand); color:#fff; }
+  @media (prefers-color-scheme: dark) { .tabs a.on { color:#09090b; } }
+  .tabs a:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  section.classe { margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--line); }
+  .ctitle { font-size: 1.35rem; }
 </style>
 </head>
 <body>
@@ -60,6 +67,6 @@
   </header>
   <div id="view"><p class="muted">Chargement…</p></div>
 </main>
-<script src="admin.js?v=1"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>
