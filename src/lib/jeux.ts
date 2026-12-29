@@ -19,9 +19,10 @@ import { appUrl } from "@/lib/urls";
 // un jeu à part entière, avec sa propre progression. « sans-faute » est la Seconde en
 // mathématiques (identifiant d'origine, gardé pour ne pas déplacer les progressions
 // existantes) ; « sans-faute-1re » la Première en mathématiques ; « sans-faute-pc2 »
-// la Seconde en physique-chimie.
+// la Seconde en physique-chimie. En mathématiques de Seconde, le QCM est rangé
+// sous …/seconde/qcm/, à côté des problèmes (…/seconde/problemes/).
 const GAMES = {
-  "sans-faute": "/jeux/sans-faute/maths/seconde/",
+  "sans-faute": "/jeux/sans-faute/maths/seconde/qcm/",
   "sans-faute-1re": "/jeux/sans-faute/maths/premiere/",
   "sans-faute-pc2": "/jeux/sans-faute/physique-chimie/seconde/",
   soldats: "/jeux/soldats/",
@@ -51,6 +52,10 @@ const PAGES = {
   "sans-faute-matieres": "/jeux/sans-faute/",
   "sans-faute-maths": "/jeux/sans-faute/maths/",
   "sans-faute-pc": "/jeux/sans-faute/physique-chimie/",
+  // Mathématiques de Seconde : choix entre le QCM et les problèmes, puis les problèmes
+  // (énoncés et rappels de cours, sans progression enregistrée).
+  "sans-faute-2de": "/jeux/sans-faute/maths/seconde/",
+  "sans-faute-2de-pb": "/jeux/sans-faute/maths/seconde/problemes/",
   // Ancien identifiant de la page d'entrée de Sans faute (pages restées ouvertes
   // dans un navigateur pendant une mise à jour).
   "sans-faute-classes": "/jeux/sans-faute/",

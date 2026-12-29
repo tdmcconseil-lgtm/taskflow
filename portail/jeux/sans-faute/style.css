@@ -177,5 +177,31 @@ h3.sub{margin:22px 0 4px}
 .classe-card h2{font-size:1.25rem}
 .classe-card p{margin:0}
 .classe-card .etat{color:var(--ink-soft);font-weight:500;min-height:3em}
-.classe-card .etat[data-nom]{min-height:0}
+.classe-card .etat[data-nom],.classe-card .etat.court{min-height:0}
 .classe-card .btn{align-self:flex-start;margin-top:auto}
+/* Problèmes : liste des sujets, puis énoncé et rappels de cours d'un sujet (problemes.js). */
+.pb{display:flex;flex-direction:column;gap:14px;line-height:1.75}
+.pb h2{font-size:1.3rem}
+.pb h3{margin-top:10px}
+.pb-meta{color:var(--ink-soft);font-weight:500}
+.pb>p,.pb-q li>span{overflow-x:auto;overflow-y:hidden}
+.pb-q{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:12px}
+.pb-q ol{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.pb-q li>span{display:block}
+.pb-q li::marker{font-weight:700}
+.pb-tw{overflow-x:auto}
+.pb-table{border-collapse:collapse;font-size:.9375rem}
+.pb-table th,.pb-table td{border:1.5px solid var(--rule-strong);padding:8px 12px;text-align:center;min-width:3.4em;height:2.6em}
+.pb-table th{font-weight:600;background:var(--paper)}
+.pb-table th[scope="row"]{text-align:left}
+.pb-rappels .csec{margin-top:6px}
+.pb-nav{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center}
+.pb-nav a{font-weight:600;color:var(--ink);text-underline-offset:4px}
+@media print{
+  body{background:none;color:#000}
+  .sheet{border-left:0;max-width:none;margin:0;padding:0;min-height:0}
+  .mast,.pb-nav,.pb-foot,#jc-gate{display:none!important}
+  .card{border:0;box-shadow:none;padding:0;background:none}
+  .pb-rappels{break-before:page}
+  .pb-q>li,.csec,pre.code,.pb-table{break-inside:avoid}
+}

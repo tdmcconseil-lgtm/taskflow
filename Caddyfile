@@ -34,12 +34,15 @@ project.{$DOMAIN} {
 	# getrida.com/jeux/ (page qui liste les jeux), puis getrida.com/jeux/soldats/
 	# et getrida.com/jeux/sans-faute/ (choix de la matière, puis …/maths/ ou
 	# …/physique-chimie/ pour le choix de la classe, puis …/maths/seconde/,
-	# …/maths/premiere/, …/physique-chimie/seconde/) ; sans « / » final → redirigé.
+	# …/maths/premiere/, …/physique-chimie/seconde/ ; en maths de Seconde,
+	# …/seconde/qcm/ et …/seconde/problemes/) ; sans « / » final → redirigé.
 	redir /jeux /jeux/ permanent
 	redir /jeux/soldats /jeux/soldats/ permanent
 	redir /jeux/sans-faute /jeux/sans-faute/ permanent
 	redir /jeux/sans-faute/maths /jeux/sans-faute/maths/ permanent
 	redir /jeux/sans-faute/maths/seconde /jeux/sans-faute/maths/seconde/ permanent
+	redir /jeux/sans-faute/maths/seconde/qcm /jeux/sans-faute/maths/seconde/qcm/ permanent
+	redir /jeux/sans-faute/maths/seconde/problemes /jeux/sans-faute/maths/seconde/problemes/ permanent
 	redir /jeux/sans-faute/maths/premiere /jeux/sans-faute/maths/premiere/ permanent
 	redir /jeux/sans-faute/physique-chimie /jeux/sans-faute/physique-chimie/ permanent
 	redir /jeux/sans-faute/physique-chimie/seconde /jeux/sans-faute/physique-chimie/seconde/ permanent

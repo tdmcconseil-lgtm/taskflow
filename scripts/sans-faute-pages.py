@@ -6,20 +6,30 @@ Le jeu est rangé par matière, puis par classe :
   Sans faute  >  Mathématiques  >  Seconde, Première
               >  Physique-chimie  >  Seconde
 
+En mathématiques de Seconde, on choisit ensuite entre le QCM et les problèmes :
+
+  Sans faute  >  Mathématiques  >  Seconde  >  QCM, Problèmes
+
   python3 build.py apercu            -> pages à ouvrir telles quelles (aperçus) : matieres.html, maths.html,
-                                        physique-chimie.html, index.html (maths de Seconde), premiere.html, pc-seconde.html
+                                        physique-chimie.html, index.html (QCM de maths de Seconde), premiere.html,
+                                        pc-seconde.html, seconde.html (QCM ou problèmes), problemes-seconde.html
   python3 build.py portail <dossier> -> pages de getrida.com/jeux/sans-faute/ (connexion obligatoire) :
                                         <dossier>/index.html                          choix de la matière
                                         <dossier>/<matière>/index.html                choix de la classe
                                         <dossier>/<matière>/<classe>/index.html       le jeu
+                                      et, pour une classe qui a des problèmes :
+                                        <dossier>/<matière>/<classe>/index.html            QCM ou problèmes
+                                        <dossier>/<matière>/<classe>/qcm/index.html        le jeu
+                                        <dossier>/<matière>/<classe>/problemes/index.html  les problèmes
 
 Les fichiers communs (style.css, questions.js, questions2.js, questions3.js, cours.js, cours2.js, game.js,
-choix.js) restent à la racine du jeu ; ceux d'une classe sont dans son dossier.
+choix.js, problemes.js) restent à la racine du jeu ; ceux d'une classe sont dans son dossier. Les sujets des
+problèmes (problemes/sujets.js) sont fabriqués par scripts/sans-faute-problemes.py.
 """
 import os, sys
 
-VERSION = '10' # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
-COMPTE = '5'   # version de /jeux/compte.js (la même sur toutes les pages des jeux)
+VERSION = '11' # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
+COMPTE = '6'   # version de /jeux/compte.js (la même sur toutes les pages des jeux)
 SEARCH = ("Sans faute est un jeu de QCM de {matiere} de {niveau}, en français. On joue des parties de quinze questions, une par domaine, "
           "sur dix niveaux de difficulté, on affronte un problème « boss » à la fin de chaque niveau, on gagne ou on perd des points, des étoiles, "
           "des médailles et des badges, et on peut consulter une fiche de cours par domaine. La page ressemble à un cahier à grands carreaux le jour "
@@ -27,11 +37,15 @@ SEARCH = ("Sans faute est un jeu de QCM de {matiere} de {niveau}, en français. 
 
 # Une classe = un jeu à part entière, avec sa propre progression (jeu : identifiant côté compte getRIDA,
 # voir src/lib/jeux.ts). dossier : son dossier sous celui de la matière ; src : où sont ses fichiers ici.
+# problemes : la classe a aussi des problèmes ; sa page d'entrée propose alors le QCM ou les problèmes
+# (page : identifiant de cette page d'entrée ; page_pb : celui de la page des problèmes), et le jeu est
+# rangé dans un sous-dossier qcm/.
 CLASSES = {
     'seconde': dict(matiere='maths', dossier='seconde', src='', apercu='index.html', jeu='sans-faute',
                     nom='Seconde', lbl='Classe de seconde',
                     texte='Calcul, équations, fonctions, géométrie, vecteurs, statistiques, probabilités : quinze domaines.',
                     titre='Sans faute, Seconde', sous='Maths de seconde', niveau='seconde',
+                    problemes=True, page='sans-faute-2de', page_pb='sans-faute-2de-pb', apercu_modes='seconde.html', apercu_pb='problemes-seconde.html',
                     communs=['questions.js', 'questions2.js', 'questions3.js', 'cours.js', 'cours2.js'], propres=[]),
     # La Première reprend les outils et les figures (questions.js, questions2.js) et garde les fiches de
     # Seconde comme rappels (cours.js, cours2.js) ; questions3.js ne sert qu'à la Seconde.
@@ -65,7 +79,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 def page(cls, portail):
     """La page du jeu pour une classe."""
     c = CLASSES[cls]
-    base = '../../' if portail else ''
+    base = ('../../../' if c.get('problemes') else '../../') if portail else ''
     propre = '' if portail else c['src']
     v = '?v=' + VERSION if portail else ''
     matiere = MATIERES[c['matiere']]['nom'].lower()
@@ -151,7 +165,7 @@ def classes(mid, portail):
     cartes = ''
     for cid in m['classes']:
         c = CLASSES[cid]
-        lien = c['dossier'] + '/' if portail else c['apercu']
+        lien = c['dossier'] + '/' if portail else c.get('apercu_modes', c['apercu'])
         cartes += (f'      <section class="card classe-card" data-classe="{cid}">\n'
                    f'        <p class="lbl">{c["lbl"]}</p>\n        <h2>{c["nom"]}</h2>\n        <p>{c["texte"]}</p>\n'
                    f'        <p class="etat" data-jeu="{c["jeu"]}" aria-live="polite"></p>\n'
@@ -163,6 +177,58 @@ def classes(mid, portail):
                  f'Sans faute : un jeu gratuit de QCM {m["des"]} pour le lycée. Dix niveaux, quinze domaines, un boss par niveau et une fiche de cours par domaine.',
                  m['page'], m['sous'] + ' · 10 niveaux, du plus facile au plus difficile · 10 boss par classe', but, cartes,
                  '../' if portail else '', portail)
+
+def modes(cid, portail):
+    """Entrée d'une classe qui a des problèmes : on choisit entre le QCM et les problèmes."""
+    c = CLASSES[cid]
+    m = MATIERES[c['matiere']]
+    qcm, pb = ('qcm/', 'problemes/') if portail else (c['apercu'], c['apercu_pb'])
+    cartes = (f'      <section class="card classe-card" data-mode="qcm">\n        <p class="lbl">Pour s\'entraîner</p>\n        <h2>QCM</h2>\n'
+              f'        <p>Des parties de quinze questions, une par domaine, sur dix niveaux, avec un boss à la fin de chaque niveau et une fiche de cours par domaine.</p>\n'
+              f'        <p class="etat" data-jeu="{c["jeu"]}" aria-live="polite"></p>\n'
+              f'        <a class="btn primary" href="{qcm}" data-jouer="QCM" data-debut="Jouer au QCM" data-suite="Continuer le QCM">Jouer au QCM</a>\n      </section>\n'
+              f'      <section class="card classe-card" data-mode="problemes">\n        <p class="lbl">Pour approfondir</p>\n        <h2>Problèmes</h2>\n'
+              f'        <p>Cinq problèmes à chercher au brouillon, un par grande partie du programme, chacun avec ses rappels de cours.</p>\n'
+              f'        <p class="etat court">Environ 50 minutes par problème.</p>\n'
+              f'        <a class="btn primary" href="{pb}">Voir les problèmes</a>\n      </section>\n')
+    return choix(c['titre'], f'Sans faute, {m["nom"].lower()} de {c["nom"]} : un QCM sur dix niveaux et des problèmes à chercher au brouillon.',
+                 c['page'], c['sous'] + ' · un QCM et des problèmes', 'QCM ou problèmes ? Le QCM garde ta progression ; les problèmes se cherchent au brouillon.',
+                 cartes, '../../' if portail else '', portail)
+
+def problemes(cid, portail):
+    """Page des problèmes d'une classe : liste, puis énoncé et rappels de cours (problemes.js, sujets.js)."""
+    c = CLASSES[cid]
+    base = '../../../' if portail else ''
+    v = '?v=' + VERSION if portail else ''
+    sujets = 'sujets.js' if portail else 'problemes/' + cid + '/sujets.js'
+    matiere = MATIERES[c['matiere']]['nom'].lower()
+    head = ('<meta name="robots" content="noindex">\n'
+            f'<meta name="description" content="Sans faute : des problèmes de {matiere} de {c["niveau"]} à chercher au brouillon, avec des rappels de cours.">\n'
+            f'<script src="/jeux/compte.js?v={COMPTE}"></script>\n') if portail else ''
+    fil = '    <nav data-jc-fil></nav>\n' if portail else ''
+    return f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sans faute, problèmes</title>
+{head}{FONTS}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="{base}style.css{v}">
+</head>
+<body data-page="{c["page_pb"]}">
+<div class="sheet">
+  <header class="mast">
+{fil}    <h1>Sans faute</h1>
+    <p>{c["sous"]} · problèmes à chercher au brouillon</p>
+  </header>
+  <main id="app"><p class="loading">Préparation des problèmes…</p></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="{sujets}{v}"></script>
+<script src="{base}problemes.js{v}"></script>
+</body>
+</html>
+'''
 
 def write(path, text):
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
@@ -178,12 +244,21 @@ if __name__ == '__main__':
             write(os.path.join(here, m['apercu']), classes(mid, False))
         for cid, c in CLASSES.items():
             write(os.path.join(here, c['apercu']), page(cid, False))
+            if c.get('problemes'):
+                write(os.path.join(here, c['apercu_modes']), modes(cid, False))
+                write(os.path.join(here, c['apercu_pb']), problemes(cid, False))
     elif mode == 'portail' and len(sys.argv) > 2:
         out = sys.argv[2]
         write(os.path.join(out, 'index.html'), matieres(True))
         for mid in MATIERES:
             write(os.path.join(out, mid, 'index.html'), classes(mid, True))
         for cid, c in CLASSES.items():
-            write(os.path.join(out, c['matiere'], c['dossier'], 'index.html'), page(cid, True))
+            d = os.path.join(out, c['matiere'], c['dossier'])
+            if c.get('problemes'):
+                write(os.path.join(d, 'index.html'), modes(cid, True))
+                write(os.path.join(d, 'qcm', 'index.html'), page(cid, True))
+                write(os.path.join(d, 'problemes', 'index.html'), problemes(cid, True))
+            else:
+                write(os.path.join(d, 'index.html'), page(cid, True))
     else:
         sys.exit(__doc__)
