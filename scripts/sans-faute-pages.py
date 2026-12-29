@@ -11,7 +11,7 @@ ceux d'une classe sont dans son dossier.
 """
 import os, sys
 
-VERSION = '7'  # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
+VERSION = '8'  # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
 SEARCH = ("Sans faute est un jeu de QCM de mathématiques de {niveau}, en français. On joue des parties de quinze questions, une par domaine, "
           "sur dix niveaux de difficulté, on affronte un problème « boss » à la fin de chaque niveau, on gagne ou on perd des points, des étoiles, "
           "des médailles et des badges, et on peut consulter une fiche de cours par domaine. La page ressemble à un cahier à grands carreaux le jour "
@@ -35,9 +35,9 @@ def page(cls, portail):
     if portail:
         head = ('<meta name="robots" content="noindex">\n'
                 f'<meta name="description" content="Sans faute : un jeu gratuit de QCM de mathématiques de {c["niveau"]}. Dix niveaux, du plus facile au plus difficile, quinze domaines, un boss par niveau, des points, des étoiles et une fiche de cours par domaine.">\n'
-                '<script src="/jeux/compte.js?v=3"></script>\n')
+                '<script src="/jeux/compte.js?v=4"></script>\n')
     scripts = [base + f + v for f in c['communs']] + [propre + f + v for f in c['propres']] + [base + 'game.js' + v]
-    autre = '<a href="../">Changer de classe</a>' if portail else ''
+    fil = '    <nav data-jc-fil></nav>\n' if portail else ''  # fil d'Ariane, écrit par /jeux/compte.js
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -54,8 +54,8 @@ def page(cls, portail):
 <body>
 <div class="sheet">
   <header class="mast">
-    <h1>Sans faute</h1>
-    <p class="classe"><span>{c["sous"]} · 10 niveaux, du plus facile au plus difficile · 15 domaines · 10 boss</span>{autre}</p>
+{fil}    <h1>Sans faute</h1>
+    <p>{c["sous"]} · 10 niveaux, du plus facile au plus difficile · 15 domaines · 10 boss</p>
   </header>
   <main id="app"><p class="loading">Préparation des questions…</p></main>
 </div>
@@ -68,9 +68,9 @@ def chooser(portail):
     v = '?v=' + VERSION if portail else ''
     head = ('<meta name="robots" content="noindex">\n'
             '<meta name="description" content="Sans faute : un jeu gratuit de QCM de mathématiques pour le lycée, en Seconde et en Première spécialité. Dix niveaux, quinze domaines, un boss par niveau et une fiche de cours par domaine.">\n'
-            '<script src="/jeux/compte.js?v=3"></script>\n') if portail else ''
+            '<script src="/jeux/compte.js?v=4"></script>\n') if portail else ''
     seconde, premiere = ('seconde/', 'premiere/') if portail else ('index.html', 'premiere.html')
-    retour = '<a class="link" href="/jeux/">Tous les jeux</a>' if portail else ''
+    fil = '    <nav data-jc-fil></nav>\n' if portail else ''
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -85,7 +85,7 @@ def chooser(portail):
 <body>
 <div class="sheet">
   <header class="mast">
-    <h1>Sans faute</h1>
+{fil}    <h1>Sans faute</h1>
     <p>Des QCM de maths pour le lycée · 10 niveaux, du plus facile au plus difficile · 10 boss par classe</p>
   </header>
   <main id="app">
@@ -106,7 +106,7 @@ def chooser(portail):
         <a class="btn primary" href="{premiere}">Jouer en Première</a>
       </section>
     </div>
-    <footer class="foot"><div class="account" data-jc-compte>{'' if portail else '<span>Progression enregistrée dans ce navigateur, sur cet appareil.</span>'}</div>{retour}</footer>
+    <footer class="foot"><div class="account" data-jc-compte>{'' if portail else '<span>Progression enregistrée dans ce navigateur, sur cet appareil.</span>'}</div></footer>
   </main>
 </div>
 <script src="classes.js{v}"></script>
