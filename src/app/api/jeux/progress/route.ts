@@ -16,6 +16,7 @@ import { prisma } from "@/lib/prisma";
 import { parseGame, type GameSlug } from "@/lib/jeux";
 import {
   currentPlayer,
+  playerJson,
   gamesJson as json,
   gamesOriginAllowed,
   gamesPreflight,
@@ -52,7 +53,7 @@ export async function GET(request: Request) {
 
   const row = await progressOf(user.id, game);
   return json(request, {
-    user: { id: user.id, firstName: user.firstName },
+    user: playerJson(user),
     data: row?.data ?? null,
     updatedAt: row?.updatedAt.toISOString() ?? null,
   });

@@ -71,3 +71,22 @@ export function summarizeProgress(data: unknown): ProgressSummary {
     unlocked: num(d.unlocked),
   };
 }
+
+export type SoldatsSummary = { won: number; lost: number; answers: number; stars: number; coins: number; done: boolean; bossDone: boolean };
+
+/** Les mêmes chiffres pour Soldats multiplicateurs, dont l'état a une autre forme. */
+export function summarizeSoldats(data: unknown): SoldatsSummary {
+  const d = typeof data === "object" && data !== null && !Array.isArray(data) ? (data as Record<string, unknown>) : {};
+  const values = (v: unknown) => (typeof v === "object" && v !== null && !Array.isArray(v) ? Object.values(v as Record<string, unknown>) : []);
+  // prog : par difficulté, { unlocked, best: { niveau: étoiles } }.
+  const stars = values(d.prog).reduce<number>(
+    (total, p) => total + values((p as Record<string, unknown> | null)?.best).reduce<number>((t, value) => t + num(value), 0),
+    0,
+  );
+  return { won: num(d.won), lost: num(d.lost), answers: num(d.answers), stars, coins: num(d.coins), done: d.done === true, bossDone: d.bossDone === true };
+}
+
+/** Le résumé d'un dossier, selon le jeu. */
+export function summarizeGame(game: string, data: unknown): ProgressSummary | SoldatsSummary {
+  return game === "soldats" ? summarizeSoldats(data) : summarizeProgress(data);
+}

@@ -28,8 +28,8 @@ problèmes (problemes/sujets.js) sont fabriqués par scripts/sans-faute-probleme
 """
 import os, sys
 
-VERSION = '12' # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
-COMPTE = '6'   # version de /jeux/compte.js (la même sur toutes les pages des jeux)
+VERSION = '13' # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
+COMPTE = '7'   # version de /jeux/compte.js (la même sur toutes les pages des jeux)
 SEARCH = ("Sans faute est un jeu de QCM de {matiere} de {niveau}, en français. On joue des parties de quinze questions, une par domaine, "
           "sur dix niveaux de difficulté, on affronte un problème « boss » à la fin de chaque niveau, on gagne ou on perd des points, des étoiles, "
           "des médailles et des badges, et on peut consulter une fiche de cours par domaine. La page ressemble à un cahier à grands carreaux le jour "

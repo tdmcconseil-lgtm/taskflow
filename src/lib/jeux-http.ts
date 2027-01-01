@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 import { appUrl } from "@/lib/urls";
 import { gamesOrigin } from "@/lib/jeux";
+import { gamesAdminEmails } from "@/lib/jeux-admin";
 
 export function gamesHeaders(request: Request): Record<string, string> {
   const headers: Record<string, string> = { "cache-control": "no-store", vary: "Origin" };
@@ -51,11 +52,21 @@ export function gamesOriginAllowed(request: Request): boolean {
 }
 
 /** La personne connectée, ou null (pas de session, ou compte supprimé). */
-export async function currentPlayer() {
+// admin : cette personne a-t-elle accès à l'administration des jeux (voir
+// src/lib/jeux-admin.ts) ? Les pages s'en servent seulement pour lui montrer les
+// liens vers l'administration ; l'accès lui-même est vérifié par chaque API.
+export async function currentPlayer(): Promise<{ id: string; firstName: string; admin: boolean } | null> {
   const session = await getSession();
   if (!session) return null;
-  return prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    select: { id: true, firstName: true },
+    select: { id: true, firstName: true, email: true },
   });
+  if (!user) return null;
+  return { id: user.id, firstName: user.firstName, admin: gamesAdminEmails().includes(user.email.trim().toLowerCase()) };
+}
+
+/** Ce que les pages des jeux reçoivent sur la personne connectée (« admin » seulement pour qui l'est). */
+export function playerJson(user: { id: string; firstName: string; admin: boolean }) {
+  return user.admin ? { id: user.id, firstName: user.firstName, admin: true } : { id: user.id, firstName: user.firstName };
 }

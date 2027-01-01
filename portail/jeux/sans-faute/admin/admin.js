@@ -1,15 +1,16 @@
-/* Sans faute : administration (consultation seule des dossiers des joueurs).
+/* Jeux du portail : administration (consultation seule des dossiers des joueurs).
  *
  * Toutes les données viennent de project.getrida.com/api/jeux/admin/… (GET uniquement), qui vérifie
  * côté serveur que le compte connecté a le droit de les lire. Rien ici ne peut modifier un dossier.
  * Les valeurs affichées viennent de comptes d'utilisateurs et de l'état du jeu écrit par leur
  * navigateur : tout est échappé, et on n'y lit que des nombres et des textes courts.
  *
- * Le jeu est rangé par matière, puis par classe, et l'administration suit ce rangement :
+ * Sans faute est rangé par matière, puis par classe, et l'administration suit ce rangement ;
+ * Soldats multiplicateurs, l'autre jeu, y figure comme une entrée de plus :
  *   #ensemble                 vue d'ensemble : tous les joueurs, avec leur avancement dans chaque
- *                             matière et chaque classe (une colonne par classe) ;
- *   #classe=<classe>          les joueurs d'une classe d'une matière ;
- *   #joueur=<id>[&classe=…]   le dossier d'une personne, matière par matière.
+ *                             matière et chaque classe de Sans faute, et dans Soldats multiplicateurs ;
+ *   #classe=<classe>          les joueurs d'une classe d'une matière, ou de Soldats multiplicateurs ;
+ *   #joueur=<id>[&classe=…]   le dossier d'une personne, jeu par jeu et matière par matière.
  */
 (function () {
   'use strict';
@@ -29,7 +30,10 @@
     { id: 'physique-chimie', nom: 'Physique-chimie', classes: [
       { id: 'pc-seconde', nom: 'Seconde', titre: 'Physique-chimie, Seconde', en: 'en physique-chimie de Seconde', game: 'sans-faute-pc2',
         rangs: ['Apprenti', 'Observateur', 'Expérimentateur', 'Laborantin', 'Technicien', 'Chercheur', 'Virtuose', 'Maître', 'Grand maître', 'Légende'],
-        domains: [['mel', 'Corps purs et mélanges'], ['sol', 'Solutions aqueuses'], ['ato', 'Atome et noyau'], ['cor', 'Électrons et tableau périodique'], ['qte', 'Molécules et quantité de matière'], ['chi', 'Transformations chimiques'], ['nuc', 'Transformations physiques et nucléaires'], ['mvt', 'Décrire un mouvement'], ['frc', 'Forces et interactions'], ['ine', 'Principe d\'inertie'], ['son', 'Sons'], ['lum', 'Lumière et spectres'], ['len', 'Lentilles et vision'], ['cir', 'Circuits électriques'], ['mes', 'Mesures et ordres de grandeur']] }] }];
+        domains: [['mel', 'Corps purs et mélanges'], ['sol', 'Solutions aqueuses'], ['ato', 'Atome et noyau'], ['cor', 'Électrons et tableau périodique'], ['qte', 'Molécules et quantité de matière'], ['chi', 'Transformations chimiques'], ['nuc', 'Transformations physiques et nucléaires'], ['mvt', 'Décrire un mouvement'], ['frc', 'Forces et interactions'], ['ine', 'Principe d\'inertie'], ['son', 'Sons'], ['lum', 'Lumière et spectres'], ['len', 'Lentilles et vision'], ['cir', 'Circuits électriques'], ['mes', 'Mesures et ordres de grandeur']] }] },
+    // L'autre jeu du portail : une seule « classe », et un état d'une autre forme (type: 'soldats').
+    { id: 'soldats', nom: 'Soldats multiplicateurs', classes: [
+      { id: 'soldats', nom: 'Batailles', titre: 'Soldats multiplicateurs', en: 'dans Soldats multiplicateurs', game: 'soldats', type: 'soldats' }] }];
   var CLASSES = [];
   MATIERES.forEach(function (m) { m.classes.forEach(function (c) { c.matiere = m; CLASSES.push(c); }); });
   var cls = null; // classe affichée (null : vue d'ensemble)
@@ -77,7 +81,7 @@
     var h = '<div class="tiles" id="all"></div><nav class="tabs" aria-label="Matière">' +
       '<a href="#ensemble"' + (cls ? '' : ' class="on" aria-current="page"') + '>Vue d\'ensemble</a>' +
       MATIERES.map(function (m) { return '<a href="#classe=' + m.classes[0].id + '"' + (cls && cls.matiere === m ? ' class="on" aria-current="true"' : '') + '>' + esc(m.nom) + '</a>'; }).join('') + '</nav>';
-    if (cls) h += '<nav class="tabs sub" aria-label="Classe, ' + esc(cls.matiere.nom.toLowerCase()) + '">' +
+    if (cls && cls.type !== 'soldats') h += '<nav class="tabs sub" aria-label="Classe, ' + esc(cls.matiere.nom.toLowerCase()) + '">' +
       cls.matiere.classes.map(function (c) { return '<a href="#classe=' + c.id + '"' + (c === cls ? ' class="on" aria-current="page"' : '') + '>' + esc(c.nom) + '</a>'; }).join('') + '</nav>';
     h += '<div class="tiles" id="tiles"></div>' + (cls && cls.note ? '<p class="hint" id="note">' + esc(cls.note) + '</p>' : '') +
       '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="Chercher par adresse e-mail, prénom ou nom" aria-label="Chercher un joueur" value="' + esc(query) + '"></div>' +
@@ -87,14 +91,14 @@
   }
   function load() { if (cls) loadList(); else loadOverview(); }
   function signedIn(b) { who.innerHTML = 'Connecté : <b>' + esc(b.admin && b.admin.email) + '</b> · <a data-jc-logout href="' + esc(JC.logoutUrl()) + '">Se déconnecter</a>'; }
-  function total(n) { document.getElementById('all').innerHTML = '<div class="tile"><b>' + fmt(n) + '</b><span>' + (n > 1 ? 'personnes ont' : 'personne a') + ' un compte sur ce jeu, toutes matières et classes confondues</span></div>'; }
+  function total(n) { document.getElementById('all').innerHTML = '<div class="tile"><b>' + fmt(n) + '</b><span>' + (n > 1 ? 'personnes ont' : 'personne a') + ' un compte sur les jeux, tous jeux, matières et classes confondus</span></div>'; }
 
   /* ---------- vue d'ensemble : tous les joueurs, une colonne par classe ---------- */
   var people = [], tri = { key: 'activite', dir: -1 };
   function sortValue(p, key) {
     if (key === 'nom') return (String(p.lastName || '') + ' ' + String(p.firstName || '')).trim().toLowerCase();
     if (key === 'activite') return new Date(p.updatedAt).getTime() || 0;
-    var c = obj(obj(p.classes)[key]); return c.summary ? num(obj(c.summary).xp) : null; // une classe : ses points
+    var c = obj(obj(p.classes)[key]); return c.summary ? num(obj(c.summary)[key === 'soldats' ? 'won' : 'xp']) : null; // une classe : ses points ; Soldats : ses victoires
   }
   function sorted() {
     return people.slice().sort(function (a, b) {
@@ -112,8 +116,12 @@
   function cell(c, p) {
     var e = obj(obj(p.classes)[c.game]); if (!e.summary) return '<td class="muted">—</td>';
     var s = obj(e.summary), r = rank(num(s.xp));
+    if (c.type === 'soldats') return '<td><b>' + pl(num(s.won), 'victoire', 'victoires') + '</b> · ' + pl(num(s.lost), 'défaite', 'défaites') + '<br><span class="small muted">' +
+      (num(s.won) + num(s.lost) ? pl(num(s.stars), 'étoile', 'étoiles') + ' · ' + pl(num(s.answers), 'bonne réponse', 'bonnes réponses') : 'aucune bataille terminée') + '</span></td>';
     return '<td><b>Rang ' + (r + 1) + '</b> · ' + esc(rankName(c, r)) + '<br><span class="small muted">' + (num(s.games) ? pl(num(s.stars), 'étoile', 'étoiles') + ' · ' + pl(num(s.games), 'partie', 'parties') : 'aucune partie terminée') + '</span></td>';
   }
+  // « 01/01/2027 22:46 » sur deux lignes : la date, puis l'heure.
+  function twoLines(t) { var i = t.indexOf(' '); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<br><span class="small muted">' + esc(t.slice(i + 1)) + '</span>'; }
   function drawOverview() {
     var el = document.getElementById('results'); if (!el) return;
     if (!people.length) { el.innerHTML = ''; return; }
@@ -123,13 +131,13 @@
       CLASSES.map(function (c) { return th(c.game, c.nom, ' class="sub"'); }).join('') + '</tr></thead><tbody>';
     sorted().forEach(function (p) {
       h += '<tr class="row" tabindex="0" data-id="' + esc(p.id) + '"><td><b>' + esc(fullName(p)) + '</b><br><span class="small muted">' + esc(p.email) + '</span></td>' +
-        CLASSES.map(function (c) { return cell(c, p); }).join('') + '<td>' + esc(shortDate(p.updatedAt)) + '</td></tr>';
+        CLASSES.map(function (c) { return cell(c, p); }).join('') + '<td>' + twoLines(shortDate(p.updatedAt)) + '</td></tr>';
     });
     el.innerHTML = h + '</tbody></table></div>';
   }
   function loadOverview() {
     var mine = ++seq;
-    api('ensemble?game=' + CLASSES[0].game + '&q=' + encodeURIComponent(query)).then(function (res) {
+    api('ensemble?q=' + encodeURIComponent(query)).then(function (res) {
       if (mine !== seq || cls || location.hash.indexOf('#joueur=') === 0) return;
       if (refused(res)) return;
       var b = res.body, counts = obj(b.counts); people = Array.isArray(b.results) ? b.results : [];
@@ -143,7 +151,7 @@
       document.getElementById('hint').textContent = query.trim()
         ? (b.total ? pl(b.total, 'résultat', 'résultats') + (b.total > people.length ? ' · les ' + people.length + ' premiers sont affichés' : '') : 'Aucun joueur ne correspond à cette recherche.')
         : (b.players > people.length ? 'Les ' + people.length + ' joueurs les plus récemment actifs. Utilise la recherche pour trouver les autres.'
-          : b.players ? 'Tous les joueurs, avec leur avancement dans chaque matière. Clique sur un titre de colonne pour trier, sur une ligne pour ouvrir le dossier.' : 'Personne n\'a encore de dossier.');
+          : b.players ? 'Tous les joueurs, avec leur avancement dans chaque matière et dans chaque jeu. Clique sur un titre de colonne pour trier, sur une ligne pour ouvrir le dossier.' : 'Personne n\'a encore de dossier.');
       drawOverview();
     }).catch(failed);
   }
@@ -160,12 +168,19 @@
       total(num(b.players));
       document.getElementById('tiles').innerHTML =
         '<div class="tile"><b>' + fmt(b.count) + '</b><span>' + (b.count > 1 ? 'personnes ont' : 'personne a') + ' un dossier ' + esc(c.en) + '</span></div>' +
-        '<div class="tile"><b>' + fmt(b.played) + '</b><span>' + (b.played > 1 ? 'y ont' : 'y a') + ' terminé au moins une partie</span></div>';
+        '<div class="tile"><b>' + fmt(b.played) + '</b><span>' + (b.played > 1 ? 'y ont' : 'y a') + ' terminé au moins une ' + (c.type === 'soldats' ? 'bataille' : 'partie') + '</span></div>';
       document.getElementById('hint').textContent = query.trim()
         ? (b.total ? pl(b.total, 'résultat', 'résultats') + (b.total > rows.length ? ' · les ' + rows.length + ' premiers sont affichés' : '') : 'Aucun joueur ' + c.en + ' ne correspond à cette recherche.')
         : (b.count > rows.length ? 'Les ' + rows.length + ' dossiers les plus récents ' + c.en + '. Utilise la recherche pour trouver les autres.' : b.count ? 'Tous les dossiers ' + c.en + ', du plus récent au plus ancien.' : 'Personne n\'a encore de dossier ' + c.en + '.');
       var h = '';
-      if (rows.length) {
+      if (rows.length && c.type === 'soldats') {
+        h = '<div class="tablewrap"><table><thead><tr><th>Nom</th><th>Adresse e-mail</th><th class="n">Victoires</th><th class="n">Défaites</th><th class="n">Bonnes réponses</th><th class="n">Étoiles</th><th class="n">Pièces</th><th>Jeu terminé</th><th>Dernière activité</th></tr></thead><tbody>';
+        rows.forEach(function (r) {
+          var s = obj(r.summary);
+          h += '<tr class="row" tabindex="0" data-id="' + esc(r.id) + '"><td>' + esc(fullName(r)) + '</td><td>' + esc(r.email) + '</td><td class="n">' + fmt(s.won) + '</td><td class="n">' + fmt(s.lost) + '</td><td class="n">' + fmt(s.answers) + '</td><td class="n">' + fmt(s.stars) + '</td><td class="n">' + fmt(s.coins) + '</td><td>' + (s.done === true ? '<span class="ok">Oui</span>' : '<span class="muted">pas encore</span>') + '</td><td>' + esc(shortDate(r.updatedAt)) + '</td></tr>';
+        });
+        h += '</tbody></table></div>';
+      } else if (rows.length) {
         h = '<div class="tablewrap"><table><thead><tr><th>Nom</th><th>Adresse e-mail</th><th>Rang</th><th class="n">XP</th><th class="n">Étoiles</th><th class="n">Médailles</th><th class="n">Parties</th><th>Dernière activité</th></tr></thead><tbody>';
         rows.forEach(function (r) {
           var s = obj(r.summary), k = rank(num(s.xp));
@@ -205,7 +220,7 @@
       '<div class="tile"><b>' + fmt(xp) + '</b><span>points d\'expérience</span></div>' +
       '<div class="tile"><b>' + totalStars + ' / 30</b><span>étoiles</span></div>' +
       '<div class="tile"><b>' + totalMedals + ' / 10</b><span>médailles de boss</span></div>' +
-      '<div class="tile"><b>' + fmt(d.games) + '</b><span>parties terminées</span></div>' +
+      '<div class="tile"><b>' + fmt(d.games) + '</b><span>' + (num(d.games) > 1 ? 'parties terminées' : 'partie terminée') + '</span></div>' +
       '<div class="tile"><b>' + fmt(d.days) + '</b><span>' + (num(d.days) > 1 ? 'jours' : 'jour') + ' de suite · dernier jour joué : ' + esc(day(d.last)) + '</span></div></div>';
     h += '<h4>Niveaux</h4><div class="tablewrap"><table><thead><tr><th class="n">Niveau</th><th>Nom</th><th>État</th><th>Étoiles</th><th class="n">Record</th><th>Boss</th><th>Partie en cours</th></tr></thead><tbody>';
     for (l = 1; l <= 10; l++) {
@@ -229,6 +244,49 @@
       '<div class="tile"><b>' + fmt(d.revOK) + '</b><span>erreurs corrigées en Revanche</span></div></div>';
     return h;
   }
+  /* Soldats multiplicateurs : l'état du jeu (repris de portail/jeux/soldats/index.html) contient
+   * won, lost, answers, coins, name (pseudo), done, bossDone, prog (par difficulté : { unlocked, best:
+   * { niveau: étoiles } }), stats (par multiplication « axb » : { ok, ko }) et run (séries en cours). */
+  var S_DIFF = [['Facile', 3], ['Moyen', 4], ['Difficile', 5], ['Expert', 6], ['Légende', 7], ['Secret', 1]];
+  function sNeed(k) { var p = k.split('x').map(Number), a = p[0], b = p[1]; return a > 12 && b > 12 ? 5 : [1, 2, 3, 5, 10].some(function (v) { return v === a || v === b; }) ? 2 : a >= 7 && b >= 7 ? 4 : 3; }
+  function sStars(d) { var t = 0, prog = obj(d.prog), i, k, best; for (i in prog) { best = obj(obj(prog[i]).best); for (k in best) t += num(best[k]); } return t; }
+  function soldatsHtml(p) {
+    var d = obj(p.data), prog = obj(d.prog), stats = obj(d.stats), run = obj(d.run), agg = {}, k, keys, ok = 0, ko = 0;
+    for (k in stats) { // on réunit « 7x8 » et « 8x7 »
+      var ab = k.split('x').map(Number), v = obj(stats[k]); if (!(ab[0] >= 2 && ab[1] >= 2)) continue;
+      var n = Math.min(ab[0], ab[1]) + 'x' + Math.max(ab[0], ab[1]); agg[n] = agg[n] || { ok: 0, ko: 0 }; agg[n].ok += num(v.ok); agg[n].ko += num(v.ko);
+    }
+    keys = Object.keys(agg); keys.forEach(function (x) { ok += agg[x].ok; ko += agg[x].ko; });
+    var mast = Object.keys(run).filter(function (x) { return /^\d+x\d+$/.test(x) && num(run[x]) >= sNeed(x); }).length;
+    var pseudo = typeof d.name === 'string' && d.name.trim() ? d.name.trim().slice(0, 20) : '';
+    var h = '<p class="muted">Dossier ouvert le ' + esc(date(p.createdAt)) + ' · dernière activité le ' + esc(date(p.updatedAt, true)) + (pseudo ? ' · pseudo dans le jeu : <b>' + esc(pseudo) + '</b>' : '') + '</p>';
+    h += '<h4>Vue d\'ensemble</h4><div class="tiles">' +
+      '<div class="tile"><b>' + fmt(d.won) + '</b><span>' + (num(d.won) > 1 ? 'batailles gagnées' : 'bataille gagnée') + '</span></div>' +
+      '<div class="tile"><b>' + fmt(d.lost) + '</b><span>' + (num(d.lost) > 1 ? 'batailles perdues' : 'bataille perdue') + '</span></div>' +
+      '<div class="tile"><b>' + fmt(d.answers) + '</b><span>' + (num(d.answers) > 1 ? 'bonnes réponses' : 'bonne réponse') + ' en bataille</span></div>' +
+      '<div class="tile"><b>' + fmt(sStars(d)) + '</b><span>' + (sStars(d) > 1 ? 'étoiles' : 'étoile') + '</span></div>' +
+      '<div class="tile"><b>' + fmt(mast) + '</b><span>' + (mast > 1 ? 'multiplications maîtrisées' : 'multiplication maîtrisée') + '</span></div>' +
+      '<div class="tile"><b>' + fmt(d.coins) + '</b><span>' + (num(d.coins) > 1 ? 'pièces' : 'pièce') + '</span></div></div>';
+    h += '<p class="hint">' + (d.done === true ? 'Jeu terminé : la difficulté Légende est réussie.' : 'Jeu pas encore terminé.') + (d.bossDone === true ? ' Boss final vaincu.' : '') + '</p>';
+    h += '<h4>Difficultés</h4><div class="tablewrap"><table><thead><tr><th>Difficulté</th><th>État</th><th class="n">Niveaux réussis</th><th class="n">Étoiles</th></tr></thead><tbody>';
+    S_DIFF.forEach(function (x, i) {
+      var pr = obj(prog[i]), best = obj(pr.best), wins = 0, st = 0, l;
+      for (l in best) if (+l <= x[1]) { wins++; st += num(best[l]); }
+      h += '<tr><td>' + x[0] + '</td><td>' + (wins >= x[1] ? '<span class="ok">Réussie</span>' : (wins || num(pr.unlocked) > 1 || prog[i]) ? 'Commencée' : '<span class="muted">pas commencée</span>') + '</td><td class="n">' + wins + ' / ' + x[1] + '</td><td class="n">' + st + ' / ' + 3 * x[1] + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<h4>Multiplications · ' + (ok + ko ? Math.round(ok / (ok + ko) * 100) + ' % de réussite sur ' + pl(ok + ko, 'réponse', 'réponses') : 'pas encore de réponse') + '</h4>';
+    var weak = keys.filter(function (x) { return agg[x].ko > 0; }).sort(function (a, b) { return agg[b].ko - agg[a].ko || agg[a].ok - agg[b].ok; }).slice(0, 10);
+    if (weak.length) {
+      h += '<div class="tablewrap"><table><thead><tr><th>Les plus souvent ratées</th><th class="n">Erreurs</th><th class="n">Bonnes réponses</th><th>Réussite</th><th>État</th></tr></thead><tbody>';
+      weak.forEach(function (x) {
+        var a = agg[x], rate = Math.round(a.ok / (a.ok + a.ko) * 100);
+        h += '<tr><td>' + esc(x.replace('x', ' × ')) + '</td><td class="n">' + fmt(a.ko) + '</td><td class="n">' + fmt(a.ok) + '</td><td><span class="bar"><i style="width:' + rate + '%"></i></span>' + rate + ' %</td><td>' + (num(run[x]) >= sNeed(x) ? '<span class="ok">Maîtrisée</span>' : '<span class="muted">à retravailler</span>') + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    } else h += '<p class="muted">' + (ok ? 'Aucune erreur enregistrée.' : 'Aucune multiplication jouée.') + '</p>';
+    return h;
+  }
   // Le dossier réunit toutes les matières et toutes les classes ; la matière et la classe d'où l'on vient
   // sont affichées en premier. from : la classe d'où l'on vient, ou null depuis la vue d'ensemble.
   function loadPlayer(id, from) {
@@ -245,10 +303,15 @@
       var h = back + '<div class="id"><h2>' + esc(fullName(u)) + '</h2><div>' + esc(u.email) + '</div>' +
         '<div class="muted">Compte getRIDA créé le ' + esc(date(u.createdAt)) + '</div></div>';
       // en un coup d'œil : une ligne par classe
-      h += '<h4>En un coup d\'œil</h4><div class="tablewrap"><table id="resume"><thead><tr><th>Matière</th><th>Classe</th><th>Rang</th><th class="n">XP</th><th class="n">Étoiles</th><th class="n">Médailles</th><th class="n">Parties</th><th>Dernière activité</th></tr></thead><tbody>';
+      h += '<h4>En un coup d\'œil</h4><div class="tablewrap"><table id="resume"><thead><tr><th>Jeu ou matière</th><th>Classe</th><th>Rang</th><th class="n">XP</th><th class="n">Étoiles</th><th class="n">Médailles</th><th class="n">Parties</th><th>Dernière activité</th></tr></thead><tbody>';
       order.forEach(function (c, n) {
         if (all[n].status !== 200) { h += '<tr><td>' + esc(c.matiere.nom) + '</td><td>' + esc(c.nom) + '</td><td class="muted" colspan="6">pas de dossier</td></tr>'; return; }
         var p = obj(all[n].body.progress), d = obj(p.data), st = obj(d.stars), md = obj(d.medals), xp = num(d.xp), r = rank(xp), ts = 0, tm = 0, l;
+        if (c.type === 'soldats') {
+          h += '<tr><td>' + esc(c.matiere.nom) + '</td><td><button type="button" class="jump" data-sec="sec-' + c.id + '">' + esc(c.nom) + '</button></td><td colspan="2">' + pl(num(d.won), 'victoire', 'victoires') + ' · ' + pl(num(d.lost), 'défaite', 'défaites') +
+            '</td><td class="n">' + fmt(sStars(d)) + '</td><td class="n muted">—</td><td class="n">' + fmt(num(d.won) + num(d.lost)) + '</td><td>' + esc(shortDate(p.updatedAt)) + '</td></tr>';
+          return;
+        }
         for (l = 1; l <= 10; l++) { ts += Math.max(0, Math.min(3, num(st[l]))); if (md[l]) tm++; }
         h += '<tr><td>' + esc(c.matiere.nom) + '</td><td><button type="button" class="jump" data-sec="sec-' + c.id + '">' + esc(c.nom) + '</button></td><td>' + (r + 1) + ' · ' + esc(rankName(c, r)) + '</td><td class="n">' + fmt(xp) +
           '</td><td class="n">' + ts + ' / 30</td><td class="n">' + tm + ' / 10</td><td class="n">' + fmt(d.games) + '</td><td>' + esc(shortDate(p.updatedAt)) + '</td></tr>';
@@ -259,7 +322,7 @@
         order.forEach(function (c, n) {
           if (c.matiere !== m) return;
           h += '<section class="classe" id="sec-' + c.id + '"><h3 class="ctitle">' + esc(c.nom) + '</h3>' + (c.note ? '<p class="hint">' + esc(c.note) + '</p>' : '') +
-            (all[n].status === 200 ? classeHtml(c, obj(all[n].body.progress)) : '<p class="muted">Pas de dossier ici.</p>') + '</section>';
+            (all[n].status !== 200 ? '<p class="muted">Pas de dossier ici.</p>' : c.type === 'soldats' ? soldatsHtml(obj(all[n].body.progress)) : classeHtml(c, obj(all[n].body.progress))) + '</section>';
         });
         h += '</section>';
       });

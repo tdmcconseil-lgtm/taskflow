@@ -1,24 +1,24 @@
-// Vue d'ensemble des joueurs d'un jeu du portail, toutes matières et classes
-// réunies, pour l'administration (lecture seule, accès réservé : voir
+// Vue d'ensemble des joueurs des jeux du portail, tous jeux, matières et classes
+// réunis, pour l'administration (lecture seule, accès réservé : voir
 // src/lib/jeux-admin.ts).
-//  - GET ?game=<jeu>&q=<recherche>
+//  - GET ?q=<recherche>[&game=<jeu>]
 //      → { admin, games, players, counts, total,
 //          results: [{ id, firstName, lastName, email, updatedAt, classes }] }
-//    game    : n'importe quel jeu de la famille (voir gameFamily) ; la réponse
-//              couvre toute la famille ;
-//    games   : les jeux de la famille, c'est-à-dire les classes de chaque matière ;
-//    players : nombre de personnes ayant au moins un dossier dans la famille ;
+//    game    : absent → tous les jeux du portail ; sinon, seulement la famille de
+//              ce jeu (voir gameFamily) ;
+//    games   : les jeux couverts par la réponse ;
+//    players : nombre de personnes ayant au moins un dossier dans ces jeux ;
 //    counts  : pour chaque jeu, le nombre de personnes qui y ont un dossier ;
 //    q       : mots cherchés dans l'email, le prénom et le nom (sans tenir compte
 //              de la casse ni des accents) ; vide → tout le monde ;
 //    results : une ligne par personne, de la plus récemment active à la moins
 //              récente (updatedAt : sa dernière activité, tous jeux confondus) ;
 //    classes : pour chaque jeu où elle a un dossier, { updatedAt, summary }
-//              (summary : quelques chiffres du dossier, voir summarizeProgress).
+//              (summary : quelques chiffres du dossier, voir summarizeGame).
 import { prisma } from "@/lib/prisma";
-import { gameFamily, parseGame } from "@/lib/jeux";
+import { GAME_SLUGS, gameFamily, parseGame } from "@/lib/jeux";
 import { gamesJson as json, gamesPreflight } from "@/lib/jeux-http";
-import { checkGamesAdmin, foldText, summarizeProgress, type ProgressSummary } from "@/lib/jeux-admin";
+import { checkGamesAdmin, foldText, summarizeGame } from "@/lib/jeux-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -40,9 +40,10 @@ export async function GET(request: Request) {
   if (admin.status === "forbidden") return json(request, { error: "forbidden", email: admin.email }, 403);
 
   const url = new URL(request.url);
-  const game = parseGame(url.searchParams.get("game"));
-  if (!game) return json(request, { error: "game" }, 400);
-  const family = [...gameFamily(game)];
+  const asked = url.searchParams.get("game");
+  const game = parseGame(asked);
+  if (asked !== null && !game) return json(request, { error: "game" }, 400);
+  const family = game ? [...gameFamily(game)] : [...GAME_SLUGS];
   const terms = foldText(url.searchParams.get("q")).split(/\s+/).filter(Boolean).slice(0, 6);
 
   // Du plus récent au plus ancien : la première ligne rencontrée pour une
@@ -94,10 +95,7 @@ export async function GET(request: Request) {
       email: person.user.email,
       updatedAt: person.updatedAt.toISOString(),
       classes: Object.fromEntries(
-        person.rows.map((row): [string, { updatedAt: string; summary: ProgressSummary }] => [
-          row.game,
-          { updatedAt: row.updatedAt.toISOString(), summary: summarizeProgress(dataById.get(row.id)) },
-        ]),
+        person.rows.map((row) => [row.game, { updatedAt: row.updatedAt.toISOString(), summary: summarizeGame(row.game, dataById.get(row.id)) }]),
       ),
     })),
   });
