@@ -49,3 +49,25 @@ export function foldText(value: string | null | undefined): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 }
+
+function num(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+}
+
+export type ProgressSummary = { xp: number; games: number; stars: number; medals: number; unlocked: number };
+
+/**
+ * Quelques chiffres tirés de l'état d'un jeu, pour les listes de l'administration.
+ * L'état est écrit par le navigateur du joueur : on n'y lit que des nombres.
+ */
+export function summarizeProgress(data: unknown): ProgressSummary {
+  const d = typeof data === "object" && data !== null && !Array.isArray(data) ? (data as Record<string, unknown>) : {};
+  const values = (v: unknown) => (typeof v === "object" && v !== null && !Array.isArray(v) ? Object.values(v as Record<string, unknown>) : []);
+  return {
+    xp: num(d.xp),
+    games: num(d.games),
+    stars: values(d.stars).reduce<number>((total, value) => total + num(value), 0),
+    medals: values(d.medals).filter(Boolean).length,
+    unlocked: num(d.unlocked),
+  };
+}
