@@ -2,6 +2,7 @@
 // réservé : voir src/lib/jeux-admin.ts).
 //  - GET ?game=<jeu>&q=<recherche>
 //      → { admin, players, count, played, total, results: [{ id, firstName, lastName, email, updatedAt, summary }] }
+//    summary: quelques chiffres du dossier (voir summarizeProgress) ;
 //    players: nombre de personnes ayant un dossier dans ce jeu, toutes classes
 //             confondues (une personne qui joue dans deux classes compte une fois) ;
 //    count  : nombre de personnes ayant un dossier dans ce jeu (cette classe) ;
@@ -11,7 +12,7 @@
 import { prisma } from "@/lib/prisma";
 import { gameFamily, parseGame } from "@/lib/jeux";
 import { gamesJson as json, gamesPreflight } from "@/lib/jeux-http";
-import { checkGamesAdmin, foldText } from "@/lib/jeux-admin";
+import { checkGamesAdmin, foldText, summarizeProgress } from "@/lib/jeux-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -19,23 +20,6 @@ const MAX_RESULTS = 50;
 
 export function OPTIONS(request: Request) {
   return gamesPreflight(request, "GET, OPTIONS");
-}
-
-function num(value: unknown): number {
-  return typeof value === "number" && Number.isFinite(value) ? value : 0;
-}
-
-// Quelques chiffres tirés de l'état du jeu, pour la liste. L'état est écrit par
-// le navigateur du joueur : on n'y lit que des nombres.
-function summarize(data: unknown) {
-  const d = typeof data === "object" && data !== null && !Array.isArray(data) ? (data as Record<string, unknown>) : {};
-  const stars = typeof d.stars === "object" && d.stars !== null ? Object.values(d.stars as Record<string, unknown>) : [];
-  return {
-    xp: num(d.xp),
-    games: num(d.games),
-    stars: stars.reduce<number>((total, value) => total + num(value), 0),
-    unlocked: num(d.unlocked),
-  };
 }
 
 export async function GET(request: Request) {
@@ -87,7 +71,7 @@ export async function GET(request: Request) {
       lastName: row.user.lastName ?? "",
       email: row.user.email,
       updatedAt: row.updatedAt.toISOString(),
-      summary: summarize(dataById.get(row.id)),
+      summary: summarizeProgress(dataById.get(row.id)),
     })),
   });
 }

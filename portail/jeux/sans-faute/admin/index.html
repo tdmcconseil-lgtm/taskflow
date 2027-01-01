@@ -15,11 +15,11 @@
   @media (prefers-color-scheme: dark) { :root { --ink:#f4f4f5; --muted:#a1a1aa; --line:#27272a; --bg:#09090b; --card:#18181b; --brand:#818cf8; --soft:#1e1b4b; --good:#4ade80; --warn:#fbbf24; } }
   * { box-sizing: border-box; }
   body { margin:0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 56px; }
   header.top { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; margin-bottom: 20px; }
   h1 { font-size: 1.5rem; margin:0; letter-spacing:-0.01em; }
   h2 { font-size: 1.2rem; margin: 0 0 4px; }
-  h3 { font-size: .8rem; text-transform: uppercase; letter-spacing:.06em; color:var(--muted); margin: 28px 0 10px; }
+  h4 { font-size: .8rem; text-transform: uppercase; letter-spacing:.06em; color:var(--muted); margin: 28px 0 10px; font-weight:700; }
   .tag { display:inline-block; padding:2px 10px; border-radius:999px; background:var(--soft); color:var(--brand); font-size:.8rem; font-weight:600; }
   .who { color:var(--muted); font-size:.9rem; }
   .who a, a.back { color:var(--brand); font-weight:600; text-decoration:none; }
@@ -27,6 +27,9 @@
   .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
   .tile b { display:block; font-size:1.6rem; line-height:1.2; font-variant-numeric: tabular-nums; }
   .tile span { color:var(--muted); font-size:.88rem; }
+  a.tile { display:block; color:inherit; text-decoration:none; }
+  a.tile:hover, a.tile:focus-visible { border-color:var(--brand); outline:none; }
+  a.tile b { color:var(--brand); }
   .search { display:flex; gap:10px; margin: 24px 0 12px; }
   .search input { flex:1; min-width:0; padding:11px 14px; font: inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; }
   .search input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
@@ -35,7 +38,16 @@
   table { width:100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th, td { padding: 9px 14px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
   th { font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; }
-  tr:last-child td { border-bottom:0; }
+  tbody tr:last-child td { border-bottom:0; }
+  th.grp { text-align:center; border-left:1px solid var(--line); border-right:1px solid var(--line); color:var(--ink); }
+  table.ens td { vertical-align:top; }
+  table.ens td:first-child { white-space:normal; overflow-wrap:anywhere; min-width:170px; max-width:260px; }
+  button.sort, button.jump { font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer; text-transform:inherit; letter-spacing:inherit; }
+  button.sort:hover, button.jump:hover { color:var(--brand); }
+  button.sort:focus-visible, button.jump:focus-visible { outline:2px solid var(--brand); outline-offset:3px; border-radius:4px; }
+  button.jump { color:var(--brand); font-weight:600; }
+  th[aria-sort] button.sort { color:var(--ink); }
+  .small { font-size:.85rem; }
   td.n, th.n { text-align:right; }
   td.wrap { white-space:normal; }
   tbody tr.row { cursor:pointer; }
@@ -55,8 +67,14 @@
   .tabs a.on { background:var(--brand); border-color:var(--brand); color:#fff; }
   @media (prefers-color-scheme: dark) { .tabs a.on { color:#09090b; } }
   .tabs a:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
-  section.classe { margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--line); }
-  .ctitle { font-size: 1.35rem; }
+  .tabs.sub { margin-top:0; }
+  .tabs.sub a { padding:5px 14px; font-size:.92rem; }
+  .tabs.sub a.on { background:var(--soft); border-color:var(--brand); color:var(--brand); }
+  section.matiere { margin-top: 36px; padding-top: 22px; border-top: 2px solid var(--line); }
+  .mtitle { font-size: 1.45rem; margin:0; }
+  section.classe { margin-top: 18px; padding: 18px 0 0; border-top: 1px dashed var(--line); scroll-margin-top: 12px; }
+  section.matiere > section.classe:first-of-type { border-top:0; padding-top:4px; }
+  .ctitle { font-size: 1.15rem; margin:0 0 4px; }
 </style>
 </head>
 <body>
@@ -68,6 +86,6 @@
   </header>
   <div id="view"><p class="muted">Chargement…</p></div>
 </main>
-<script src="admin.js?v=3"></script>
+<script src="admin.js?v=4"></script>
 </body>
 </html>
