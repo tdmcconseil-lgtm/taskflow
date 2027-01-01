@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sans faute — administration</title>
+<title>Jeux — administration</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/portail/getrida-logo.svg" type="image/svg+xml">
-<!-- Consultation des dossiers des joueurs de Sans faute. Lecture seule.
+<!-- Consultation des dossiers des joueurs des jeux (Sans faute et Soldats multiplicateurs). Lecture seule.
      L'accès est décidé par le serveur (project.getrida.com/api/jeux/admin/…, voir src/lib/jeux-admin.ts) :
      cette page ne contient aucune donnée et n'affiche rien à qui n'y a pas droit. -->
-<script src="/jeux/compte.js?v=6"></script>
+<script src="/jeux/compte.js?v=7"></script>
 <style>
   :root { --ink:#18181b; --muted:#52525b; --line:#e4e4e7; --bg:#fafafa; --card:#fff; --brand:#4f46e5; --soft:#eef2ff; --good:#15803d; --warn:#b45309; }
   @media (prefers-color-scheme: dark) { :root { --ink:#f4f4f5; --muted:#a1a1aa; --line:#27272a; --bg:#09090b; --card:#18181b; --brand:#818cf8; --soft:#1e1b4b; --good:#4ade80; --warn:#fbbf24; } }
   * { box-sizing: border-box; }
   body { margin:0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 56px; }
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 20px 56px; }
   header.top { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; margin-bottom: 20px; }
   h1 { font-size: 1.5rem; margin:0; letter-spacing:-0.01em; }
   h2 { font-size: 1.2rem; margin: 0 0 4px; }
@@ -41,7 +41,8 @@
   tbody tr:last-child td { border-bottom:0; }
   th.grp { text-align:center; border-left:1px solid var(--line); border-right:1px solid var(--line); color:var(--ink); }
   table.ens td { vertical-align:top; }
-  table.ens td:first-child { white-space:normal; overflow-wrap:anywhere; min-width:170px; max-width:260px; }
+  table.ens th, table.ens td { padding-left:11px; padding-right:11px; }
+  table.ens td:first-child { white-space:normal; overflow-wrap:anywhere; min-width:160px; max-width:220px; }
   button.sort, button.jump { font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer; text-transform:inherit; letter-spacing:inherit; }
   button.sort:hover, button.jump:hover { color:var(--brand); }
   button.sort:focus-visible, button.jump:focus-visible { outline:2px solid var(--brand); outline-offset:3px; border-radius:4px; }
@@ -81,11 +82,11 @@
 <main>
   <nav data-jc-fil style="margin-bottom:14px"></nav>
   <header class="top">
-    <div><h1>Sans faute — administration</h1><span class="tag">Consultation seule</span></div>
+    <div><h1>Jeux — administration</h1><span class="tag">Consultation seule</span></div>
     <div class="who" id="who"></div>
   </header>
   <div id="view"><p class="muted">Chargement…</p></div>
 </main>
-<script src="admin.js?v=4"></script>
+<script src="admin.js?v=5"></script>
 </body>
 </html>

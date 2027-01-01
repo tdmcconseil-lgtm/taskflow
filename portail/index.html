@@ -49,7 +49,19 @@
       <span class="go">Ouvrir Ma Copro →</span>
     </a>
   </div>
-  <footer>getRIDA · <a href="mailto:contact@getrida.com" style="color:inherit">contact@getrida.com</a></footer>
+  <footer>getRIDA · <a href="mailto:contact@getrida.com" style="color:inherit">contact@getrida.com</a><a id="lien-jeux" href="/jeux/" hidden style="margin-left:10px;font-size:.72rem;color:inherit;opacity:.7">Jeux</a></footer>
 </main>
+<script>
+/* Lien discret vers les jeux : montré seulement à l'administrateur des jeux, quand il est connecté.
+   C'est le serveur qui le dit (project.getrida.com/api/jeux/session → user.admin) ; pour tout autre
+   visiteur, connecté ou non, la page ne change pas. */
+(function () {
+  if (location.hostname !== 'getrida.com') return;
+  fetch('https://project.getrida.com/api/jeux/session', { credentials: 'include', headers: { Accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.user && j.user.admin === true) document.getElementById('lien-jeux').hidden = false; })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>

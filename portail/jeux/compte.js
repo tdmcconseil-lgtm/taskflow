@@ -104,7 +104,7 @@
     'sans-faute-2de-pb': [JEUX, SF, MATHS, M2, ['Problèmes']],
     'sans-faute-1re': [JEUX, SF, MATHS, ['Première']],
     'sans-faute-pc2': [JEUX, SF, PC, ['Seconde']],
-    'sans-faute-admin': [JEUX, SF, ['Administration']]
+    'sans-faute-admin': [JEUX, ['Administration']] // elle couvre tous les jeux
   };
   function filHtml() {
     var path = cfg && FIL[cfg.page];
@@ -273,8 +273,11 @@
   JC.accountHtml = function () {
     if (JC.state !== 'user') return '';
     var name = JC.user && JC.user.firstName ? ' : <b>' + esc(JC.user.firstName) + '</b>' : '';
+    // Le lien vers l'administration n'est montré qu'à qui y a droit : c'est le serveur qui le dit (user.admin),
+    // et c'est encore lui qui vérifie l'accès à chaque lecture de l'administration.
     return '<span>Connecté' + name + '. ' + (cfg && cfg.key ? 'Ta progression est enregistrée dans ton compte getRIDA.' : 'Ta progression dans les jeux est enregistrée dans ton compte getRIDA.') + '</span> ' +
-      '<a class="link" data-jc-logout href="' + esc(JC.logoutUrl()) + '">Se déconnecter</a>';
+      '<a class="link" data-jc-logout href="' + esc(JC.logoutUrl()) + '">Se déconnecter</a>' +
+      (JC.user && JC.user.admin === true ? ' · <a class="link" data-jc-admin href="/jeux/sans-faute/admin/">Administration</a>' : '');
   };
   JC.init = function (options) {
     if (cfg) return;

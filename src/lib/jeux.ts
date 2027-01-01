@@ -30,6 +30,9 @@ const GAMES = {
 
 export type GameSlug = keyof typeof GAMES;
 
+/** Tous les jeux du portail. */
+export const GAME_SLUGS = Object.keys(GAMES) as GameSlug[];
+
 export function parseGame(value: string | null | undefined): GameSlug | null {
   return value && Object.hasOwn(GAMES, value) ? (value as GameSlug) : null;
 }
