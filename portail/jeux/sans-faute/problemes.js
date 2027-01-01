@@ -33,7 +33,7 @@
 
   function liste() {
     document.title = 'Sans faute, problèmes';
-    app.innerHTML = '<p class="goal">Cinq problèmes à chercher au brouillon, un par grande partie du programme. Chacun vient avec ses rappels de cours.</p>' +
+    app.innerHTML = '<p class="goal">' + SUJETS.length + ' problèmes à chercher au brouillon, sur les cinq grandes parties du programme. Chacun vient avec ses rappels de cours.</p>' +
       '<div class="classes">' + SUJETS.map(function (s, n) {
         return '<section class="card classe-card"><p class="lbl">Problème ' + (n + 1) + ' · ' + esc(s.partie) + '</p><h2>' + esc(s.titre) + '</h2>' +
           '<p>' + esc(s.notions.charAt(0).toUpperCase() + s.notions.slice(1)) + '.</p><p class="etat court">' + esc(s.duree) + ' · ' + esc(s.materiel) + '</p>' +

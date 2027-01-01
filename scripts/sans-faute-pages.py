@@ -28,7 +28,7 @@ problèmes (problemes/sujets.js) sont fabriqués par scripts/sans-faute-probleme
 """
 import os, sys
 
-VERSION = '11' # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
+VERSION = '12' # à augmenter à chaque livraison : force les navigateurs à recharger les fichiers
 COMPTE = '6'   # version de /jeux/compte.js (la même sur toutes les pages des jeux)
 SEARCH = ("Sans faute est un jeu de QCM de {matiere} de {niveau}, en français. On joue des parties de quinze questions, une par domaine, "
           "sur dix niveaux de difficulté, on affronte un problème « boss » à la fin de chaque niveau, on gagne ou on perd des points, des étoiles, "
@@ -188,7 +188,7 @@ def modes(cid, portail):
               f'        <p class="etat" data-jeu="{c["jeu"]}" aria-live="polite"></p>\n'
               f'        <a class="btn primary" href="{qcm}" data-jouer="QCM" data-debut="Jouer au QCM" data-suite="Continuer le QCM">Jouer au QCM</a>\n      </section>\n'
               f'      <section class="card classe-card" data-mode="problemes">\n        <p class="lbl">Pour approfondir</p>\n        <h2>Problèmes</h2>\n'
-              f'        <p>Cinq problèmes à chercher au brouillon, un par grande partie du programme, chacun avec ses rappels de cours.</p>\n'
+              f'        <p>Dix problèmes à chercher au brouillon, deux par grande partie du programme, chacun avec ses rappels de cours.</p>\n'
               f'        <p class="etat court">Environ 50 minutes par problème.</p>\n'
               f'        <a class="btn primary" href="{pb}">Voir les problèmes</a>\n      </section>\n')
     return choix(c['titre'], f'Sans faute, {m["nom"].lower()} de {c["nom"]} : un QCM sur dix niveaux et des problèmes à chercher au brouillon.',

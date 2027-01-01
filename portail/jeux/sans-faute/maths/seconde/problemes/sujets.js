@@ -750,5 +750,814 @@ window.SUJETS = [
     ]
    }
   ]
+ },
+ {
+  "id": "papier",
+  "partie": "Nombres et calculs",
+  "titre": "La feuille de papier",
+  "duree": "55 minutes",
+  "materiel": "Sans calculatrice",
+  "notions": "puissances, écriture scientifique, racines carrées, parité, raisonnement par l'absurde",
+  "enonce": [
+   {
+    "p": "Une feuille rectangulaire a pour longueur $L$ et pour largeur $l$, avec $L>l>0$. Les formats de papier A0, A1, A2, etc. sont construits ainsi : quand on coupe une feuille en deux par le milieu de sa longueur, on obtient deux feuilles du format suivant, qui ont la même forme que la feuille de départ, c'est-à-dire le même rapport entre la longueur et la largeur."
+   },
+   {
+    "p": "Chaque moitié a pour longueur $l$ et pour largeur $\\dfrac{L}{2}$."
+   },
+   {
+    "h": "Partie A : le rapport des dimensions"
+   },
+   {
+    "q": [
+     [
+      "Traduire par une égalité le fait que la feuille et sa moitié ont le même rapport entre la longueur et la largeur, puis démontrer que $L^2=2l^2$.",
+      []
+     ],
+     [
+      "En déduire la valeur exacte du rapport $\\dfrac{L}{l}$.",
+      []
+     ],
+     [
+      "Calculer $1{,}41^2$ et $1{,}42^2$. En déduire un encadrement de $\\sqrt{2}$ au centième.",
+      []
+     ],
+     [
+      "Une feuille A4 mesure 21 cm sur 29,7 cm. Calculer $L^2$ et $2l^2$. Ces dimensions respectent-elles exactement la relation de la question 1 ?",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie B : aires et puissances de 2"
+   },
+   {
+    "p": "La feuille A0 a une aire de 1 m². Chaque format a une aire égale à la moitié de celle du format précédent : A1 est la moitié de A0, A2 la moitié de A1, et ainsi de suite."
+   },
+   {
+    "q": [
+     [
+      "Soit $n$ un entier naturel. Exprimer l'aire, en mètres carrés, d'une feuille du format numéro $n$ sous la forme d'une puissance de 2.",
+      []
+     ],
+     [
+      "Calculer l'aire d'une feuille A4 en mètres carrés, puis en centimètres carrés. Comparer avec le produit $21\\times29{,}7$.",
+      []
+     ],
+     [
+      "Un papier ordinaire a une masse de 80 g par mètre carré. Calculer la masse d'une feuille A4, puis celle d'une ramette de 500 feuilles.",
+      []
+     ],
+     [
+      "Combien de feuilles A4 faudrait-il pour recouvrir 1 km² ? Donner le résultat en écriture scientifique.",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie C : plier une feuille"
+   },
+   {
+    "p": "Une feuille a une épaisseur de 0,1 mm. Chaque pliage en deux double l'épaisseur. On donne $2^{10}=1\\,024$."
+   },
+   {
+    "q": [
+     [
+      "Exprimer en mètres, à l'aide de puissances, l'épaisseur obtenue après $n$ pliages.",
+      []
+     ],
+     [
+      "Calculer $2^{13}$ et $2^{14}$. Combien de pliages faut-il au minimum pour que l'épaisseur dépasse 1 m ?",
+      []
+     ],
+     [
+      "La distance de la Terre à la Lune est d'environ $3{,}8\\times10^{8}$ m.",
+      [
+       "Justifier que $2^{42}>4\\times10^{12}$.",
+       "En déduire que 42 pliages suffiraient, en théorie, pour dépasser la distance de la Terre à la Lune."
+      ]
+     ]
+    ]
+   },
+   {
+    "h": "Partie D : la racine carrée de 2 n'est pas une fraction"
+   },
+   {
+    "p": "On veut démontrer qu'il n'existe pas d'entiers naturels non nuls $p$ et $q$ tels que $\\sqrt{2}=\\dfrac{p}{q}$. On raisonne par l'absurde : on suppose que de tels entiers existent, et on choisit la fraction $\\dfrac{p}{q}$ irréductible."
+   },
+   {
+    "q": [
+     [
+      "Démontrer que $p^2=2q^2$.",
+      []
+     ],
+     [
+      "Parité de $p$.",
+      [
+       "Démontrer que le carré d'un entier impair est impair.",
+       "En déduire que $p$ est pair."
+      ]
+     ],
+     [
+      "On écrit $p=2k$, où $k$ est un entier. Démontrer que $q^2=2k^2$, puis que $q$ est pair.",
+      []
+     ],
+     [
+      "Expliquer pourquoi on aboutit à une contradiction, et conclure.",
+      []
+     ],
+     [
+      "Les dimensions d'une feuille, exprimées par des nombres entiers de millimètres, peuvent-elles respecter exactement la relation $L^2=2l^2$ ?",
+      []
+     ]
+    ]
+   }
+  ],
+  "rappels": [
+   {
+    "t": "Puissances",
+    "l": [
+     "Pour $a\\neq0$ et des entiers $m$ et $n$ : $a^m\\times a^n=a^{m+n}$, $(a^m)^n=a^{mn}$ et $a^{-n}=\\dfrac{1}{a^n}$.",
+     "$(ab)^n=a^n\\,b^n$.",
+     "Écriture scientifique : $a\\times10^n$ avec $1\\leq a<10$ et $n$ entier."
+    ]
+   },
+   {
+    "t": "Conversions",
+    "l": [
+     "$1\\ \\text{m}^2=10^4\\ \\text{cm}^2$ et $1\\ \\text{km}^2=10^6\\ \\text{m}^2$.",
+     "$1\\ \\text{mm}=10^{-3}\\ \\text{m}$."
+    ]
+   },
+   {
+    "t": "Racine carrée",
+    "l": [
+     "Pour $a\\geq0$, $\\sqrt{a}$ est le nombre positif dont le carré est $a$. Si $x>0$ et $x^2=a$, alors $x=\\sqrt{a}$.",
+     "Deux nombres positifs sont rangés dans le même ordre que leurs carrés."
+    ]
+   },
+   {
+    "t": "Égalité de deux quotients",
+    "l": [
+     "Pour $b$ et $d$ non nuls : $\\dfrac{a}{b}=\\dfrac{c}{d}$ équivaut à $ad=bc$."
+    ]
+   },
+   {
+    "t": "Parité",
+    "l": [
+     "Un entier pair s'écrit $2k$, un entier impair s'écrit $2k+1$, où $k$ est un entier."
+    ]
+   },
+   {
+    "t": "Logique",
+    "l": [
+     "Raisonner par l'absurde : on suppose vrai le contraire de ce qu'on veut démontrer, et on montre que cela mène à une contradiction.",
+     "« Si A, alors B » a le même sens que sa contraposée « si non B, alors non A ».",
+     "Une fraction est irréductible si son numérateur et son dénominateur n'ont aucun diviseur commun autre que 1."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cercle",
+  "partie": "Géométrie",
+  "titre": "Le cercle des trois points",
+  "duree": "55 minutes",
+  "materiel": "Sans calculatrice",
+  "notions": "distances, équations de droites, systèmes, cercle et tangente, trigonométrie",
+  "enonce": [
+   {
+    "p": "Dans un repère orthonormé, on donne les points $A(-1\\,;0)$, $B(7\\,;4)$ et $C(1\\,;6)$."
+   },
+   {
+    "h": "Partie A : le triangle"
+   },
+   {
+    "q": [
+     [
+      "Calculer $AB^2$, $AC^2$ et $BC^2$.",
+      []
+     ],
+     [
+      "Démontrer que le triangle $ABC$ est rectangle et isocèle, en précisant en quel sommet.",
+      []
+     ],
+     [
+      "Calculer son aire.",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie B : un point à égale distance"
+   },
+   {
+    "p": "On cherche un point $\\Omega(x\\,;y)$ situé à la même distance des trois points $A$, $B$ et $C$."
+   },
+   {
+    "q": [
+     [
+      "Première condition.",
+      [
+       "Exprimer $\\Omega A^2$ et $\\Omega B^2$ en fonction de $x$ et de $y$.",
+       "Démontrer que l'égalité $\\Omega A=\\Omega B$ équivaut à $2x+y=8$."
+      ]
+     ],
+     [
+      "Démontrer de même que l'égalité $\\Omega A=\\Omega C$ équivaut à $x+3y=9$.",
+      []
+     ],
+     [
+      "Résoudre le système formé par ces deux équations et donner les coordonnées de $\\Omega$.",
+      []
+     ],
+     [
+      "Que représente le point $\\Omega$ pour le segment $[AB]$ ? Ce résultat était-il prévisible ?",
+      []
+     ],
+     [
+      "On note $\\mathcal{C}$ le cercle de centre $\\Omega$ qui passe par $A$, $B$ et $C$. Calculer la valeur exacte de son rayon.",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie C : droites et cercle"
+   },
+   {
+    "q": [
+     [
+      "Déterminer une équation cartésienne de la droite $(AB)$.",
+      []
+     ],
+     [
+      "Soit $d$ la droite parallèle à $(AB)$ qui passe par $C$. Déterminer une équation cartésienne de $d$.",
+      []
+     ],
+     [
+      "On cherche les points communs à la droite $d$ et au cercle $\\mathcal{C}$.",
+      [
+       "Justifier qu'un point $M(x\\,;y)$ appartient à $\\mathcal{C}$ si, et seulement si, $(x-3)^2+(y-2)^2=20$.",
+       "Pour un point de $d$, on a $x=2y-11$. Démontrer qu'un tel point appartient à $\\mathcal{C}$ si, et seulement si, $(y-6)^2=0$.",
+       "Combien la droite $d$ et le cercle $\\mathcal{C}$ ont-ils de points communs ? Comment appelle-t-on une telle droite ?"
+      ]
+     ],
+     [
+      "Le cercle $\\mathcal{C}$ recoupe l'axe des abscisses en un point $E$ distinct de $A$. Calculer les coordonnées de $E$.",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie D : trigonométrie"
+   },
+   {
+    "q": [
+     [
+      "Justifier que le triangle $AEB$ est rectangle en $E$.",
+      []
+     ],
+     [
+      "Calculer $\\tan\\widehat{BAE}$. Quel lien y a-t-il avec la droite $(AB)$ ?",
+      []
+     ],
+     [
+      "Calculer les valeurs exactes de $\\cos\\widehat{BAE}$ et de $\\sin\\widehat{BAE}$, puis vérifier que $\\cos^2\\widehat{BAE}+\\sin^2\\widehat{BAE}=1$.",
+      []
+     ]
+    ]
+   }
+  ],
+  "rappels": [
+   {
+    "t": "Distance et milieu",
+    "l": [
+     "Dans un repère orthonormé, $AB^2=(x_B-x_A)^2+(y_B-y_A)^2$.",
+     "Le milieu de $[AB]$ a pour coordonnées $\\left(\\dfrac{x_A+x_B}{2}\\,;\\dfrac{y_A+y_B}{2}\\right)$."
+    ]
+   },
+   {
+    "t": "Triangle rectangle",
+    "l": [
+     "Réciproque du théorème de Pythagore : si le carré d'un côté est égal à la somme des carrés des deux autres, le triangle est rectangle, et ce côté est l'hypoténuse.",
+     "Dans un triangle rectangle, le milieu de l'hypoténuse est à la même distance des trois sommets.",
+     "L'aire d'un triangle rectangle est la moitié du produit des deux côtés de l'angle droit."
+    ]
+   },
+   {
+    "t": "Droites",
+    "l": [
+     "Une droite a une équation cartésienne de la forme $ax+by+c=0$. Le vecteur de coordonnées $(-b\\,;a)$ en est un vecteur directeur.",
+     "Deux droites sont parallèles si, et seulement si, leurs vecteurs directeurs sont colinéaires.",
+     "Le coefficient directeur de la droite $(AB)$, non parallèle à l'axe des ordonnées, est $\\dfrac{y_B-y_A}{x_B-x_A}$."
+    ]
+   },
+   {
+    "t": "Système de deux équations",
+    "l": [
+     "Par substitution : on exprime une inconnue en fonction de l'autre dans une équation, puis on remplace dans la seconde."
+    ]
+   },
+   {
+    "t": "Cercle",
+    "l": [
+     "Le cercle de centre $\\Omega$ et de rayon $R$ est l'ensemble des points $M$ tels que $\\Omega M=R$.",
+     "Une droite qui a un seul point commun avec un cercle est tangente à ce cercle."
+    ]
+   },
+   {
+    "t": "Trigonométrie dans un triangle rectangle",
+    "l": [
+     "Pour un angle aigu : cosinus = côté adjacent / hypoténuse ; sinus = côté opposé / hypoténuse ; tangente = côté opposé / côté adjacent.",
+     "Pour tout angle aigu $\\alpha$ : $\\cos^2\\alpha+\\sin^2\\alpha=1$."
+    ]
+   },
+   {
+    "t": "Calcul littéral",
+    "l": [
+     "$(a+b)^2=a^2+2ab+b^2$ et $(a-b)^2=a^2-2ab+b^2$."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aller-retour",
+  "partie": "Fonctions",
+  "titre": "L'aller-retour de Léa",
+  "duree": "50 minutes",
+  "materiel": "Sans calculatrice",
+  "notions": "modélisation, fonction inverse, variations, inéquations, comparaison de deux expressions",
+  "enonce": [
+   {
+    "p": "Léa fait une sortie à vélo. À l'aller, elle parcourt 30 km en montée à la vitesse de 20 km/h. Au retour, elle parcourt les mêmes 30 km à la vitesse de $x$ km/h, avec $x>0$."
+   },
+   {
+    "p": "On rappelle que la vitesse moyenne sur un trajet est la distance totale divisée par la durée totale."
+   },
+   {
+    "h": "Partie A : la vitesse moyenne"
+   },
+   {
+    "q": [
+     [
+      "Calculer la durée de l'aller, puis exprimer la durée du retour en fonction de $x$.",
+      []
+     ],
+     [
+      "On note $f(x)$ la vitesse moyenne de Léa sur l'ensemble de la sortie, en km/h. Démontrer que $f(x)=\\dfrac{40x}{x+20}$.",
+      []
+     ],
+     [
+      "Calculer $f(30)$. Léa pensait qu'en revenant à 30 km/h, sa vitesse moyenne serait de 25 km/h : avait-elle raison ?",
+      []
+     ],
+     [
+      "Calculer $f(20)$ et interpréter le résultat.",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie B : étude de la fonction"
+   },
+   {
+    "q": [
+     [
+      "Démontrer que, pour tout $x>0$, $f(x)=40-\\dfrac{800}{x+20}$.",
+      []
+     ],
+     [
+      "Soit $a$ et $b$ deux réels tels que $0<a<b$.",
+      [
+       "Comparer $\\dfrac{1}{a+20}$ et $\\dfrac{1}{b+20}$.",
+       "En déduire le sens de variation de la fonction $f$ sur $]0\\,;+\\infty[$."
+      ]
+     ],
+     [
+      "La vitesse moyenne de Léa peut-elle atteindre 40 km/h ? Justifier par le calcul, puis expliquer ce résultat sans calcul.",
+      []
+     ],
+     [
+      "Résoudre l'inéquation $f(x)\\geq30$ et interpréter le résultat.",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie C : moyenne des vitesses ou vitesse moyenne ?"
+   },
+   {
+    "p": "On note $m(x)=\\dfrac{x+20}{2}$ la moyenne des deux vitesses."
+   },
+   {
+    "q": [
+     [
+      "Démontrer que, pour tout $x>0$, $m(x)-f(x)=\\dfrac{(x-20)^2}{2(x+20)}$.",
+      []
+     ],
+     [
+      "En déduire comment $f(x)$ se situe par rapport à $m(x)$. Dans quel cas ces deux nombres sont-ils égaux ?",
+      []
+     ],
+     [
+      "Vrai ou faux, en justifiant : « Si Léa double sa vitesse au retour, sa vitesse moyenne sur la sortie double. »",
+      []
+     ],
+     [
+      "Léa revient à 30 km/h. À quelle vitesse constante, la même à l'aller et au retour, aurait-elle mis exactement le même temps pour toute la sortie ?",
+      []
+     ]
+    ]
+   }
+  ],
+  "rappels": [
+   {
+    "t": "Vitesse, distance, durée",
+    "l": [
+     "Vitesse = distance / durée ; durée = distance / vitesse.",
+     "La vitesse moyenne sur plusieurs trajets est la distance totale divisée par la durée totale. Ce n'est pas, en général, la moyenne des vitesses."
+    ]
+   },
+   {
+    "t": "Fonction inverse",
+    "l": [
+     "La fonction inverse est décroissante sur $]0\\,;+\\infty[$ : si $0<a<b$, alors $\\dfrac{1}{a}>\\dfrac{1}{b}$."
+    ]
+   },
+   {
+    "t": "Inégalités",
+    "l": [
+     "Ajouter un même nombre aux deux membres ne change pas le sens d'une inégalité.",
+     "Multiplier les deux membres par un nombre strictement positif ne change pas le sens ; par un nombre strictement négatif, le sens change."
+    ]
+   },
+   {
+    "t": "Sens de variation",
+    "l": [
+     "$f$ est croissante sur un intervalle si, pour tous $a<b$ de cet intervalle, $f(a)\\leq f(b)$."
+    ]
+   },
+   {
+    "t": "Quotients",
+    "l": [
+     "Pour ajouter ou soustraire deux quotients, on les met au même dénominateur.",
+     "Un quotient est positif lorsque son numérateur et son dénominateur ont le même signe. Un carré est toujours positif ou nul."
+    ]
+   },
+   {
+    "t": "Calcul littéral",
+    "l": [
+     "$(a-b)^2=a^2-2ab+b^2$."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "roue",
+  "partie": "Statistiques et probabilités",
+  "titre": "La roue de la kermesse",
+  "duree": "55 minutes",
+  "materiel": "Sans calculatrice",
+  "notions": "probabilités, deux épreuves successives, fréquences, fluctuation d'échantillonnage, simulation",
+  "enonce": [
+   {
+    "p": "À la kermesse, une roue bien équilibrée est partagée en 8 secteurs identiques : 1 rouge, 3 bleus et 4 blancs. Une partie consiste à faire tourner la roue une fois. On gagne le gros lot sur le secteur rouge, un petit lot sur un secteur bleu, et rien sur un secteur blanc."
+   },
+   {
+    "h": "Partie A : une partie, puis deux"
+   },
+   {
+    "q": [
+     [
+      "Donner la probabilité des événements $R$ « obtenir le rouge », $B$ « obtenir un bleu » et $G$ « gagner un lot ».",
+      []
+     ],
+     [
+      "Un joueur fait deux parties de suite. Une issue est un couple : le secteur obtenu à la première partie, puis celui obtenu à la seconde.",
+      [
+       "Combien y a-t-il d'issues, toutes de même probabilité ?",
+       "Calculer la probabilité de gagner deux fois le gros lot.",
+       "Calculer la probabilité de ne rien gagner du tout, puis celle de gagner au moins un lot.",
+       "Calculer la probabilité de gagner exactement une fois le gros lot."
+      ]
+     ],
+     [
+      "Vrai ou faux, en justifiant : « En deux parties, on a deux fois plus de chances de gagner au moins un lot qu'en une seule. »",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie B : les comptes de la kermesse"
+   },
+   {
+    "p": "Une partie coûte 2 €. Le gros lot vaut 10 € et un petit lot vaut 2 €."
+   },
+   {
+    "q": [
+     [
+      "On imagine 8 parties au cours desquelles chaque secteur sort exactement une fois. Calculer la recette, la valeur totale des lots distribués et le bénéfice de la kermesse.",
+      []
+     ],
+     [
+      "Les organisateurs prévoient 400 parties. Si les fréquences observées étaient exactement égales aux probabilités, combien de gros lots et de petits lots seraient distribués ? Quel serait le bénéfice ?",
+      []
+     ],
+     [
+      "Pour gagner de l'argent, ils ramènent la valeur du gros lot à 6 €. Reprendre la question 2 et donner le bénéfice moyen par partie.",
+      []
+     ],
+     [
+      "Ils préfèrent finalement garder le gros lot à 10 € et augmenter le prix de la partie. Quel prix minimal donnerait, dans les conditions de la question 2, un bénéfice d'au moins 200 € ?",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie C : la roue est-elle truquée ?"
+   },
+   {
+    "p": "En fin de journée, 400 parties ont été jouées et le rouge est sorti 62 fois."
+   },
+   {
+    "p": "On admet la propriété suivante : pour un échantillon de taille $n$, dans environ 95 % des cas, l'écart entre la fréquence observée et la probabilité est inférieur ou égal à $\\dfrac{1}{\\sqrt{n}}$."
+   },
+   {
+    "q": [
+     [
+      "Calculer la fréquence observée du rouge et son écart avec la probabilité.",
+      []
+     ],
+     [
+      "Calculer $\\dfrac{1}{\\sqrt{400}}$. A-t-on une raison de soupçonner la roue ?",
+      []
+     ],
+     [
+      "Entre quelles valeurs le nombre de sorties du rouge doit-il se trouver, sur 400 parties, pour que cet écart reste inférieur ou égal à $\\dfrac{1}{\\sqrt{400}}$ ?",
+      []
+     ],
+     [
+      "Combien de parties faudrait-il observer pour que $\\dfrac{1}{\\sqrt{n}}$ soit égal à $0{,}01$ ?",
+      []
+     ],
+     [
+      "Vrai ou faux, en justifiant : « Si le rouge sort 80 fois sur 400 parties, la roue est forcément truquée. »",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie D : une simulation"
+   },
+   {
+    "p": "On simule des parties avec la fonction suivante. L'instruction `randint(1, 8)` renvoie un entier choisi au hasard entre 1 et 8, tous ayant la même probabilité."
+   },
+   {
+    "code": "from random import randint\n\ndef frequence(n):\n    c = 0\n    for i in range(n):\n        if randint(1, 8) == 1:\n            c = c + 1\n    return c / n"
+   },
+   {
+    "q": [
+     [
+      "Que représente le test `randint(1, 8) == 1` pour la roue ? Que compte la variable `c` ?",
+      []
+     ],
+     [
+      "Deux appels successifs de `frequence(400)` renvoient-ils forcément le même nombre ? Pourquoi ?",
+      []
+     ],
+     [
+      "Autour de quelle valeur se situent les résultats de `frequence(100000)` ? Quelle propriété l'explique ?",
+      []
+     ],
+     [
+      "Modifier une seule ligne pour que la fonction estime la probabilité de gagner un lot.",
+      []
+     ]
+    ]
+   }
+  ],
+  "rappels": [
+   {
+    "t": "Probabilités",
+    "l": [
+     "Quand toutes les issues ont la même probabilité, la probabilité d'un événement est le nombre d'issues favorables divisé par le nombre total d'issues.",
+     "La probabilité de l'événement contraire de $A$ est $1-P(A)$. Le contraire de « gagner au moins un lot » est « ne gagner aucun lot »."
+    ]
+   },
+   {
+    "t": "Deux épreuves successives",
+    "l": [
+     "On représente les issues par un tableau à double entrée ou par un arbre. Si la première épreuve a 8 issues et la seconde aussi, il y a $8\\times8$ couples.",
+     "Pour compter les couples favorables, on multiplie le nombre de choix possibles pour chaque épreuve."
+    ]
+   },
+   {
+    "t": "Fréquence et échantillon",
+    "l": [
+     "La fréquence d'un événement est le nombre de fois où il se produit divisé par le nombre d'épreuves.",
+     "Deux échantillons de même taille ne donnent pas, en général, la même fréquence : c'est la fluctuation d'échantillonnage.",
+     "Loi des grands nombres : quand le nombre d'épreuves devient très grand, la fréquence observée se rapproche de la probabilité.",
+     "Pour un échantillon de taille $n$, l'écart entre la fréquence et la probabilité est inférieur ou égal à $\\dfrac{1}{\\sqrt{n}}$ dans environ 95 % des cas. Un écart plus grand est donc rare, mais pas impossible."
+    ]
+   },
+   {
+    "t": "Recette et bénéfice",
+    "l": [
+     "Bénéfice = recette − dépenses."
+    ]
+   },
+   {
+    "t": "Python",
+    "l": [
+     "`for i in range(n):` répète le bloc $n$ fois.",
+     "Un compteur démarre à 0 et augmente de 1 à chaque fois que la condition est vraie : `c = c + 1`.",
+     "`a <= b` teste si `a` est inférieur ou égal à `b`."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "diviseurs",
+  "partie": "Algorithmique et programmation",
+  "titre": "Diviseurs, nombres premiers et nombres parfaits",
+  "duree": "50 minutes",
+  "materiel": "Sur papier, sans ordinateur",
+  "notions": "boucles bornées et non bornées, compteur et somme, fonctions, diviseurs, équivalence",
+  "enonce": [
+   {
+    "p": "Un entier $d\\geq1$ est un diviseur de l'entier $n$ si le reste de la division euclidienne de $n$ par $d$ est nul. Par exemple, les diviseurs de 12 sont 1, 2, 3, 4, 6 et 12."
+   },
+   {
+    "h": "Partie A : compter les diviseurs"
+   },
+   {
+    "code": "def nb_diviseurs(n):\n    c = 0\n    for d in range(1, n + 1):\n        if n % d == 0:\n            c = c + 1\n    return c"
+   },
+   {
+    "q": [
+     [
+      "Que renvoient `nb_diviseurs(12)` et `nb_diviseurs(7)` ?",
+      []
+     ],
+     [
+      "Combien de fois le test `n % d == 0` est-il effectué pendant l'exécution de `nb_diviseurs(1000)` ?",
+      []
+     ],
+     [
+      "Un nombre premier est un entier qui a exactement deux diviseurs. Écrire une fonction `est_premier(n)` qui renvoie `True` si $n$ est premier et `False` sinon, en utilisant la fonction `nb_diviseurs`.",
+      []
+     ],
+     [
+      "Que renvoient `est_premier(1)` et `est_premier(2)` ?",
+      []
+     ],
+     [
+      "Vrai ou faux, en justifiant.",
+      [
+       "« Si $n$ est premier, alors $n$ est impair. »",
+       "« Si $n$ est impair, alors $n$ est premier. »"
+      ]
+     ]
+    ]
+   },
+   {
+    "h": "Partie B : les nombres parfaits"
+   },
+   {
+    "p": "Un entier $n\\geq2$ est dit parfait s'il est égal à la somme de ses diviseurs autres que lui-même. Par exemple, 6 est parfait, car $6=1+2+3$."
+   },
+   {
+    "code": "def somme_diviseurs(n):\n    s = 0\n    for d in range(1, ...):\n        if ...:\n            s = s + d\n    return s"
+   },
+   {
+    "code": "def parfaits(N):\n    for n in range(2, N + 1):\n        if est_parfait(n):\n            print(n)"
+   },
+   {
+    "q": [
+     [
+      "Recopier et compléter la fonction `somme_diviseurs`, qui doit renvoyer la somme des diviseurs de $n$ autres que $n$.",
+      []
+     ],
+     [
+      "Que renvoient `somme_diviseurs(12)` et `somme_diviseurs(28)` ? Les nombres 12 et 28 sont-ils parfaits ?",
+      []
+     ],
+     [
+      "Écrire une fonction `est_parfait(n)` qui renvoie `True` si $n$ est parfait et `False` sinon.",
+      []
+     ],
+     [
+      "Démontrer qu'un nombre premier n'est jamais parfait.",
+      []
+     ],
+     [
+      "Qu'affiche l'instruction `parfaits(30)` ?",
+      []
+     ]
+    ]
+   },
+   {
+    "h": "Partie C : aller plus vite"
+   },
+   {
+    "p": "Les diviseurs vont par deux : si $d$ est un diviseur de $n$, alors $\\dfrac{n}{d}$ en est un aussi. Pour 12, on obtient les paires 1 et 12, 2 et 6, 3 et 4. Il suffit donc de chercher les diviseurs $d$ tels que $d\\times d\\leq n$, et de compter deux diviseurs à chaque fois."
+   },
+   {
+    "code": "def nb_diviseurs_rapide(n):\n    c = 0\n    d = 1\n    while d * d <= n:\n        if n % d == 0:\n            c = c + 2\n        d = d + 1\n    return c"
+   },
+   {
+    "table": [
+     [
+      "Valeur de `d`",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     [
+      "`d * d <= n` est-il vrai ?",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Valeur de `c` après ce passage",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "q": [
+     [
+      "Recopier et compléter le tableau de suivi ci-dessus pour l'appel `nb_diviseurs_rapide(12)`. Que renvoie cet appel ?",
+      []
+     ],
+     [
+      "Combien de fois le test `n % d == 0` est-il effectué pendant l'exécution de `nb_diviseurs_rapide(10000)` ? Comparer avec `nb_diviseurs(10000)`.",
+      []
+     ],
+     [
+      "Que renvoie `nb_diviseurs_rapide(16)` ? Combien 16 a-t-il réellement de diviseurs ? Expliquer l'erreur.",
+      []
+     ],
+     [
+      "Corriger la fonction `nb_diviseurs_rapide`.",
+      []
+     ],
+     [
+      "En s'appuyant sur les paires de diviseurs, démontrer qu'un entier $n\\geq1$ a un nombre impair de diviseurs si, et seulement si, $n$ est le carré d'un entier.",
+      []
+     ]
+    ]
+   }
+  ],
+  "rappels": [
+   {
+    "t": "Division euclidienne et diviseurs",
+    "l": [
+     "`a % b` donne le reste de la division euclidienne de `a` par `b`, et `a // b` son quotient.",
+     "`d` est un diviseur de `n` lorsque `n % d == 0`.",
+     "Un nombre premier a exactement deux diviseurs : 1 et lui-même. Le nombre 1 n'est pas premier."
+    ]
+   },
+   {
+    "t": "Boucle bornée",
+    "l": [
+     "`for d in range(a, b):` répète le bloc pour `d` allant de `a` à `b - 1`. Le bloc est exécuté `b - a` fois."
+    ]
+   },
+   {
+    "t": "Compteur et somme",
+    "l": [
+     "Un compteur démarre à 0 et augmente de 1 quand une condition est vraie : `c = c + 1`.",
+     "Une somme démarre à 0 et on lui ajoute chaque valeur retenue : `s = s + d`."
+    ]
+   },
+   {
+    "t": "Boucle non bornée",
+    "l": [
+     "`while condition:` répète le bloc tant que la condition est vraie. La condition est testée avant chaque passage.",
+     "Pour suivre une boucle à la main, on note dans un tableau la valeur de chaque variable à chaque passage."
+    ]
+   },
+   {
+    "t": "Fonctions et booléens",
+    "l": [
+     "Une comparaison comme `a == b` vaut `True` ou `False`. Une fonction peut renvoyer directement ce résultat : `return a == b`.",
+     "`return` renvoie une valeur à celui qui appelle la fonction ; `print` affiche une valeur à l'écran."
+    ]
+   },
+   {
+    "t": "Logique",
+    "l": [
+     "Un contre-exemple suffit à prouver qu'une propriété générale est fausse.",
+     "Démontrer « A si, et seulement si, B », c'est démontrer « si A, alors B » et « si B, alors A »."
+    ]
+   }
+  ]
  }
 ];

@@ -61,7 +61,8 @@ def fiches(md):
     return out
 
 def sources(src):
-    return sorted(glob.glob(os.path.join(src, '*.md')))
+    # dans l'ordre des numéros qui commencent les noms de fichiers (01-…, 02-…)
+    return sorted(glob.glob(os.path.join(src, '*.md')), key=lambda p: int(re.match(r'\d+', os.path.basename(p)).group()))
 
 def site(src, out):
     sujets = []
@@ -84,7 +85,7 @@ def word(src, cor, out, titre):
     dec = lambda t: re.sub(r'^## ', '### ', t, flags=re.M)
     metas = [lire(p)[0] for p in sources(src)]
     md = ['---', f'title: "{titre}"', 'subtitle: "Énoncés, rappels de cours et corrigés"', 'lang: fr-FR', '---', '',
-          'Ce document réunit cinq problèmes, un par grande partie du programme. Chaque problème est suivi de ses rappels de cours, puis de son corrigé, placé sur une page à part pour pouvoir imprimer l\'énoncé seul.', '',
+          f'Ce document réunit {len(metas)} problèmes, répartis sur les cinq grandes parties du programme. Chaque problème est suivi de ses rappels de cours, puis de son corrigé, placé sur une page à part pour pouvoir imprimer l\'énoncé seul.', '',
           '| Problème | Partie du programme | Durée | Matériel |', '|---|---|---|---|']
     md += [f'| {n}. {m["titre"]} | {m["partie"]} | {m["duree"]} | {m["materiel"]} |' for n, m in enumerate(metas, 1)] + ['']
     for n, path in enumerate(sources(src), 1):
